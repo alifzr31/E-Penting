@@ -7,7 +7,6 @@ import 'package:e_penting/app/utils/text_input_formatters/decimal_input_formatte
 import 'package:e_penting/app/widgets/base_datepickerfield.dart';
 import 'package:e_penting/app/widgets/base_dropdownfield.dart';
 import 'package:e_penting/app/widgets/base_formfield.dart';
-import 'package:e_penting/app/widgets/base_iconbutton.dart';
 import 'package:e_penting/app/widgets/base_radiogroupfield.dart';
 import 'package:e_penting/app/widgets/base_typeaheadfield.dart';
 import 'package:flutter/material.dart';
@@ -22,7 +21,8 @@ class CreateToddlerForm extends StatelessWidget {
     required this.formKey,
     required this.selectedNewToddler,
     required this.onSelectedNewToddler,
-    required this.onGenerateDummyNik,
+    required this.selectedHasToddlerNik,
+    required this.onSelectedHasToddlerNik,
     required this.toddlerNikController,
     required this.toddlerNoKkController,
     required this.toddlerFullNameController,
@@ -67,7 +67,8 @@ class CreateToddlerForm extends StatelessWidget {
   final GlobalKey<FormState> formKey;
   final Boolean selectedNewToddler;
   final void Function(Boolean value) onSelectedNewToddler;
-  final VoidCallback onGenerateDummyNik;
+  final Boolean selectedHasToddlerNik;
+  final void Function(Boolean value) onSelectedHasToddlerNik;
   final TextEditingController toddlerNikController;
   final TextEditingController toddlerNoKkController;
   final TextEditingController toddlerFullNameController;
@@ -128,6 +129,24 @@ class CreateToddlerForm extends StatelessWidget {
               return null;
             },
           ),
+          if (selectedNewToddler.valueBool) ...[
+            const SizedBox(height: 10),
+            BaseRadioGroupField(
+              label: 'Sudah Punya NIK?',
+              mandatory: true,
+              items: Boolean.values,
+              initialValue: selectedHasToddlerNik,
+              itemLabelBuilder: (value) => value.valueBool ? 'Sudah' : 'Belum',
+              onChanged: onSelectedHasToddlerNik,
+              validator: (value) {
+                if (value == null) {
+                  return 'Silahkan pilih apakah balita sudah punya NIK?';
+                }
+
+                return null;
+              },
+            ),
+          ],
           if (!selectedNewToddler.valueBool) ...[
             const SizedBox(height: 6),
             Container(
@@ -141,7 +160,7 @@ class CreateToddlerForm extends StatelessWidget {
                 children: [
                   Icon(
                     RemixIcon.information2Line,
-                    size: 18,
+                    size: 20,
                     color: Colors.blue.shade600,
                   ),
                   const SizedBox(width: 6),
@@ -159,42 +178,67 @@ class CreateToddlerForm extends StatelessWidget {
               ),
             ),
           ],
-          const SizedBox(height: 10),
-          BaseFormGroupField(
-            label: 'NIK Balita',
-            hint: 'Masukkan NIK balita',
-            controller: toddlerNikController,
-            mandatory: selectedNewToddler.valueBool,
-            textInputAction: .next,
-            readOnly: !selectedNewToddler.valueBool,
-            maxLength: 16,
-            keyboardType: .number,
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-            suffixIcon: selectedNewToddler.valueBool
-                ? BaseIconButton(
-                    icon: RemixIcon.dice5Line,
-                    size: 18,
-                    onPressed: onGenerateDummyNik,
-                  )
-                : null,
-            validator: !selectedNewToddler.valueBool
-                ? null
-                : (value) {
-                    if (value!.isEmpty) {
-                      return 'Silahkan masukkan NIK balita';
-                    } else {
-                      if (!value.isInt) {
-                        return 'NIK balita yang dimasukkan tidak valid';
+          if (selectedHasToddlerNik.valueBool) ...[
+            const SizedBox(height: 10),
+            BaseFormGroupField(
+              label: 'NIK Balita',
+              hint: 'Masukkan NIK balita',
+              controller: toddlerNikController,
+              mandatory: selectedNewToddler.valueBool,
+              textInputAction: .next,
+              readOnly: !selectedNewToddler.valueBool,
+              maxLength: 16,
+              keyboardType: .number,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              validator: !selectedNewToddler.valueBool
+                  ? null
+                  : (value) {
+                      if (value!.isEmpty) {
+                        return 'Silahkan masukkan NIK balita';
                       } else {
-                        if (value.length != 16) {
-                          return 'NIK balita harus berjumlah 16 digit';
+                        if (!value.isInt) {
+                          return 'NIK balita yang dimasukkan tidak valid';
+                        } else {
+                          if (value.length != 16) {
+                            return 'NIK balita harus berjumlah 16 digit';
+                          }
                         }
                       }
-                    }
 
-                    return null;
-                  },
-          ),
+                      return null;
+                    },
+            ),
+          ] else ...[
+            const SizedBox(height: 6),
+            Container(
+              width: .infinity,
+              padding: const .symmetric(vertical: 8, horizontal: 10),
+              decoration: BoxDecoration(
+                color: Colors.blue.shade100,
+                borderRadius: .circular(6),
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    RemixIcon.information2Line,
+                    size: 20,
+                    color: Colors.blue.shade600,
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      'Karena balita belum punya NIK, maka sistem akan otomatis membuatkan NIK Dummy (NIK Sementara). Jika balita sudah mempunyai NIK, silahkan perbarui data balita ini.',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: .w500,
+                        color: Colors.blue.shade600,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
           const SizedBox(height: 10),
           BaseFormGroupField(
             label: 'No. Kartu Keluarga',

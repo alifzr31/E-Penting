@@ -24,7 +24,8 @@ class CreateToddlerBody extends StatefulWidget {
 
 class _CreateToddlerBodyState extends State<CreateToddlerBody> {
   final _formKey = GlobalKey<FormState>();
-  Boolean _selectedNewToddler = Boolean.yes;
+  Boolean _selectedNewToddler = .yes;
+  Boolean _selectedHasToddlerNik = .yes;
   final _toddlerNikController = TextEditingController();
   final _toddlerNoKkController = TextEditingController();
   int? _selectedToddlerId;
@@ -83,6 +84,7 @@ class _CreateToddlerBodyState extends State<CreateToddlerBody> {
       _formKey.currentState?.reset();
     });
 
+    _selectedHasToddlerNik = .yes;
     _toddlerNikController.clear();
     _toddlerNoKkController.clear();
     _selectedToddlerId = null;
@@ -288,9 +290,10 @@ class _CreateToddlerBodyState extends State<CreateToddlerBody> {
 
                         _clearAllForm();
                       },
-                      onGenerateDummyNik: () {
-                        final dummyNik = NikHelper.generateDummyNik();
-                        _toddlerNikController.text = dummyNik;
+                      selectedHasToddlerNik: _selectedHasToddlerNik,
+                      onSelectedHasToddlerNik: (value) {
+                        _selectedHasToddlerNik = value;
+                        _toddlerNikController.clear();
 
                         setState(() {});
                       },
@@ -386,6 +389,11 @@ class _CreateToddlerBodyState extends State<CreateToddlerBody> {
                 label: 'Simpan',
                 onPressed: () {
                   if (_formKey.currentState?.validate() ?? false) {
+                    if (!_selectedHasToddlerNik.valueBool) {
+                      final dummyNik = NikHelper.generateDummyNik();
+                      _toddlerNikController.text = dummyNik;
+                    }
+
                     context.read<ToddlerCubit>().checkToddlerNik(
                       nik: _toddlerNikController.text,
                     );
