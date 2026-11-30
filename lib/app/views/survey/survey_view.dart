@@ -1,6 +1,8 @@
 import 'package:e_penting/app/cubits/survey/survey_cubit.dart';
 import 'package:e_penting/app/utils/app_env.dart';
+import 'package:e_penting/app/utils/consts/app_strings.dart';
 import 'package:e_penting/app/widgets/base_button.dart';
+import 'package:e_penting/app/widgets/base_handlestate.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,13 +16,46 @@ class SurveyView extends StatefulWidget {
 }
 
 class _SurveyViewState extends State<SurveyView> {
+  final WebUri _initialUri = WebUri('${AppEnv.prodBaseUrl}/survei');
+  InAppWebViewController? _webViewController;
   bool _isLoading = true;
   bool _isSubmitted = false;
+  bool _hasError = false;
+
+  @override
+  void dispose() {
+    _webViewController = null;
+    super.dispose();
+  }
+
+  Future<void> _retry() async {
+    if (!mounted) return;
+
+    setState(() {
+      _hasError = false;
+      _isLoading = true;
+    });
+
+    try {
+      await _webViewController?.loadUrl(
+        urlRequest: URLRequest(url: _initialUri),
+      );
+    } catch (e) {
+      if (kDebugMode) print('Survey WebView Retry Error: $e');
+      if (!mounted) return;
+
+      setState(() {
+        _isLoading = false;
+        _hasError = true;
+      });
+    }
+  }
 
   void _markSubmitted() {
     if (!_isSubmitted && mounted) {
       setState(() {
         _isSubmitted = true;
+        _hasError = false;
       });
 
       context.read<SurveyCubit>().markHasRating();
@@ -53,34 +88,84 @@ class _SurveyViewState extends State<SurveyView> {
 
   @override
   Widget build(BuildContext context) {
+    final canCloseSurvey = _isSubmitted || _hasError;
+
     return PopScope(
       canPop: false,
       child: Scaffold(
-        body: Stack(
+        body: Column(
           children: [
-            Column(
-              children: [
-                Expanded(
-                  child: SafeArea(
+            Expanded(
+              child: Stack(
+                children: [
+                  SafeArea(
                     bottom: false,
                     child: InAppWebView(
-                      initialUrlRequest: URLRequest(
-                        url: WebUri('${AppEnv.prodBaseUrl}/survei'),
-                      ),
+                      initialUrlRequest: URLRequest(url: _initialUri),
                       initialSettings: InAppWebViewSettings(
                         useShouldInterceptRequest: true,
                         useShouldInterceptFetchRequest: true,
                         useShouldInterceptAjaxRequest: true,
                         javaScriptEnabled: true,
                       ),
+                      onWebViewCreated: (controller) {
+                        _webViewController = controller;
+                      },
                       onLoadStart: (controller, url) {
+                        if (!mounted) return;
+
                         setState(() {
                           _isLoading = true;
+                          _hasError = false;
                         });
                       },
                       onLoadStop: (controller, url) async {
+                        if (!mounted) return;
+
                         setState(() {
                           _isLoading = false;
+                        });
+                      },
+                      onReceivedError: (controller, request, error) {
+                        if (!(request.isForMainFrame ?? true) || _isSubmitted) {
+                          return;
+                        }
+                        if (error.type == WebResourceErrorType.CANCELLED) {
+                          return;
+                        }
+
+                        if (kDebugMode) {
+                          print(
+                            'Survey WebView Error: type=${error.type}, desc=${error.description}, url=${request.url}',
+                          );
+                        }
+
+                        if (!mounted) return;
+
+                        setState(() {
+                          _isLoading = false;
+                          _hasError = true;
+                        });
+                      },
+                      onReceivedHttpError: (controller, request, errorResponse) {
+                        final statusCode = errorResponse.statusCode ?? 0;
+                        if (!(request.isForMainFrame ?? true) ||
+                            statusCode < 400 ||
+                            _isSubmitted) {
+                          return;
+                        }
+
+                        if (kDebugMode) {
+                          print(
+                            'Survey WebView HTTP Error: status=$statusCode, url=${request.url}',
+                          );
+                        }
+
+                        if (!mounted) return;
+
+                        setState(() {
+                          _isLoading = false;
+                          _hasError = true;
                         });
                       },
                       shouldInterceptRequest: (controller, request) async {
@@ -132,37 +217,57 @@ class _SurveyViewState extends State<SurveyView> {
                       },
                     ),
                   ),
-                ),
-                if (_isSubmitted) ...[
-                  SizedBox(
-                    width: .infinity,
-                    child: Material(
-                      elevation: 1,
-                      color: Colors.white,
-                      clipBehavior: .antiAlias,
-                      child: SafeArea(
-                        top: false,
-                        child: Padding(
-                          padding: const .symmetric(
-                            vertical: 10,
-                            horizontal: 16,
-                          ),
-                          child: BaseButton(
-                            label: 'Tutup Survey',
-                            onPressed: () {
-                              Navigator.pop(context);
-                            },
+                  if (_hasError) ...[
+                    Positioned.fill(
+                      child: ColoredBox(
+                        color: Colors.white,
+                        child: SafeArea(
+                          bottom: false,
+                          child: Padding(
+                            padding: const .all(16),
+                            child: BaseHandleState(
+                              handleType: .error,
+                              lottieWidth: 160,
+                              errorMessage: AppStrings.unknownErrorApiMessage,
+                              onRefetch: _retry,
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
+                  ],
+                  if (_isLoading && !_hasError) ...[
+                    const Positioned.fill(
+                      child: Center(child: CircularProgressIndicator()),
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
-            if (_isLoading) ...{
-              const Center(child: CircularProgressIndicator()),
-            },
+            if (canCloseSurvey) ...[
+              SizedBox(
+                width: .infinity,
+                child: Material(
+                  elevation: 1,
+                  color: Colors.white,
+                  clipBehavior: .antiAlias,
+                  child: SafeArea(
+                    top: false,
+                    child: Padding(
+                      padding: const .symmetric(vertical: 10, horizontal: 16),
+                      child: BaseButton(
+                        label: _hasError
+                            ? 'Tutup Survey Sementara'
+                            : 'Tutup Survey',
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ],
         ),
       ),
