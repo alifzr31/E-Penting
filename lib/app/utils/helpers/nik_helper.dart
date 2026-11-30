@@ -3,15 +3,21 @@ import 'dart:math' show Random;
 class NikHelper {
   static final Random _secureRandom = Random.secure();
 
-  static String generateDummyNik() {
-    const String prefix = '3273';
+  static const String _forbiddenPrefix = '3273';
 
-    String randomSuffix = '';
+  static String generateDummyNik() {
+    String prefix;
+
+    do {
+      prefix = (1000 + _secureRandom.nextInt(9000)).toString();
+    } while (prefix == _forbiddenPrefix);
+
+    final buffer = StringBuffer(prefix);
 
     for (int i = 0; i < 12; i++) {
-      randomSuffix += _secureRandom.nextInt(10).toString();
+      buffer.write(_secureRandom.nextInt(10));
     }
 
-    return '$prefix$randomSuffix';
+    return buffer.toString();
   }
 }
