@@ -89,8 +89,8 @@ class AuthCubit extends Cubit<AuthState> {
       if (isClosed || responseData == null) return;
 
       if (responseData['success']) {
-        await _storageRepository.clearAll();
         clearToken();
+        await _storageRepository.clearAll();
 
         emit(
           state.copyWith(

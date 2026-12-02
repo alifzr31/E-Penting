@@ -141,18 +141,12 @@ class BiomStorage {
   }
 
   Future<bool> delete() async {
-    final hasHardware = await checkBiometricHardware();
-    final availableBiometrics = await checkAvailableBiometrics();
-
-    if (!hasHardware || availableBiometrics.isEmpty) return false;
-
-    final authFile = await _getAuthFile();
-    if (authFile == null) return false;
-
     try {
-      await authFile.delete();
+      final storage = await BiometricStorage().getStorage(AppStrings.userData);
+      await storage.delete();
       return true;
     } catch (e) {
+      if (kDebugMode) print('Gagal menghapus kunci biometrik: $e');
       return false;
     }
   }

@@ -25,6 +25,8 @@ class MeasurementCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final status = StuntingStatus.fromString(stuntingStatus);
+
     return Card(
       elevation: 1,
       color: Colors.white,
@@ -34,72 +36,58 @@ class MeasurementCard extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const .all(16),
-          child: Column(
+          padding: const .symmetric(horizontal: 12, vertical: 10),
+          child: Row(
             children: [
-              Row(
+              Column(
+                crossAxisAlignment: .start,
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: .start,
-                      children: [
-                        Text(
-                          toddlerName,
-                          maxLines: 1,
-                          overflow: .ellipsis,
-                          style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: .w500,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          '$measurementDay, $measurementDate',
-                          maxLines: 1,
-                          overflow: .ellipsis,
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Colors.grey.shade600,
-                          ),
-                        ),
-                      ],
-                    ),
+                  Text(
+                    measurementDay,
+                    style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
                   ),
-                  const SizedBox(width: 10),
-                  Ink(
-                    padding: const .all(6),
-                    decoration: const BoxDecoration(
-                      shape: .circle,
-                      color: AppColors.softBlueColor,
-                    ),
-                    child: const Icon(
-                      RemixIcon.arrowRightWideLine,
-                      size: 16,
-                      color: AppColors.blueColor,
-                    ),
+                  const SizedBox(height: 2),
+                  Text(
+                    measurementDate,
+                    style: TextStyle(fontSize: 12, color: Colors.grey.shade800),
                   ),
                 ],
               ),
-              Padding(
-                padding: const .symmetric(vertical: 6),
-                child: Divider(height: 6, color: Colors.grey.shade300),
-              ),
-              Ink(
-                width: .infinity,
-                padding: const .symmetric(vertical: 4, horizontal: 10),
-                decoration: BoxDecoration(
-                  color: StuntingStatus.fromString(stuntingStatus).color,
-                  borderRadius: .circular(20),
-                ),
-                child: Center(
-                  child: Text(
-                    StuntingStatus.fromString(stuntingStatus).label,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: .w500,
-                      color: Colors.white,
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: .end,
+                  children: [
+                    Text(
+                      toddlerName,
+                      maxLines: 1,
+                      overflow: .ellipsis,
+                      textAlign: .right,
+                      style: const TextStyle(fontSize: 13, fontWeight: .w600),
                     ),
-                  ),
+                    const SizedBox(height: 2),
+                    Text(
+                      status.label,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: .w500,
+                        color: status.color,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Ink(
+                padding: const .all(6),
+                decoration: const BoxDecoration(
+                  shape: .circle,
+                  color: AppColors.softBlueColor,
+                ),
+                child: const Icon(
+                  RemixIcon.arrowRightWideLine,
+                  size: 16,
+                  color: AppColors.blueColor,
                 ),
               ),
             ],

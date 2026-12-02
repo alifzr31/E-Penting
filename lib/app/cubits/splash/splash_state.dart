@@ -54,6 +54,18 @@ class SplashState extends Equatable {
     );
   }
 
+  SplashState clearErrorMessage() {
+    return SplashState(
+      status: status,
+      target: target,
+      isNeedUpdate: isNeedUpdate,
+      isOpenedOnboard: isOpenedOnboard,
+      isLoggedIn: isLoggedIn,
+      isBiometricCancelled: isBiometricCancelled,
+      isBiometricPromptActive: isBiometricPromptActive,
+    );
+  }
+
   @override
   List<Object?> get props => [
     status,

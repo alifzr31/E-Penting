@@ -7,8 +7,8 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Version-3.0.0%2B39-orange" alt="Version">
-  <img src="https://img.shields.io/badge/Flutter-3.24%2B-02569B?logo=flutter&logoColor=white" alt="Flutter">
-  <img src="https://img.shields.io/badge/Dart-3.13%2B-0175C2?logo=dart&logoColor=white" alt="Dart">
+  <img src="https://img.shields.io/badge/Flutter-3.50%2B-02569B?logo=flutter&logoColor=white" alt="Flutter">
+  <img src="https://img.shields.io/badge/Dart-3.14%2B-0175C2?logo=dart&logoColor=white" alt="Dart">
   <img src="https://img.shields.io/badge/State%20Management-BLoC%20%2F%20Cubit-blue" alt="BLoC">
   <img src="https://img.shields.io/badge/Platform-Android%20%7C%20iOS-brightgreen" alt="Platform">
   <img src="https://img.shields.io/badge/License-Proprietary-red" alt="License">
@@ -223,8 +223,8 @@ Authorization: Bearer <access_token>
 ## 🚀 Memulai (Getting Started)
 
 ### Prasyarat
-- Flutter SDK `^3.24.0` atau lebih baru
-- Dart SDK `^3.13.2`
+- Flutter SDK `^3.50.0` atau lebih baru
+- Dart SDK `^3.14.0`
 - Android Studio / VS Code dengan ekstensi Flutter & Dart
 - JDK 17 (untuk Android build)
 
@@ -237,8 +237,10 @@ cd e_penting
 ### 2. Konfigurasi Environment (`.env`)
 Buat berkas `.env` di direktori *root* proyek:
 ```env
-BASE_URL=https://<domain-backend>
-BASE_API_URL=https://<domain-backend>/api
+PROD_BASE_URL=https://<domain-backend>
+PROD_BASE_API_URL=https://<domain-backend>/api
+STAGGING_BASE_URL=https://<domain-staging>
+STAGGING_BASE_API_URL=https://<domain-staging>/api
 EPENTING_SIGNATURE=XX:XX:XX:... # SHA-256 Fingerprint SSL Certificate
 ```
 

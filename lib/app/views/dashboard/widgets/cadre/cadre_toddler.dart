@@ -5,19 +5,26 @@ import 'package:e_penting/app/views/dashboard/widgets/cadre/toddler/cadre_toddle
 import 'package:e_penting/app/views/dashboard/widgets/cadre/toddler/cadre_toddler_header_section.dart';
 import 'package:e_penting/app/views/dashboard/widgets/cadre/toddler/cadre_toddler_list_section.dart';
 import 'package:e_penting/app/widgets/base_refresh_indicator.dart';
+import 'package:e_penting/app/widgets/feature_highlight.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CadreToddler extends StatefulWidget {
-  const new({super.key});
+  const new({required this.isActive, super.key});
+
+  final bool isActive;
 
   @override
   State<CadreToddler> createState() => _CadreToddlerState();
 }
 
 class _CadreToddlerState extends State<CadreToddler> {
+  bool _guideShown = false;
   final _scrollController = ScrollController();
   final _keywordController = TextEditingController();
+  final _searchKey = GlobalKey();
+  final _filterKey = GlobalKey();
+  final _addKey = GlobalKey();
   String? _keyword;
   Timer? _searchDebounce;
   final List<String> _rangeMonthAge = const [
@@ -96,6 +103,45 @@ class _CadreToddlerState extends State<CadreToddler> {
   void initState() {
     super.initState();
     _initToddlerData();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _maybeShowGuide());
+  }
+
+  @override
+  void didUpdateWidget(covariant CadreToddler oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.isActive && !oldWidget.isActive) _maybeShowGuide();
+  }
+
+  void _maybeShowGuide() {
+    if (_guideShown || !widget.isActive || !mounted) return;
+    _guideShown = true;
+
+    showFeatureHighlight(
+      context: context,
+      featureKey: 'cadre_toddler',
+      targets: [
+        featureTarget(
+          identify: 'filter',
+          key: _filterKey,
+          title: 'Filter Balita Berdasarkan Rentang Usia',
+          description:
+              'Untuk menampilkan data balita pada rentang usia tertentu saja, silakan tekan pada tombol rentang usia yang diinginkan',
+        ),
+        featureTarget(
+          identify: 'search',
+          key: _searchKey,
+          title: 'Cari Data Balita',
+          description:
+              'Untuk mencari data balita, ketikkan nama balita yang ingin dicari, lalu tekan enter',
+        ),
+        featureTarget(
+          identify: 'add',
+          key: _addKey,
+          title: 'Balita Baru',
+          description: 'Untuk menambahkan balita baru, tekan tombol ini',
+        ),
+      ],
+    );
   }
 
   @override
@@ -117,6 +163,8 @@ class _CadreToddlerState extends State<CadreToddler> {
           keywordController: _keywordController,
           onSearchToddler: _onSearchToddler,
           selectedRangeMonthAge: _selectedRangeMonthAge,
+          searchKey: _searchKey,
+          addKey: _addKey,
         ),
         Expanded(
           child: BaseRefreshIndicator(
@@ -128,6 +176,7 @@ class _CadreToddlerState extends State<CadreToddler> {
                     rangeMonthAge: _rangeMonthAge,
                     selectedRangeMonthAge: _selectedRangeMonthAge,
                     onSelectedRangeMonthAge: _onSelectedRangeMonthDate,
+                    filterKey: _filterKey,
                   ),
                 ],
                 CadreToddlerListSection(

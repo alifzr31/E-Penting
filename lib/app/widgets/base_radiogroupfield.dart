@@ -5,7 +5,7 @@ import 'package:remix_icons_flutter/remixicon_ids.dart';
 
 class BaseRadioGroupField<T> extends FormField<T> {
   BaseRadioGroupField({
-    super.key,
+    Key? key,
     String? label,
     bool mandatory = false,
     bool readOnly = false,
@@ -20,6 +20,7 @@ class BaseRadioGroupField<T> extends FormField<T> {
     Axis direction = .horizontal,
     int? crossAxisCount,
   }) : super(
+         key: key ?? ValueKey(label ?? ''),
          builder: (FormFieldState<T> state) {
            final hasError = state.hasError;
 

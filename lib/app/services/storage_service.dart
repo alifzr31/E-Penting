@@ -20,16 +20,6 @@ class StorageService {
 
   static String? _masterKey;
 
-  String? get masterKey => _masterKey;
-
-  void setMasterKey(String? key) {
-    _masterKey = key;
-  }
-
-  void clearMasterKey() {
-    _masterKey = null;
-  }
-
   bool isBiometricEnabled() {
     return _sharedPreferences.getBool(AppStrings.biometricEnabled) ?? false;
   }
@@ -104,6 +94,7 @@ class StorageService {
                 'Gagal mendekripsi userData saat menonaktifkan biometrik: $e',
               );
             }
+            return false;
           }
         }
 
@@ -193,13 +184,16 @@ class StorageService {
   }
 
   Future<void> clearAll() async {
-    try {
-      await _secureStorage.deleteStorage(key: AppStrings.userData);
-      await _biomStorage.delete();
-      _masterKey = null;
-      await _sharedPreferences.setBool(AppStrings.biometricEnabled, false);
-    } catch (e) {
-      if (kDebugMode) print('ERROR clearAll: $e');
+    if (isBiometricEnabled()) {
+      final isKeyDeleted = await _biomStorage.delete();
+
+      if (!isKeyDeleted) {
+        throw Exception('Gagal menghapus kunci biometrik');
+      }
     }
+
+    await _secureStorage.deleteStorage(key: AppStrings.userData);
+    _masterKey = null;
+    await _sharedPreferences.setBool(AppStrings.biometricEnabled, false);
   }
 }

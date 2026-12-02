@@ -10,12 +10,7 @@ class SecureStorage {
     required String key,
     required String value,
   }) async {
-    try {
-      return await _flutterSecureStorage.write(key: key, value: value);
-    } catch (e) {
-      if (kDebugMode) print(e);
-      return;
-    }
+    await _flutterSecureStorage.write(key: key, value: value);
   }
 
   Future<String?> readStorage({required String key}) async {
@@ -28,20 +23,6 @@ class SecureStorage {
   }
 
   Future<void> deleteStorage({required String key}) async {
-    try {
-      return await _flutterSecureStorage.delete(key: key);
-    } catch (e) {
-      if (kDebugMode) print(e);
-      return;
-    }
-  }
-
-  Future<void> deleteAllStorage() async {
-    try {
-      return await _flutterSecureStorage.deleteAll();
-    } catch (e) {
-      if (kDebugMode) print(e);
-      return;
-    }
+    await _flutterSecureStorage.delete(key: key);
   }
 }

@@ -2,15 +2,11 @@
 //
 //     final measurementDetail = measurementDetailFromJson(jsonString);
 
-import 'dart:convert';
 
 import 'package:equatable/equatable.dart';
 
 MeasurementDetail measurementDetailFromJson(dynamic data) =>
     MeasurementDetail.fromJson(data);
-
-String measurementDetailToJson(MeasurementDetail data) =>
-    json.encode(data.toJson());
 
 class MeasurementDetail extends Equatable {
   final int? toddlerId;

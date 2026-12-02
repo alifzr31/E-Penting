@@ -39,8 +39,12 @@ enum Boolean {
       return Boolean.no;
     }
 
+    final normalized = value.trim().toLowerCase();
+    if (normalized == '1') return Boolean.yes;
+    if (normalized == '0') return Boolean.no;
+
     return Boolean.values.firstWhere(
-      (element) => element.valueString == value,
+      (element) => element.valueString == normalized,
       orElse: () => Boolean.no,
     );
   }

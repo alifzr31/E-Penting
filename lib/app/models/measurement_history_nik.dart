@@ -2,23 +2,16 @@
 //
 //     final measurementHistoryNik = measurementHistoryNikFromJson(jsonString);
 
-import 'dart:convert';
 
 import 'package:equatable/equatable.dart';
 
 MeasurementHistoryNik measurementHistoryNikFromJson(dynamic data) =>
     MeasurementHistoryNik.fromJson(data);
 
-String measurementHistoryNikToJson(MeasurementHistoryNik data) =>
-    json.encode(data.toJson());
-
 List<MeasurementHistoryNik> listMeasurementHistoryNikFromJson(dynamic data) =>
     data
         .map<MeasurementHistoryNik>((x) => MeasurementHistoryNik.fromJson(x))
         .toList();
-
-String listMeasurementHistoryNikToJson(List<MeasurementHistoryNik> data) =>
-    json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
 
 class MeasurementHistoryNik extends Equatable {
   final DateTime? tanggalUkur;

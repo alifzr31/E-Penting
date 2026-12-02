@@ -19,9 +19,11 @@ class DioHelper {
   static void removeCancelToken(
     Map<String, CancelToken> cancelTokens, {
     required String key,
+    required CancelToken token,
   }) {
-    cancelTokens[key]?.cancel();
-    cancelTokens.remove(key);
+    if (identical(cancelTokens[key], token)) {
+      cancelTokens.remove(key);
+    }
   }
 
   static void removeAllCancelToken(Map<String, CancelToken> cancelTokens) {
@@ -59,6 +61,15 @@ class DioHelper {
 
       if (rawMessage is String && rawMessage.isNotEmpty) {
         return rawMessage;
+      }
+
+      if (rawMessage is Map) {
+        final messages = rawMessage.values
+            .map((value) => value is List ? value.join(', ') : value.toString())
+            .where((message) => message.isNotEmpty)
+            .join('\n');
+
+        if (messages.isNotEmpty) return messages;
       }
     }
 

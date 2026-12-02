@@ -95,9 +95,9 @@ class _CadreViewState extends State<CadreView> {
                 });
               },
             ),
-            const CadreMeasurement(),
-            const CadreImmunization(),
-            const CadreToddler(),
+            CadreMeasurement(isActive: _currentTab == 1),
+            CadreImmunization(isActive: _currentTab == 2),
+            CadreToddler(isActive: _currentTab == 3),
           ],
         ),
       ),

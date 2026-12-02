@@ -43,8 +43,10 @@ class CreateToddlerForm extends StatelessWidget {
     required this.onSelectedHasKiaBook,
     required this.selectedImd,
     required this.onSelectedImd,
-    required this.parentNikController,
-    required this.parentNameController,
+    required this.fatherNikController,
+    required this.fatherNameController,
+    required this.motherNikController,
+    required this.motherNameController,
     required this.parentPhoneNumberController,
     required this.addressController,
     required this.rts,
@@ -89,8 +91,10 @@ class CreateToddlerForm extends StatelessWidget {
   final void Function(Boolean value) onSelectedHasKiaBook;
   final Boolean? selectedImd;
   final void Function(Boolean value) onSelectedImd;
-  final TextEditingController parentNikController;
-  final TextEditingController parentNameController;
+  final TextEditingController fatherNikController;
+  final TextEditingController fatherNameController;
+  final TextEditingController motherNikController;
+  final TextEditingController motherNameController;
   final TextEditingController parentPhoneNumberController;
   final TextEditingController addressController;
   final List<String> rts;
@@ -188,6 +192,7 @@ class CreateToddlerForm extends StatelessWidget {
               textInputAction: .next,
               readOnly: !selectedNewToddler.valueBool,
               maxLength: 16,
+              minLength: 16,
               keyboardType: .number,
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               validator: !selectedNewToddler.valueBool
@@ -248,6 +253,7 @@ class CreateToddlerForm extends StatelessWidget {
             textInputAction: .next,
             readOnly: !selectedNewToddler.valueBool,
             maxLength: 16,
+            minLength: 16,
             keyboardType: .number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             validator: !selectedNewToddler.valueBool
@@ -281,6 +287,8 @@ class CreateToddlerForm extends StatelessWidget {
                   : (value) {
                       if (value!.isEmpty) {
                         return 'Silahkan masukkan nama lengkap balita';
+                      } else if (value.trim().length < 2) {
+                        return 'Nama lengkap balita minimal 2 karakter';
                       }
 
                       return null;
@@ -381,6 +389,8 @@ class CreateToddlerForm extends StatelessWidget {
                 : (value) {
                     if (value!.isEmpty) {
                       return 'Silahkan masukkan anak ke berapa';
+                    } else if (int.tryParse(value) == null) {
+                      return 'Anak ke harus berupa angka bulat';
                     }
 
                     return null;
@@ -578,26 +588,27 @@ class CreateToddlerForm extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           BaseFormGroupField(
-            label: 'NIK Orang Tua atau NIK Panti',
-            hint: 'Masukkan NIK orang tua atau NIK panti',
-            controller: parentNikController,
+            label: 'NIK Ayah',
+            hint: 'Masukkan NIK ayah',
+            controller: fatherNikController,
             mandatory: selectedNewToddler.valueBool,
             readOnly: !selectedNewToddler.valueBool,
             textInputAction: .next,
             maxLength: 16,
+            minLength: 16,
             keyboardType: .number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             validator: !selectedNewToddler.valueBool
                 ? null
                 : (value) {
                     if (value!.isEmpty) {
-                      return 'Silahkan masukkan NIK orang tua atau NIK panti';
+                      return 'Silahkan masukkan NIK ayah';
                     } else {
                       if (!value.isInt) {
-                        return 'NIK orang tua atau NIK panti yang dimasukkan tidak valid';
+                        return 'NIK ayah yang dimasukkan tidak valid';
                       } else {
                         if (value.length != 16) {
-                          return 'NIK orang tua atau NIK panti harus berjumlah 16 digit';
+                          return 'NIK ayah harus berjumlah 16 digit';
                         }
                       }
                     }
@@ -607,9 +618,9 @@ class CreateToddlerForm extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           BaseFormGroupField(
-            label: 'Nama Orang Tua atau Nama Panti',
-            hint: 'Masukkan nama orang tua atau nama panti',
-            controller: parentNameController,
+            label: 'Nama Ayah',
+            hint: 'Masukkan nama ayah',
+            controller: fatherNameController,
             mandatory: selectedNewToddler.valueBool,
             textInputAction: .next,
             readOnly: !selectedNewToddler.valueBool,
@@ -617,7 +628,9 @@ class CreateToddlerForm extends StatelessWidget {
                 ? null
                 : (value) {
                     if (value!.isEmpty) {
-                      return 'Silahkan masukkan nama orang tua atau nama panti';
+                      return 'Silahkan masukkan nama ayah';
+                    } else if (value.trim().length < 2) {
+                      return 'nama ayah minimal 2 karakter';
                     }
 
                     return null;
@@ -625,25 +638,77 @@ class CreateToddlerForm extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           BaseFormGroupField(
-            label: 'No. HP Orang Tua atau No. HP Panti',
-            hint: 'Masukkan no. hp orang tua atau no. hp panti',
-            controller: parentPhoneNumberController,
+            label: 'NIK Ibu',
+            hint: 'Masukkan NIK ibu',
+            controller: motherNikController,
             mandatory: selectedNewToddler.valueBool,
-            textInputAction: .next,
             readOnly: !selectedNewToddler.valueBool,
-            keyboardType: .phone,
+            textInputAction: .next,
+            maxLength: 16,
+            minLength: 16,
+            keyboardType: .number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             validator: !selectedNewToddler.valueBool
                 ? null
                 : (value) {
                     if (value!.isEmpty) {
-                      return 'Silahkan masukkan no. hp orang tua atau no. hp panti';
+                      return 'Silahkan masukkan NIK ibu';
+                    } else {
+                      if (!value.isInt) {
+                        return 'NIK ibu yang dimasukkan tidak valid';
+                      } else {
+                        if (value.length != 16) {
+                          return 'NIK ibu harus berjumlah 16 digit';
+                        }
+                      }
+                    }
+
+                    return null;
+                  },
+          ),
+          const SizedBox(height: 10),
+          BaseFormGroupField(
+            label: 'Nama Ibu',
+            hint: 'Masukkan nama ibu',
+            controller: motherNameController,
+            mandatory: selectedNewToddler.valueBool,
+            textInputAction: .next,
+            readOnly: !selectedNewToddler.valueBool,
+            validator: !selectedNewToddler.valueBool
+                ? null
+                : (value) {
+                    if (value!.isEmpty) {
+                      return 'Silahkan masukkan nama ibu';
+                    } else if (value.trim().length < 2) {
+                      return 'nama ibu minimal 2 karakter';
+                    }
+
+                    return null;
+                  },
+          ),
+          const SizedBox(height: 10),
+          BaseFormGroupField(
+            label: 'No. HP Orang Tua',
+            hint: 'Masukkan no. hp orang tua',
+            controller: parentPhoneNumberController,
+            mandatory: selectedNewToddler.valueBool,
+            textInputAction: .next,
+            readOnly: !selectedNewToddler.valueBool,
+            keyboardType: .phone,
+            maxLength: 15,
+            minLength: 10,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+            validator: !selectedNewToddler.valueBool
+                ? null
+                : (value) {
+                    if (value!.isEmpty) {
+                      return 'Silahkan masukkan no. hp orang tua';
                     } else {
                       if (!value.isNumeric) {
-                        return 'No. hp orang tua atau no. hp panti yang dimasukkan tidak valid';
+                        return 'No. hp orang tua yang dimasukkan tidak valid';
                       } else {
-                        if (value.length < 10 || value.length > 14) {
-                          return 'No. hp orang tua atau no. hp panti harus terdiri dari 10 sampai 14 digit';
+                        if (value.length < 10 || value.length > 15) {
+                          return 'No. hp orang tua harus terdiri dari 10 sampai 15 digit';
                         }
                       }
                     }

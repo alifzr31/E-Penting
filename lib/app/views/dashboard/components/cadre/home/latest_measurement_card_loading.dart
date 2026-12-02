@@ -17,56 +17,46 @@ class LatestMeasurementCardLoading extends StatelessWidget {
             margin: index == 4 ? .zero : const .only(bottom: 10),
             shape: RoundedRectangleBorder(borderRadius: .circular(10)),
             child: Padding(
-              padding: const .all(16),
-              child: Column(
+              padding: const .symmetric(horizontal: 12, vertical: 10),
+              child: Row(
                 children: [
-                  Row(
+                  Column(
+                    crossAxisAlignment: .start,
                     children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: .start,
-                          children: [
-                            const Text(
-                              'XXXXXXXXXXXXXXXXXXXXXXXX',
-                              maxLines: 1,
-                              overflow: .ellipsis,
-                              style: TextStyle(fontSize: 14, fontWeight: .w500),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              'XXXXXX, XXXXXXXXXXX',
-                              maxLines: 1,
-                              overflow: .ellipsis,
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: Colors.grey.shade600,
-                              ),
-                            ),
-                          ],
-                        ),
+                      const Text(
+                        'XXXXXXX',
+                        style: TextStyle(fontSize: 12),
                       ),
-                      const SizedBox(width: 10),
-                      Container(
-                        height: 28,
-                        width: 28,
-                        foregroundDecoration: const BoxDecoration(
-                          shape: .circle,
-                          color: AppColors.softBlueColor,
-                        ),
+                      const SizedBox(height: 2),
+                      Text(
+                        'XXXXXXXXXXX',
+                        style: TextStyle(fontSize: 12, color: Colors.grey.shade800),
                       ),
                     ],
                   ),
-                  Padding(
-                    padding: const .symmetric(vertical: 6),
-                    child: Divider(height: 6, color: Colors.grey.shade300),
+                  const SizedBox(width: 10),
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: .end,
+                      children: [
+                        Text(
+                          'XXXXXXXXXXXXXXXXXX',
+                          maxLines: 1,
+                          overflow: .ellipsis,
+                          style: TextStyle(fontSize: 13, fontWeight: .w600),
+                        ),
+                        SizedBox(height: 2),
+                        Text('XXXXXX', style: TextStyle(fontSize: 12)),
+                      ],
+                    ),
                   ),
+                  const SizedBox(width: 8),
                   Container(
-                    height: 24,
-                    width: .infinity,
-                    padding: const .symmetric(vertical: 4, horizontal: 10),
-                    foregroundDecoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: .circular(20),
+                    height: 28,
+                    width: 28,
+                    foregroundDecoration: const BoxDecoration(
+                      shape: .circle,
+                      color: AppColors.softBlueColor,
                     ),
                   ),
                 ],

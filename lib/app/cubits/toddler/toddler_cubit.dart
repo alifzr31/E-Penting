@@ -125,7 +125,10 @@ class ToddlerCubit extends Cubit<ToddlerState> {
       );
       _currentToddlerPage++;
     } on RequestCancelledException {
-      return;
+      // A newer request replaced this one. Do not leave the list on loading.
+      if (!isClosed) {
+        emit(state.copyWith(toddlerStatus: .success));
+      }
     } catch (e) {
       if (isClosed) return;
 
@@ -148,7 +151,9 @@ class ToddlerCubit extends Cubit<ToddlerState> {
 
       emit(state.copyWith(toddlerStatus: .success, toddlers: toddlers));
     } on RequestCancelledException {
-      return;
+      if (!isClosed) {
+        emit(state.copyWith(toddlerStatus: .success));
+      }
     } catch (e) {
       if (isClosed) return;
 
@@ -288,8 +293,11 @@ class ToddlerCubit extends Cubit<ToddlerState> {
     bool? kiaBayiKecil,
     int? hasKiaBook,
     int? imd,
-    String? parentNik,
-    String? parentName,
+    bool? isDummy,
+    String? fatherNik,
+    String? fatherName,
+    String? motherNik,
+    String? motherName,
     String? parentPhoneNumber,
     String? address,
     String? rt,
@@ -319,8 +327,11 @@ class ToddlerCubit extends Cubit<ToddlerState> {
         kiaBayiKecil: kiaBayiKecil,
         hasKiaBook: hasKiaBook,
         imd: imd,
-        parentNik: parentNik,
-        parentName: parentName,
+        isDummy: isDummy,
+        fatherNik: fatherNik,
+        fatherName: fatherName,
+        motherNik: motherNik,
+        motherName: motherName,
         parentPhoneNumber: parentPhoneNumber,
         address: address,
         rt: rt,
@@ -368,8 +379,10 @@ class ToddlerCubit extends Cubit<ToddlerState> {
     bool? kiaBayiKecil,
     int? hasKiaBook,
     int? imd,
-    String? parentNik,
-    String? parentName,
+    String? fatherNik,
+    String? fatherName,
+    String? motherNik,
+    String? motherName,
     String? parentPhoneNumber,
     String? address,
     String? rt,
@@ -400,8 +413,10 @@ class ToddlerCubit extends Cubit<ToddlerState> {
         kiaBayiKecil: kiaBayiKecil,
         hasKiaBook: hasKiaBook,
         imd: imd,
-        parentNik: parentNik,
-        parentName: parentName,
+        fatherNik: fatherNik,
+        fatherName: fatherName,
+        motherNik: motherNik,
+        motherName: motherName,
         parentPhoneNumber: parentPhoneNumber,
         address: address,
         rt: rt,

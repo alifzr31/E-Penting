@@ -13,13 +13,8 @@ import 'package:equatable/equatable.dart';
 Measurement measurementFromJson(String str) =>
     Measurement.fromJson(json.decode(str));
 
-String measurementToJson(Measurement data) => json.encode(data.toJson());
-
 List<Measurement> listMeasurementFromJson(dynamic data) =>
     data.map<Measurement>((x) => Measurement.fromJson(x)).toList();
-
-String listMeasurementToJson(List<Measurement> data) =>
-    json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
 
 class Measurement extends Equatable {
   final int? idPengukuran;

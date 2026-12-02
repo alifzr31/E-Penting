@@ -55,8 +55,15 @@ class CadreMeasurementListSection extends StatelessWidget {
                 ),
               );
             case .success:
+            case .loading:
+            case .initial:
               final measurements = state.measurements;
               final hasMore = state.hasMoreMeasurement;
+
+              if (measurements.isEmpty &&
+                  state.measurementStatus != .success) {
+                return const MeasurementCardLoading();
+              }
 
               return measurements.isEmpty
                   ? SafeArea(
@@ -147,8 +154,6 @@ class CadreMeasurementListSection extends StatelessWidget {
                         },
                       ),
                     );
-            default:
-              return const MeasurementCardLoading();
           }
         },
       ),

@@ -166,7 +166,7 @@ class SplashCubit extends Cubit<SplashState> {
         _authCubit.setToken(userJson[AppStrings.accessToken]);
 
         emit(
-          state.copyWith(
+          state.clearErrorMessage().copyWith(
             status: .success,
             isNeedUpdate: false,
             isOpenedOnboard: true,
@@ -201,10 +201,11 @@ class SplashCubit extends Cubit<SplashState> {
           e.code == .userCanceled ||
           e.code == .timeout) {
         emit(
-          state.copyWith(
+          state.clearErrorMessage().copyWith(
             status: .success,
             isBiometricCancelled: true,
             isBiometricPromptActive: false,
+            target: .login,
           ),
         );
         return;
@@ -219,11 +220,12 @@ class SplashCubit extends Cubit<SplashState> {
 
       if (isTemporaryLockout) {
         emit(
-          state.copyWith(
+          state.clearErrorMessage().copyWith(
             status: .success,
             isBiometricCancelled: true,
             isBiometricPromptActive: false,
             errorMessage: 'Sensor sidik jari terkunci sementara, silahkan coba beberapa saat lagi.',
+            target: .login,
           ),
         );
         return;
@@ -242,11 +244,12 @@ class SplashCubit extends Cubit<SplashState> {
 
       if (isRetryableSensorError && !isPermanentlyInvalidated) {
         emit(
-          state.copyWith(
+          state.clearErrorMessage().copyWith(
             status: .success,
             isBiometricCancelled: true,
             isBiometricPromptActive: false,
             errorMessage: 'Gagal memindai sidik jari, silahkan coba lagi.',
+            target: .login,
           ),
         );
         return;

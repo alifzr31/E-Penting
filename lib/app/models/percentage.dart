@@ -2,19 +2,13 @@
 //
 //     final percentage = percentageFromJson(jsonString);
 
-import 'dart:convert';
 
 import 'package:equatable/equatable.dart';
 
 Percentage percentageFromJson(dynamic data) => Percentage.fromJson(data);
 
-String percentageToJson(Percentage data) => json.encode(data.toJson());
-
 List<Percentage> listPercentageFromJson(dynamic data) =>
     data.map<Percentage>((x) => Percentage.fromJson(x)).toList();
-
-String listPercentageToJson(List<Percentage> data) =>
-    json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
 
 class Percentage extends Equatable {
   final String? jenisKelamin;

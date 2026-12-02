@@ -34,7 +34,7 @@ class StatService {
 
       rethrow;
     } finally {
-      DioHelper.removeCancelToken(_cancelTokens, key: key);
+      DioHelper.removeCancelToken(_cancelTokens, key: key, token: cancelToken);
     }
   }
 

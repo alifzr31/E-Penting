@@ -12,6 +12,8 @@ class CadreToddlerHeaderSection extends StatelessWidget {
     required this.keywordController,
     required this.onSearchToddler,
     required this.selectedRangeMonthAge,
+    this.searchKey,
+    this.addKey,
     super.key,
   });
 
@@ -19,6 +21,8 @@ class CadreToddlerHeaderSection extends StatelessWidget {
   final TextEditingController keywordController;
   final void Function(String? value) onSearchToddler;
   final String? selectedRangeMonthAge;
+  final GlobalKey? searchKey;
+  final GlobalKey? addKey;
 
   @override
   Widget build(BuildContext context) {
@@ -43,6 +47,7 @@ class CadreToddlerHeaderSection extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 BaseFormField(
+                  key: searchKey,
                   hint: 'Cari berdasarkan nama balita',
                   controller: keywordController,
                   prefixIcon: const Icon(RemixIcon.search2Line, size: 18),
@@ -50,6 +55,7 @@ class CadreToddlerHeaderSection extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 BaseOutlineButtonIcon(
+                  key: addKey,
                   width: .infinity,
                   icon: RemixIcon.addLine,
                   label: 'Tambah Balita',

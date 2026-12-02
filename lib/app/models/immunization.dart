@@ -2,19 +2,13 @@
 //
 //     final immunization = immunizationFromJson(jsonString);
 
-import 'dart:convert';
 
 import 'package:equatable/equatable.dart';
 
 Immunization immunizationFromJson(dynamic data) => Immunization.fromJson(data);
 
-String immunizationToJson(Immunization data) => json.encode(data.toJson());
-
 List<Immunization> listImmunizationFromJson(dynamic data) =>
     data.map<Immunization>((x) => Immunization.fromJson(x)).toList();
-
-String listImmunizationToJson(List<Immunization> data) =>
-    json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
 
 class Immunization extends Equatable {
   final int? idImunisasi;

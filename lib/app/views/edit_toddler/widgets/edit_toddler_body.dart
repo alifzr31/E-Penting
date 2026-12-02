@@ -6,6 +6,7 @@ import 'package:e_penting/app/utils/extensions/date_time_extension.dart';
 import 'package:e_penting/app/utils/enums/boolean.dart';
 import 'package:e_penting/app/utils/enums/gender.dart';
 import 'package:e_penting/app/utils/extensions/string_extension.dart';
+import 'package:e_penting/app/utils/helpers/form_error_helper.dart';
 import 'package:e_penting/app/views/edit_toddler/widgets/edit_toddler_form.dart';
 import 'package:e_penting/app/widgets/base_button.dart';
 import 'package:e_penting/app/widgets/show_customtoast.dart';
@@ -39,8 +40,10 @@ class _EditToddlerBodyState extends State<EditToddlerBody> {
   Boolean? _selectedKiaBayiKecil;
   Boolean? _selectedHasKiaBook;
   Boolean? _selectedImd;
-  final _parentNikController = TextEditingController();
-  final _parentNameController = TextEditingController();
+  final _fatherNikController = TextEditingController();
+  final _fatherNameController = TextEditingController();
+  final _motherNikController = TextEditingController();
+  final _motherNameController = TextEditingController();
   final _parentPhoneNumberController = TextEditingController();
   final _addressController = TextEditingController();
   final List<String> _rts = List.generate(99, (index) {
@@ -69,6 +72,7 @@ class _EditToddlerBodyState extends State<EditToddlerBody> {
 
     await toddlerCubit.fetchDetailToddler(id: id).then((_) {
       final toddlerDetailStatus = toddlerCubit.state.toddlerDetailStatus;
+      final detailError = toddlerCubit.state.toddlerDetailErrorMessage;
       final userProfile = authCubit.state.profile;
 
       if (!mounted) return;
@@ -76,13 +80,12 @@ class _EditToddlerBodyState extends State<EditToddlerBody> {
       switch (toddlerDetailStatus) {
         case .error:
           context.loaderOverlay.hide();
-          showCustomToast(
-            context,
-            type: .error,
-            title: 'Ambil Data Balita Gagal',
-            description: toddlerCubit.state.toddlerDetailErrorMessage,
-          );
-          Navigator.pop(context);
+          _showErrorDialog(
+            'Ambil Data Balita Gagal',
+            detailError ?? 'Terjadi kesalahan.',
+          ).then((_) {
+            if (mounted) Navigator.pop(context);
+          });
           return;
         case .success:
           context.loaderOverlay.hide();
@@ -101,8 +104,8 @@ class _EditToddlerBodyState extends State<EditToddlerBody> {
     _toddlerNikController.text = toddlerDetail.nikAnak ?? '';
     _toddlerNoKkController.text = toddlerDetail.noKk ?? '';
     _toddlerFullNameController.text = toddlerDetail.namaAnak ?? '';
-    _selectedBornDate = toddlerDetail.tanggalLahir;
-    _bornDateController.text = toddlerDetail.tanggalLahir?.dayMonthYear() ?? '';
+    _selectedBornDate = toddlerDetail.tanggalLahir ?? DateTime.now();
+    _bornDateController.text = _selectedBornDate?.dayMonthYear() ?? '';
     _selectedGender = Gender.fromApi(toddlerDetail.jenisKelamin);
     _toddlerNumberController.text = toddlerDetail.anakKe?.toString() ?? '';
     _toddlerWeightController.text = toddlerDetail.beratLahir?.toString() ?? '';
@@ -112,17 +115,23 @@ class _EditToddlerBodyState extends State<EditToddlerBody> {
     _gestationalAgeController.text =
         toddlerDetail.usiaKehamilan?.toString() ?? '';
     _selectedKiaBayiKecil = Boolean.fromBool(toddlerDetail.kiaBayiKecil);
-    _selectedHasKiaBook = Boolean.fromBool(toddlerDetail.kia);
-    _selectedImd = Boolean.fromBool(toddlerDetail.imd);
-    _parentNikController.text = toddlerDetail.nikAyah ?? '';
-    _parentNameController.text = toddlerDetail.namaAyah ?? '';
+    _selectedHasKiaBook = toddlerDetail.kia == null
+        ? .yes
+        : Boolean.fromBool(toddlerDetail.kia);
+    _selectedImd = toddlerDetail.imd == null
+        ? .yes
+        : Boolean.fromBool(toddlerDetail.imd);
+    _fatherNikController.text = toddlerDetail.nikAyah ?? '';
+    _fatherNameController.text = toddlerDetail.namaAyah ?? '';
+    _motherNikController.text = toddlerDetail.nikIbu ?? '';
+    _motherNameController.text = toddlerDetail.namaIbu ?? '';
     _parentPhoneNumberController.text = toddlerDetail.nomorTelepon ?? '';
     _addressController.text = toddlerDetail.alamat ?? '';
     _selectedRt.value = toddlerDetail.rt?.formatRt(_rts);
     _selectedRw.value = toddlerDetail.rw?.formatRw(_rws);
-    _selectedBandungResident = Boolean.fromBool(
-      toddlerDetail.pendudukKotaBandung,
-    );
+    _selectedBandungResident = toddlerDetail.pendudukKotaBandung == null
+        ? .yes
+        : Boolean.fromBool(toddlerDetail.pendudukKotaBandung);
     _districtNameController.text = userProfile.namaKecamatan ?? '';
     _selectedDistrictId = userProfile.kecamatan;
     _subDistrictNameController.text = userProfile.namaKelurahan ?? '';
@@ -151,8 +160,10 @@ class _EditToddlerBodyState extends State<EditToddlerBody> {
     _toddlerHeightController.dispose();
     _toddlerHeadCircumferenceController.dispose();
     _gestationalAgeController.dispose();
-    _parentNikController.dispose();
-    _parentNameController.dispose();
+    _fatherNikController.dispose();
+    _fatherNameController.dispose();
+    _motherNikController.dispose();
+    _motherNameController.dispose();
     _parentPhoneNumberController.dispose();
     _addressController.dispose();
     _selectedRt.dispose();
@@ -161,6 +172,121 @@ class _EditToddlerBodyState extends State<EditToddlerBody> {
     _subDistrictNameController.dispose();
     _healthFacilityNameController.dispose();
     super.dispose();
+  }
+
+  Future<void> _showErrorDialog(String title, String message) {
+    return showDialog<void>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text(title),
+          content: Text(message),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Mengerti'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  void _showValidationErrors() {
+    final formContext = _formKey.currentContext;
+    if (formContext == null) return;
+
+    final errors = collectFormErrors(formContext);
+    if (errors.isEmpty) return;
+
+    showDialog<void>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text('Periksa Kembali Data'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: .min,
+              crossAxisAlignment: .start,
+              children: [
+                const Text('Beberapa input belum sesuai:'),
+                const SizedBox(height: 8),
+                ...errors.map((error) => Text('• $error')),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Mengerti'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Future<void> _confirmAndSubmit() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text('Konfirmasi Data Balita'),
+          content: Column(
+            mainAxisSize: .min,
+            crossAxisAlignment: .start,
+            children: [
+              Text('Nama: ${_toddlerFullNameController.text}'),
+              Text('Tanggal Lahir: ${_bornDateController.text}'),
+              Text('NIK Ayah: ${_fatherNikController.text}'),
+              Text('NIK Ibu: ${_motherNikController.text}'),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Batal'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Lanjut Simpan'),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (confirmed != true || !mounted) return;
+
+    context.read<ToddlerCubit>().editToddler(
+      toddlerId: widget.toddlerId,
+      toddlerNik: _toddlerNikController.text,
+      toddlerNoKk: _toddlerNoKkController.text,
+      toddlerName: _toddlerFullNameController.text,
+      toddlerBornDate: _selectedBornDate,
+      toddlerGender: _selectedGender?.label,
+      toddlerNumber: _toddlerNumberController.text,
+      toddlerWeight: _toddlerWeightController.text,
+      toddlerHeight: _toddlerHeightController.text,
+      toddlerHeadCircumference: _toddlerHeadCircumferenceController.text,
+      gestationalAge: _gestationalAgeController.text,
+      kiaBayiKecil: _selectedKiaBayiKecil?.valueBool,
+      hasKiaBook: _selectedHasKiaBook?.valueNumber,
+      imd: _selectedImd?.valueNumber,
+      fatherNik: _fatherNikController.text,
+      fatherName: _fatherNameController.text,
+      motherNik: _motherNikController.text,
+      motherName: _motherNameController.text,
+      parentPhoneNumber: _parentPhoneNumberController.text,
+      address: _addressController.text,
+      rt: _selectedRt.value,
+      rw: _selectedRw.value,
+      isBandungResident: _selectedBandungResident?.valueNumber,
+      districtId: _selectedDistrictId,
+      subDistrictId: _selectedSubDistrictId,
+      healthFacilityId: _selectedHealthFacilityId,
+      healthPostId: _selectedHealthPostId,
+    );
   }
 
   @override
@@ -184,11 +310,9 @@ class _EditToddlerBodyState extends State<EditToddlerBody> {
             Navigator.pop(context, true);
           case .error:
             context.loaderOverlay.hide();
-            showCustomToast(
-              context,
-              type: .error,
-              title: 'Edit Balita Gagal',
-              description: state.formErrorMessage,
+            _showErrorDialog(
+              'Edit Balita Gagal',
+              state.formErrorMessage ?? 'Terjadi kesalahan.',
             );
           default:
         }
@@ -250,8 +374,10 @@ class _EditToddlerBodyState extends State<EditToddlerBody> {
                           _selectedImd = value;
                         });
                       },
-                      parentNikController: _parentNikController,
-                      parentNameController: _parentNameController,
+                      fatherNikController: _fatherNikController,
+                      fatherNameController: _fatherNameController,
+                      motherNikController: _motherNikController,
+                      motherNameController: _motherNameController,
                       parentPhoneNumberController: _parentPhoneNumberController,
                       addressController: _addressController,
                       rts: _rts,
@@ -293,36 +419,12 @@ class _EditToddlerBodyState extends State<EditToddlerBody> {
                 icon: RemixIcon.save3Line,
                 label: 'Simpan Data',
                 onPressed: () {
-                  if (_formKey.currentState?.validate() ?? false) {
-                    context.read<ToddlerCubit>().editToddler(
-                      toddlerId: widget.toddlerId,
-                      toddlerNik: _toddlerNikController.text,
-                      toddlerNoKk: _toddlerNoKkController.text,
-                      toddlerName: _toddlerFullNameController.text,
-                      toddlerBornDate: _selectedBornDate,
-                      toddlerGender: _selectedGender?.label,
-                      toddlerNumber: _toddlerNumberController.text,
-                      toddlerWeight: _toddlerWeightController.text,
-                      toddlerHeight: _toddlerHeightController.text,
-                      toddlerHeadCircumference:
-                          _toddlerHeadCircumferenceController.text,
-                      gestationalAge: _gestationalAgeController.text,
-                      kiaBayiKecil: _selectedKiaBayiKecil?.valueBool,
-                      hasKiaBook: _selectedHasKiaBook?.valueNumber,
-                      imd: _selectedImd?.valueNumber,
-                      parentNik: _parentNikController.text,
-                      parentName: _parentNameController.text,
-                      parentPhoneNumber: _parentPhoneNumberController.text,
-                      address: _addressController.text,
-                      rt: _selectedRt.value,
-                      rw: _selectedRw.value,
-                      isBandungResident: _selectedBandungResident?.valueNumber,
-                      districtId: _selectedDistrictId,
-                      subDistrictId: _selectedSubDistrictId,
-                      healthFacilityId: _selectedHealthFacilityId,
-                      healthPostId: _selectedHealthPostId,
-                    );
+                  if (!(_formKey.currentState?.validate() ?? false)) {
+                    _showValidationErrors();
+                    return;
                   }
+
+                  _confirmAndSubmit();
                 },
               ),
             ),

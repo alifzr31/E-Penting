@@ -126,7 +126,9 @@ class ImmunizationCubit extends Cubit<ImmunizationState> {
       );
       _currentImmunizationPage++;
     } on RequestCancelledException {
-      return;
+      if (!isClosed) {
+        emit(state.copyWith(immunizationStatus: .success));
+      }
     } catch (e) {
       if (isClosed) return;
 
@@ -156,7 +158,9 @@ class ImmunizationCubit extends Cubit<ImmunizationState> {
         ),
       );
     } on RequestCancelledException {
-      return;
+      if (!isClosed) {
+        emit(state.copyWith(immunizationStatus: .success));
+      }
     } catch (e) {
       if (isClosed) return;
 

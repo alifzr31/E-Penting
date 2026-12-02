@@ -285,7 +285,10 @@ class MeasurementCubit extends Cubit<MeasurementState> {
       );
       _currentMeasurementPage++;
     } on RequestCancelledException {
-      return;
+      // A newer request replaced this one. Do not leave the list on loading.
+      if (!isClosed) {
+        emit(state.copyWith(measurementStatus: .success));
+      }
     } catch (e) {
       if (isClosed) return;
 
@@ -312,7 +315,9 @@ class MeasurementCubit extends Cubit<MeasurementState> {
         state.copyWith(measurementStatus: .success, measurements: measurements),
       );
     } on RequestCancelledException {
-      return;
+      if (!isClosed) {
+        emit(state.copyWith(measurementStatus: .success));
+      }
     } catch (e) {
       if (isClosed) return;
 

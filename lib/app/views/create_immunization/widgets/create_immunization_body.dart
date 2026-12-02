@@ -27,6 +27,14 @@ class _CreateImmunizationBodyState extends State<CreateImmunizationBody> {
   final List<ImmunizationType> _selectedImmunizationType = [];
 
   @override
+  void initState() {
+    super.initState();
+    _selectedImmunizationDate = DateTime.now();
+    _immunizationDateController.text =
+        _selectedImmunizationDate!.dayMonthYear();
+  }
+
+  @override
   void dispose() {
     _immunizationDateController.dispose();
     _toddlerNameController.dispose();

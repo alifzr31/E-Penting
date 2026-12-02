@@ -2,19 +2,13 @@
 //
 //     final toddler = toddlerFromJson(jsonString);
 
-import 'dart:convert';
 
 import 'package:equatable/equatable.dart';
 
 Toddler toddlerFromJson(dynamic data) => Toddler.fromJson(data);
 
-String toddlerToJson(Toddler data) => json.encode(data.toJson());
-
 List<Toddler> listToddlerFromJson(dynamic data) =>
     data.map<Toddler>((x) => Toddler.fromJson(x)).toList();
-
-String listToddlerToJson(List<Toddler> data) =>
-    json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
 
 class Toddler extends Equatable {
   final int? id;
@@ -29,6 +23,8 @@ class Toddler extends Equatable {
   final String? noKk;
   final String? nikAyah;
   final String? namaAyah;
+  final String? nikIbu;
+  final String? namaIbu;
   final String? nomorTelepon;
   final String? provinsi;
   final String? kota;
@@ -62,6 +58,8 @@ class Toddler extends Equatable {
     this.noKk,
     this.nikAyah,
     this.namaAyah,
+    this.nikIbu,
+    this.namaIbu,
     this.nomorTelepon,
     this.provinsi,
     this.kota,
@@ -116,6 +114,8 @@ class Toddler extends Equatable {
     lingkarKepalaLahir,
     usiaKehamilan,
     kiaBayiKecil,
+    nikIbu,
+    namaIbu,
   ];
 
   factory Toddler.fromJson(Map<String, dynamic> json) => Toddler(
@@ -133,6 +133,8 @@ class Toddler extends Equatable {
     noKk: json["nomor_kk"] ?? json["no_kk"],
     nikAyah: json["nik_ayah"],
     namaAyah: json["nama_ayah"],
+    nikIbu: json["nik_ibu"],
+    namaIbu: json["nama_ibu"],
     nomorTelepon: json["nomor_telepon"],
     provinsi: json["provinsi"],
     kota: json["kota"],
@@ -185,6 +187,8 @@ class Toddler extends Equatable {
     "no_kk": noKk,
     "nik_ayah": nikAyah,
     "nama_ayah": namaAyah,
+    "nik_ibu": nikIbu,
+    "nama_ibu": namaIbu,
     "nomor_telepon": nomorTelepon,
     "provinsi": provinsi,
     "kota": kota,

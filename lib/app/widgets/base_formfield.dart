@@ -53,6 +53,7 @@ class BaseFormField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      key: key,
       controller: controller,
       focusNode: focusNode,
       maxLines: maxLines,
@@ -129,7 +130,7 @@ class BaseFormField extends StatelessWidget {
   }
 }
 
-class BaseFormGroupField extends StatelessWidget {
+class BaseFormGroupField extends StatefulWidget {
   const new({
     super.key,
     required this.label,
@@ -145,6 +146,7 @@ class BaseFormGroupField extends StatelessWidget {
     this.textInputAction,
     this.maxLines = 1,
     this.maxLength,
+    this.minLength,
     this.validator,
     this.helperText,
     this.helperTextColor,
@@ -169,6 +171,7 @@ class BaseFormGroupField extends StatelessWidget {
   final TextInputAction? textInputAction;
   final int? maxLines;
   final int? maxLength;
+  final int? minLength;
   final String? Function(String?)? validator;
   final String? helperText;
   final Color? helperTextColor;
@@ -180,7 +183,131 @@ class BaseFormGroupField extends StatelessWidget {
   final void Function()? onTap;
 
   @override
+  State<BaseFormGroupField> createState() => _BaseFormGroupFieldState();
+}
+
+class _BaseFormGroupFieldState extends State<BaseFormGroupField> {
+  bool _touched = false;
+  String? _error;
+  late final FocusNode _focusNode;
+
+  @override
+  void initState() {
+    super.initState();
+    _focusNode = widget.focusNode ?? FocusNode();
+    _focusNode.addListener(_onFocusChanged);
+    widget.controller?.addListener(_onControllerChanged);
+    _syncError();
+  }
+
+  @override
+  void didUpdateWidget(covariant BaseFormGroupField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.controller != widget.controller) {
+      oldWidget.controller?.removeListener(_onControllerChanged);
+      widget.controller?.addListener(_onControllerChanged);
+    }
+
+    // "Balita Baru" toggles the validator between null and active. Re-sync so
+    // the border does not keep an error from the previous mode.
+    if ((oldWidget.validator == null) != (widget.validator == null)) {
+      _syncError();
+    }
+  }
+
+  @override
+  void dispose() {
+    _focusNode.removeListener(_onFocusChanged);
+    widget.controller?.removeListener(_onControllerChanged);
+    if (widget.focusNode == null) _focusNode.dispose();
+    super.dispose();
+  }
+
+  void _onFocusChanged() {
+    if (mounted) setState(() {});
+  }
+
+  void _syncError() {
+    final text = widget.controller?.text ?? widget.initialValue ?? '';
+    final nextError = text.isEmpty ? null : widget.validator?.call(text);
+    final nextTouched = text.isEmpty ? false : _touched;
+
+    if (mounted && (nextError != _error || nextTouched != _touched)) {
+      setState(() {
+        _error = nextError;
+        _touched = nextTouched;
+      });
+    }
+  }
+
+  void _onControllerChanged() => _syncError();
+
+  void _handleChanged(String? value) {
+    if (widget.controller == null) {
+      setState(() {
+        _touched = true;
+        _error = widget.validator?.call(value);
+      });
+    }
+    widget.onChanged?.call(value);
+  }
+
+  bool get _showFeedback =>
+      !widget.readOnly &&
+      (_touched || (widget.controller?.text.isNotEmpty ?? false));
+
+  String? get _helperText {
+    if (widget.minLength == null) return widget.helperText;
+
+    final text = widget.controller?.text ?? '';
+    if (text.isEmpty) return 'Minimal ${widget.minLength} digit';
+    if (text.length < widget.minLength!) {
+      return 'Kurang ${widget.minLength! - text.length} digit lagi';
+    }
+    if (widget.maxLength != null && text.length > widget.maxLength!) {
+      return 'Maksimal ${widget.maxLength} digit';
+    }
+    return 'Sudah memenuhi ${widget.maxLength ?? widget.minLength} digit';
+  }
+
+  Color? get _helperColor {
+    if (widget.minLength == null) return widget.helperTextColor;
+    return _error == null ? AppColors.normalColor : AppColors.orangeColor;
+  }
+
+  Widget? get _suffixIcon {
+    if (widget.suffixIcon != null) return widget.suffixIcon;
+    if (!_showFeedback) return null;
+
+    return _error == null
+        ? const Icon(Icons.check_circle, color: AppColors.normalColor, size: 18)
+        : const Icon(Icons.info_outline, color: AppColors.orangeColor, size: 18);
+  }
+
+  OutlineInputBorder _border(Color color) {
+    return OutlineInputBorder(
+      borderSide: BorderSide(color: color),
+      borderRadius: const .all(.circular(8)),
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final readOnly = widget.readOnly;
+    final baseColor = readOnly ? Colors.grey.shade400 : AppColors.greyFormField;
+    final valid = _showFeedback && _error == null;
+    final invalid = _showFeedback && _error != null;
+    final enabledColor = valid
+        ? AppColors.normalColor
+        : invalid
+        ? AppColors.orangeColor
+        : baseColor;
+    final focusedColor = invalid
+        ? AppColors.orangeColor
+        : readOnly
+        ? baseColor
+        : AppColors.blueColor;
+
     return Column(
       mainAxisAlignment: .center,
       children: [
@@ -191,10 +318,10 @@ class BaseFormGroupField extends StatelessWidget {
               style: DefaultTextStyle.of(context).style,
               children: [
                 TextSpan(
-                  text: label,
+                  text: widget.label,
                   style: const TextStyle(fontSize: 12, fontWeight: .w500),
                 ),
-                if (mandatory)
+                if (widget.mandatory)
                   TextSpan(
                     text: '*',
                     style: TextStyle(
@@ -209,43 +336,47 @@ class BaseFormGroupField extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         TextFormField(
-          controller: controller,
-          focusNode: focusNode,
-          maxLines: maxLines,
-          maxLength: maxLength,
+          key: widget.key ?? ValueKey(widget.label),
+          controller: widget.controller,
+          focusNode: _focusNode,
+          maxLines: widget.maxLines,
+          maxLength: widget.maxLength,
           cursorColor: AppColors.blueColor,
           style: TextStyle(
             fontSize: 14,
             color: readOnly ? Colors.grey.shade600 : null,
           ),
           decoration: InputDecoration(
-            hintText: hint,
+            hintText: widget.hint,
             hintStyle: TextStyle(
               fontSize: 14,
-              color: Colors.grey.shade600,
+              color: readOnly ? Colors.grey.shade500 : Colors.grey.shade600,
               fontWeight: .w500,
             ),
-            helperText: helperText,
+            helperText: _helperText,
             helperMaxLines: 2,
             errorMaxLines: 2,
             counterText: '',
-            helperStyle: TextStyle(fontSize: 12, color: helperTextColor),
-            errorStyle: TextStyle(fontSize: 12, color: Colors.red.shade600),
-            prefixIcon: prefixIcon == null
+            helperStyle: TextStyle(fontSize: 12, color: _helperColor),
+            errorStyle: const TextStyle(
+              fontSize: 12,
+              color: AppColors.orangeColor,
+            ),
+            prefixIcon: widget.prefixIcon == null
                 ? null
                 : Padding(
                     padding: const .only(left: 10, right: 2),
-                    child: prefixIcon,
+                    child: widget.prefixIcon,
                   ),
             prefixIconConstraints: const BoxConstraints(
               minHeight: 38,
               minWidth: 30,
             ),
-            suffixIcon: suffixIcon == null
+            suffixIcon: _suffixIcon == null
                 ? null
                 : Padding(
                     padding: const .only(left: 2, right: 10),
-                    child: suffixIcon,
+                    child: _suffixIcon,
                   ),
             suffixIconConstraints: const BoxConstraints(
               minHeight: 38,
@@ -253,34 +384,32 @@ class BaseFormGroupField extends StatelessWidget {
             ),
             isDense: true,
             contentPadding: const .all(10),
-            border: const OutlineInputBorder(
-              borderSide: BorderSide(color: AppColors.greyFormField),
-              borderRadius: .all(.circular(8)),
-            ),
-            enabledBorder: const OutlineInputBorder(
-              borderSide: BorderSide(color: AppColors.greyFormField),
-              borderRadius: .all(.circular(8)),
-            ),
-            focusedBorder: const OutlineInputBorder(
-              borderSide: BorderSide(color: AppColors.blueColor),
-              borderRadius: .all(.circular(8)),
-            ),
-            errorBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: Colors.red.shade600),
-              borderRadius: const .all(.circular(8)),
-            ),
-            filled: false,
+            border: _border(baseColor),
+            enabledBorder: _border(enabledColor),
+            focusedBorder: _border(focusedColor),
+            errorBorder: _border(enabledColor),
+            focusedErrorBorder: _border(focusedColor),
+            filled: true,
+            fillColor: readOnly ? Colors.grey.shade200 : Colors.white,
           ),
-          expands: expands,
-          obscureText: obscureText,
-          keyboardType: keyboardType,
-          textInputAction: textInputAction,
-          validator: validator,
-          onChanged: onChanged,
-          onTap: onTap,
-          readOnly: readOnly ? readOnly : isDate,
-          initialValue: initialValue,
-          inputFormatters: inputFormatters,
+          expands: widget.expands,
+          obscureText: widget.obscureText,
+          keyboardType: widget.keyboardType,
+          textInputAction: widget.textInputAction,
+          validator: (value) {
+            final message = widget.validator?.call(value);
+            if (message != _error) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (mounted) setState(() => _error = message);
+              });
+            }
+            return message;
+          },
+          onChanged: _handleChanged,
+          onTap: widget.onTap,
+          readOnly: readOnly || widget.isDate,
+          initialValue: widget.initialValue,
+          inputFormatters: widget.inputFormatters,
         ),
       ],
     );

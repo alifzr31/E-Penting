@@ -10,8 +10,6 @@ Profile profileFromStringJson(String str) => Profile.fromJson(json.decode(str));
 
 Profile profileFromJson(dynamic data) => Profile.fromJson(data);
 
-String profileToJson(Profile data) => json.encode(data.toJson());
-
 class Profile extends Equatable {
   final int? id;
   final String? name;

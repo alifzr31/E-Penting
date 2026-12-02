@@ -6,16 +6,19 @@ class CadreToddlerFilterSection extends StatelessWidget {
     required this.rangeMonthAge,
     required this.selectedRangeMonthAge,
     required this.onSelectedRangeMonthAge,
+    this.filterKey,
     super.key,
   });
 
   final List<String> rangeMonthAge;
   final String? selectedRangeMonthAge;
   final void Function(String rangeMonthAge) onSelectedRangeMonthAge;
+  final GlobalKey? filterKey;
 
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
+      key: filterKey,
       scrollDirection: .horizontal,
       padding: const .only(top: 10, left: 16, right: 16, bottom: 6),
       child: Row(

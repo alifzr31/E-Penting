@@ -2,15 +2,11 @@
 //
 //     final toddleLatestNik = toddleLatestNikFromJson(jsonString);
 
-import 'dart:convert';
 
 import 'package:equatable/equatable.dart';
 
 ToddlerLatestNik toddlerLatestNikFromJson(dynamic data) =>
     ToddlerLatestNik.fromJson(data);
-
-String toddlerLatestNikToJson(ToddlerLatestNik data) =>
-    json.encode(data.toJson());
 
 class ToddlerLatestNik extends Equatable {
   final Pengukuran? pengukuran;

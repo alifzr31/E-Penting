@@ -49,9 +49,6 @@ void main() async {
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
-  // BYPASS SSL/TLS
-  // HttpOverrides.global = CustomHttpOverrides();
-
   final firebaseNotification = di.sl<FirebaseNotification>();
   final localNotification = di.sl<LocalNotification>();
 

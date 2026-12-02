@@ -36,7 +36,7 @@ class ToddlerService {
 
       rethrow;
     } finally {
-      DioHelper.removeCancelToken(_cancelTokens, key: key);
+      DioHelper.removeCancelToken(_cancelTokens, key: key, token: cancelToken);
     }
   }
 
@@ -61,7 +61,7 @@ class ToddlerService {
 
       rethrow;
     } finally {
-      DioHelper.removeCancelToken(_cancelTokens, key: key);
+      DioHelper.removeCancelToken(_cancelTokens, key: key, token: cancelToken);
     }
   }
 
@@ -95,7 +95,7 @@ class ToddlerService {
 
       rethrow;
     } finally {
-      DioHelper.removeCancelToken(_cancelTokens, key: key);
+      DioHelper.removeCancelToken(_cancelTokens, key: key, token: cancelToken);
     }
   }
 
@@ -121,7 +121,7 @@ class ToddlerService {
 
       rethrow;
     } finally {
-      DioHelper.removeCancelToken(_cancelTokens, key: key);
+      DioHelper.removeCancelToken(_cancelTokens, key: key, token: cancelToken);
     }
   }
 
@@ -147,7 +147,7 @@ class ToddlerService {
 
       rethrow;
     } finally {
-      DioHelper.removeCancelToken(_cancelTokens, key: key);
+      DioHelper.removeCancelToken(_cancelTokens, key: key, token: cancelToken);
     }
   }
 
@@ -173,7 +173,7 @@ class ToddlerService {
 
       rethrow;
     } finally {
-      DioHelper.removeCancelToken(_cancelTokens, key: key);
+      DioHelper.removeCancelToken(_cancelTokens, key: key, token: cancelToken);
     }
   }
 
@@ -196,7 +196,7 @@ class ToddlerService {
 
       rethrow;
     } finally {
-      DioHelper.removeCancelToken(_cancelTokens, key: key);
+      DioHelper.removeCancelToken(_cancelTokens, key: key, token: cancelToken);
     }
   }
 
@@ -216,8 +216,11 @@ class ToddlerService {
     bool? kiaBayiKecil,
     int? hasKiaBook,
     int? imd,
-    String? parentNik,
-    String? parentName,
+    bool? isDummy,
+    String? fatherNik,
+    String? fatherName,
+    String? motherNik,
+    String? motherName,
     String? parentPhoneNumber,
     String? address,
     String? rt,
@@ -250,8 +253,10 @@ class ToddlerService {
                 'kia_bayi_kecil': kiaBayiKecil,
                 'kia': hasKiaBook,
                 'imd': imd,
-                'nik_ortu': parentNik,
-                'nama_ortu': parentName,
+                'nik_ayah': fatherNik,
+                'nama_ayah': fatherName,
+                'nik_ibu': motherNik,
+                'nama_ibu': motherName,
                 'nomor_telepon': parentPhoneNumber,
                 'alamat': address,
                 'rt': rt,
@@ -261,8 +266,9 @@ class ToddlerService {
                 'kelurahan': subDistrictId,
                 'puskesmas': healthFacilityId,
                 'posyandu': healthPostId,
-                'provinsi': 'Jawa Barat',
-                'kota': 'Bandung',
+                'provinsi': 'JAWA BARAT',
+                'kota': 'KOTA BANDUNG',
+                'is_dummy': isDummy,
               },
             )
           : await _dioClient.patch(
@@ -279,7 +285,7 @@ class ToddlerService {
 
       rethrow;
     } finally {
-      DioHelper.removeCancelToken(_cancelTokens, key: key);
+      DioHelper.removeCancelToken(_cancelTokens, key: key, token: cancelToken);
     }
   }
 
@@ -298,8 +304,10 @@ class ToddlerService {
     bool? kiaBayiKecil,
     int? hasKiaBook,
     int? imd,
-    String? parentNik,
-    String? parentName,
+    String? fatherNik,
+    String? fatherName,
+    String? motherNik,
+    String? motherName,
     String? parentPhoneNumber,
     String? address,
     String? rt,
@@ -332,8 +340,10 @@ class ToddlerService {
           'kia_bayi_kecil': kiaBayiKecil,
           'kia': hasKiaBook,
           'imd': imd,
-          'nik_ortu': parentNik,
-          'nama_ortu': parentName,
+          'nik_ayah': fatherNik,
+          'nama_ayah': fatherName,
+          'nik_ibu': motherNik,
+          'nama_ibu': motherName,
           'nomor_telepon': parentPhoneNumber,
           'alamat': address,
           'rt': rt,
@@ -343,8 +353,8 @@ class ToddlerService {
           'kelurahan': subDistrictId,
           'puskesmas': healthFacilityId,
           'posyandu': healthPostId,
-          'provinsi': 'Jawa Barat',
-          'kota': 'Bandung',
+          'provinsi': 'JAWA BARAT',
+          'kota': 'KOTA BANDUNG',
         },
       );
 
@@ -356,7 +366,7 @@ class ToddlerService {
 
       rethrow;
     } finally {
-      DioHelper.removeCancelToken(_cancelTokens, key: key);
+      DioHelper.removeCancelToken(_cancelTokens, key: key, token: cancelToken);
     }
   }
 

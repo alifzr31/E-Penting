@@ -30,29 +30,35 @@ class LoginCubit extends Cubit<LoginState> {
         final accessToken = responseData['token'];
         final profileData = responseData['data'];
 
-        if (accessToken != null && profileData != null) {
-          final userData = {
-            AppStrings.accessToken: accessToken,
-            AppStrings.profileData: profileData,
-          };
-          final userDataString = jsonEncode(userData);
-
-          await _storageRepository.writeUserData(userDataString);
+        if (accessToken == null || profileData == null) {
+          emit(
+            state.copyWith(
+              status: .error,
+              errorMessage: 'Data login tidak lengkap, silahkan coba lagi.',
+            ),
+          );
+          return;
         }
 
-        // if (profileData != null) {
-        //   await _secureStorage.writeStorage(
-        //     key: AppStrings.profileData,
-        //     value: jsonEncode(profileData),
-        //   );
-        // }
+        final userData = {
+          AppStrings.accessToken: accessToken,
+          AppStrings.profileData: profileData,
+        };
+        final userDataString = jsonEncode(userData);
 
-        // if (accessToken != null) {
-        //   await _secureStorage.writeStorage(
-        //     key: AppStrings.accessToken,
-        //     value: accessToken,
-        //   );
-        // }
+        final isSaved = await _storageRepository.writeUserData(userDataString);
+
+        if (!isSaved) {
+          if (isClosed) return;
+
+          emit(
+            state.copyWith(
+              status: .error,
+              errorMessage: 'Gagal menyimpan sesi login, silahkan coba lagi.',
+            ),
+          );
+          return;
+        }
 
         if (isClosed) return;
 

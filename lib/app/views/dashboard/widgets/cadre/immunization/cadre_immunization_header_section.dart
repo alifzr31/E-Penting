@@ -18,6 +18,9 @@ class CadreImmunizationHeaderSection extends StatelessWidget {
     required this.selectedMonthYear,
     required this.onSelectedMonthYear,
     required this.onRemoveSelectedMonthYear,
+    this.searchKey,
+    this.filterKey,
+    this.addKey,
     super.key,
   });
 
@@ -27,6 +30,9 @@ class CadreImmunizationHeaderSection extends StatelessWidget {
   final DateTime? selectedMonthYear;
   final void Function(DateTime monthYear) onSelectedMonthYear;
   final VoidCallback? onRemoveSelectedMonthYear;
+  final GlobalKey? searchKey;
+  final GlobalKey? filterKey;
+  final GlobalKey? addKey;
 
   @override
   Widget build(BuildContext context) {
@@ -51,6 +57,7 @@ class CadreImmunizationHeaderSection extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 BaseFormField(
+                  key: searchKey,
                   hint: 'Cari berdasarkan nama balita',
                   controller: keywordController,
                   prefixIcon: const Icon(RemixIcon.search2Line, size: 18),
@@ -64,6 +71,7 @@ class CadreImmunizationHeaderSection extends StatelessWidget {
                       SizedBox(
                         height: 38,
                         child: OutlinedButton(
+                          key: filterKey,
                           style: ButtonStyle(
                             foregroundColor: const WidgetStatePropertyAll(
                               AppColors.blueColor,
@@ -124,6 +132,7 @@ class CadreImmunizationHeaderSection extends StatelessWidget {
                     ],
                     Expanded(
                       child: BaseOutlineButtonIcon(
+                        key: addKey,
                         width: .infinity,
                         icon: RemixIcon.addLine,
                         label: 'Imunisasi Baru',

@@ -137,6 +137,15 @@ class _SplashViewState extends State<SplashView> {
                                   icon: RemixIcon.fingerprint2Line,
                                   label: 'Masuk',
                                   onPressed: () async {
+                                    if (splashState.errorMessage != null) {
+                                      Navigator.pushNamedAndRemoveUntil(
+                                        context,
+                                        RouteName.login,
+                                        (route) => false,
+                                      );
+                                      return;
+                                    }
+
                                     context
                                         .read<SplashCubit>()
                                         .authenticateBiometric();

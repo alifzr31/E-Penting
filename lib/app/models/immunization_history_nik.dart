@@ -2,23 +2,16 @@
 //
 //     final immunizationHistoryNik = immunizationHistoryNikFromJson(jsonString);
 
-import 'dart:convert';
 
 import 'package:equatable/equatable.dart';
 
 ImmunizationHistoryNik immunizationHistoryNikFromJson(dynamic data) =>
     ImmunizationHistoryNik.fromJson(data);
 
-String immunizationHistoryNikToJson(ImmunizationHistoryNik data) =>
-    json.encode(data.toJson());
-
 List<ImmunizationHistoryNik> listImmunizationHistoryNikFromJson(dynamic data) =>
     data
         .map<ImmunizationHistoryNik>((x) => ImmunizationHistoryNik.fromJson(x))
         .toList();
-
-String listImmunizationHistoryNikToJson(List<ImmunizationHistoryNik> data) =>
-    json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
 
 class ImmunizationHistoryNik extends Equatable {
   final DateTime? tanggalImunisasi;

@@ -5,6 +5,7 @@ import 'package:e_penting/app/utils/enums/boolean.dart';
 import 'package:e_penting/app/utils/enums/gender.dart';
 import 'package:e_penting/app/utils/extensions/date_time_extension.dart';
 import 'package:e_penting/app/utils/extensions/string_extension.dart';
+import 'package:e_penting/app/utils/helpers/form_error_helper.dart';
 import 'package:e_penting/app/utils/helpers/nik_helper.dart';
 import 'package:e_penting/app/views/create_toddler/widgets/create_toddler_form.dart';
 import 'package:e_penting/app/widgets/base_button.dart';
@@ -38,11 +39,13 @@ class _CreateToddlerBodyState extends State<CreateToddlerBody> {
   final _toddlerHeightController = TextEditingController();
   final _toddlerHeadCircumferenceController = TextEditingController();
   final _gestationalAgeController = TextEditingController();
-  Boolean? _selectedKiaBayiKecil;
-  Boolean? _selectedHasKiaBook;
-  Boolean? _selectedImd;
-  final _parentNikController = TextEditingController();
-  final _parentNameController = TextEditingController();
+  Boolean? _selectedKiaBayiKecil = .no;
+  Boolean? _selectedHasKiaBook = .yes;
+  Boolean? _selectedImd = .yes;
+  final _fatherNikController = TextEditingController();
+  final _fatherNameController = TextEditingController();
+  final _motherNikController = TextEditingController();
+  final _motherNameController = TextEditingController();
   final _parentPhoneNumberController = TextEditingController();
   final _addressController = TextEditingController();
   final List<String> _rts = List.generate(99, (index) {
@@ -53,7 +56,7 @@ class _CreateToddlerBodyState extends State<CreateToddlerBody> {
     return (index + 1).toString().padLeft(3, '0');
   });
   final _selectedRw = ValueNotifier<String?>(null);
-  Boolean? _selectedBandungResident;
+  Boolean? _selectedBandungResident = .yes;
   final _districtNameController = TextEditingController();
   int? _selectedDistrictId;
   final _subDistrictNameController = TextEditingController();
@@ -89,24 +92,26 @@ class _CreateToddlerBodyState extends State<CreateToddlerBody> {
     _toddlerNoKkController.clear();
     _selectedToddlerId = null;
     _toddlerFullNameController.clear();
-    _selectedBornDate = null;
-    _bornDateController.clear();
+    _selectedBornDate = DateTime.now();
+    _bornDateController.text = _selectedBornDate!.dayMonthYear();
     _selectedGender = null;
     _toddlerNumberController.clear();
     _toddlerWeightController.clear();
     _toddlerHeightController.clear();
     _toddlerHeadCircumferenceController.clear();
     _gestationalAgeController.clear();
-    _selectedKiaBayiKecil = null;
-    _selectedHasKiaBook = null;
-    _selectedImd = null;
-    _parentNikController.clear();
-    _parentNameController.clear();
+    _selectedKiaBayiKecil = .no;
+    _selectedHasKiaBook = .yes;
+    _selectedImd = .yes;
+    _fatherNikController.clear();
+    _fatherNameController.clear();
+    _motherNikController.clear();
+    _motherNameController.clear();
     _parentPhoneNumberController.clear();
     _addressController.clear();
     _selectedRt.value = null;
     _selectedRw.value = null;
-    _selectedBandungResident = null;
+    _selectedBandungResident = .yes;
     _beforeDistrictNameController.clear();
     _beforeSubDistrictNameController.clear();
     _beforeHealthFacilityNameController.clear();
@@ -135,8 +140,10 @@ class _CreateToddlerBodyState extends State<CreateToddlerBody> {
         ? null
         : Boolean.fromBool(toddler.kia);
     _selectedImd = toddler.imd == null ? null : Boolean.fromBool(toddler.imd);
-    _parentNikController.text = toddler.nikAyah ?? '';
-    _parentNameController.text = toddler.namaAyah ?? '';
+    _fatherNikController.text = toddler.nikAyah ?? '';
+    _fatherNameController.text = toddler.namaAyah ?? '';
+    _motherNikController.text = toddler.nikIbu ?? '';
+    _motherNameController.text = toddler.namaIbu ?? '';
     _parentPhoneNumberController.text = toddler.nomorTelepon ?? '';
     _addressController.text = toddler.alamat ?? '';
     _selectedRt.value = toddler.rt?.formatRt(_rts);
@@ -152,6 +159,8 @@ class _CreateToddlerBodyState extends State<CreateToddlerBody> {
   @override
   void initState() {
     super.initState();
+    _selectedBornDate = DateTime.now();
+    _bornDateController.text = _selectedBornDate!.dayMonthYear();
     _initRegion();
   }
 
@@ -166,8 +175,10 @@ class _CreateToddlerBodyState extends State<CreateToddlerBody> {
     _toddlerHeightController.dispose();
     _toddlerHeadCircumferenceController.dispose();
     _gestationalAgeController.dispose();
-    _parentNikController.dispose();
-    _parentNameController.dispose();
+    _fatherNikController.dispose();
+    _fatherNameController.dispose();
+    _motherNikController.dispose();
+    _motherNameController.dispose();
     _parentPhoneNumberController.dispose();
     _addressController.dispose();
     _selectedRt.dispose();
@@ -179,6 +190,99 @@ class _CreateToddlerBodyState extends State<CreateToddlerBody> {
     _beforeSubDistrictNameController.dispose();
     _beforeHealthFacilityNameController.dispose();
     super.dispose();
+  }
+
+  Future<void> _showErrorDialog(String title, String message) {
+    return showDialog<void>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text(title),
+          content: Text(message),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Mengerti'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  void _showValidationErrors() {
+    final formContext = _formKey.currentContext;
+    if (formContext == null) return;
+
+    final errors = collectFormErrors(formContext);
+    if (errors.isEmpty) return;
+
+    showDialog<void>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text('Periksa Kembali Data'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: .min,
+              crossAxisAlignment: .start,
+              children: [
+                const Text('Beberapa input belum sesuai:'),
+                const SizedBox(height: 8),
+                ...errors.map((error) => Text('• $error')),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Mengerti'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Future<void> _confirmAndSubmit() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text('Konfirmasi Data Balita'),
+          content: Column(
+            mainAxisSize: .min,
+            crossAxisAlignment: .start,
+            children: [
+              Text('Nama: ${_toddlerFullNameController.text}'),
+              Text('Tanggal Lahir: ${_bornDateController.text}'),
+              Text('NIK Ayah: ${_fatherNikController.text}'),
+              Text('NIK Ibu: ${_motherNikController.text}'),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Batal'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Lanjut Simpan'),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (confirmed != true || !mounted) return;
+
+    if (!_selectedHasToddlerNik.valueBool) {
+      _toddlerNikController.text = NikHelper.generateDummyNik();
+    }
+
+    context.read<ToddlerCubit>().checkToddlerNik(
+      nik: _toddlerNikController.text,
+    );
   }
 
   @override
@@ -212,8 +316,11 @@ class _CreateToddlerBodyState extends State<CreateToddlerBody> {
                   kiaBayiKecil: _selectedKiaBayiKecil?.valueBool,
                   hasKiaBook: _selectedHasKiaBook?.valueNumber,
                   imd: _selectedImd?.valueNumber,
-                  parentNik: _parentNikController.text,
-                  parentName: _parentNameController.text,
+                  isDummy: !_selectedHasToddlerNik.valueBool,
+                  fatherNik: _fatherNikController.text,
+                  fatherName: _fatherNameController.text,
+                  motherNik: _motherNikController.text,
+                  motherName: _motherNameController.text,
                   parentPhoneNumber: _parentPhoneNumberController.text,
                   address: _addressController.text,
                   rt: _selectedRt.value,
@@ -226,11 +333,9 @@ class _CreateToddlerBodyState extends State<CreateToddlerBody> {
                 );
               case .error:
                 context.loaderOverlay.hide();
-                showCustomToast(
-                  context,
-                  type: .error,
-                  title: 'Tambah Balita Gagal',
-                  description: state.checkToddlerNikErrorMessage,
+                _showErrorDialog(
+                  'Tambah Balita Gagal',
+                  state.checkToddlerNikErrorMessage ?? 'Terjadi kesalahan.',
                 );
               default:
                 return;
@@ -254,11 +359,9 @@ class _CreateToddlerBodyState extends State<CreateToddlerBody> {
                 Navigator.pop(context, true);
               case .error:
                 context.loaderOverlay.hide();
-                showCustomToast(
-                  context,
-                  type: .error,
-                  title: 'Tambah Balita Gagal',
-                  description: state.formErrorMessage,
+                _showErrorDialog(
+                  'Tambah Balita Gagal',
+                  state.formErrorMessage ?? 'Terjadi kesalahan.',
                 );
               default:
                 return;
@@ -339,8 +442,10 @@ class _CreateToddlerBodyState extends State<CreateToddlerBody> {
                           _selectedImd = value;
                         });
                       },
-                      parentNikController: _parentNikController,
-                      parentNameController: _parentNameController,
+                      fatherNikController: _fatherNikController,
+                      fatherNameController: _fatherNameController,
+                      motherNikController: _motherNikController,
+                      motherNameController: _motherNameController,
                       parentPhoneNumberController: _parentPhoneNumberController,
                       addressController: _addressController,
                       rts: _rts,
@@ -388,16 +493,12 @@ class _CreateToddlerBodyState extends State<CreateToddlerBody> {
                 icon: RemixIcon.save2Line,
                 label: 'Simpan',
                 onPressed: () {
-                  if (_formKey.currentState?.validate() ?? false) {
-                    if (!_selectedHasToddlerNik.valueBool) {
-                      final dummyNik = NikHelper.generateDummyNik();
-                      _toddlerNikController.text = dummyNik;
-                    }
-
-                    context.read<ToddlerCubit>().checkToddlerNik(
-                      nik: _toddlerNikController.text,
-                    );
+                  if (!(_formKey.currentState?.validate() ?? false)) {
+                    _showValidationErrors();
+                    return;
                   }
+
+                  _confirmAndSubmit();
                 },
               ),
             ),

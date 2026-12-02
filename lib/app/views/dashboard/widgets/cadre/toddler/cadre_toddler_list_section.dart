@@ -49,6 +49,12 @@ class CadreToddlerListSection extends StatelessWidget {
                 ),
               );
             case .success:
+            case .loading:
+            case .initial:
+              if (state.toddlers.isEmpty && state.toddlerStatus != .success) {
+                return const ToddlerCardLoading();
+              }
+
               return state.toddlers.isEmpty
                   ? SafeArea(
                       top: false,
@@ -136,8 +142,6 @@ class CadreToddlerListSection extends StatelessWidget {
                         );
                       },
                     );
-            default:
-              return const ToddlerCardLoading();
           }
         },
       ),

@@ -2,15 +2,11 @@
 //
 //     final heightMeasurementGraphNik = heightMeasurementGraphNikFromJson(jsonString);
 
-import 'dart:convert';
 
 import 'package:equatable/equatable.dart';
 
 MeasurementGraphNik measurementGraphNikFromJson(dynamic data) =>
     MeasurementGraphNik.fromJson(data);
-
-String measurementGraphNikToJson(MeasurementGraphNik data) =>
-    json.encode(data.toJson());
 
 class MeasurementGraphNik extends Equatable {
   final List<String>? labels;

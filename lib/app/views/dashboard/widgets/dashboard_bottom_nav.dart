@@ -36,7 +36,7 @@ class DashboardBottomNav extends StatelessWidget {
           gap: 4,
           color: Colors.grey.shade600,
           activeColor: AppColors.orangeColor,
-          tabMargin: const .all(8),
+          tabMargin: const .all(6),
           iconSize: 24,
           textStyle: const TextStyle(
             fontSize: 12,

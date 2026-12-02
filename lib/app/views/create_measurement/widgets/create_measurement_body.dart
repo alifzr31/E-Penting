@@ -31,12 +31,19 @@ class _CreateMeasurementBodyState extends State<CreateMeasurementBody> {
   final _lilaController = TextEditingController();
   final _headCircumferenceController = TextEditingController();
   final List<int> _selectedAsiMonths = [];
-  Boolean? _selectedGivenVitA;
+  Boolean? _selectedGivenVitA = .no;
   final _givenVitANumberController = TextEditingController();
-  Boolean? _selectedPittingEdema;
+  Boolean? _selectedPittingEdema = .no;
   int? _selectedDegrees;
-  Boolean? _selectedMotherToddlerClass;
-  Boolean? _selectedMbg;
+  Boolean? _selectedMotherToddlerClass = .no;
+  Boolean? _selectedMbg = .no;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedMeasurementDate = DateTime.now();
+    _measurementDateController.text = _selectedMeasurementDate!.dayMonthYear();
+  }
 
   @override
   void dispose() {

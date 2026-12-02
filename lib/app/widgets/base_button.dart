@@ -48,60 +48,6 @@ class BaseButton extends StatelessWidget {
   }
 }
 
-class BaseOutlineButton extends StatelessWidget {
-  const new({
-    required this.label,
-    this.labelSize = 14,
-    this.height = 38,
-    this.width,
-    this.onPressed,
-    this.borderColor = AppColors.orangeColor,
-    this.fgColor = AppColors.orangeColor,
-    super.key,
-  });
-
-  final String label;
-  final double labelSize;
-  final double height;
-  final double? width;
-  final void Function()? onPressed;
-  final Color borderColor;
-  final Color fgColor;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: height,
-      width: width,
-      child: OutlinedButton(
-        style: ButtonStyle(
-          foregroundColor: WidgetStatePropertyAll(fgColor),
-          iconColor: WidgetStatePropertyAll(fgColor),
-          overlayColor: WidgetStatePropertyAll(fgColor.withValues(alpha: 0.1)),
-          side: WidgetStatePropertyAll(
-            BorderSide(width: 1, color: borderColor),
-          ),
-          shape: WidgetStatePropertyAll(
-            RoundedRectangleBorder(borderRadius: .circular(8)),
-          ),
-          alignment: .center,
-          padding: const WidgetStatePropertyAll(.symmetric(horizontal: 10)),
-          minimumSize: const WidgetStatePropertyAll(.zero),
-        ),
-        onPressed: onPressed,
-        child: Text(
-          label,
-          style: TextStyle(
-            fontSize: labelSize,
-            fontWeight: .w500,
-            color: fgColor,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class BaseButtonIcon extends StatelessWidget {
   const new({
     required this.icon,

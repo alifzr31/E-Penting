@@ -54,8 +54,15 @@ class CadreImmunizationListSection extends StatelessWidget {
                 ),
               );
             case .success:
+            case .loading:
+            case .initial:
               final immunizations = state.immunizations;
               final hasMore = state.hasMoreImmunization;
+
+              if (immunizations.isEmpty &&
+                  state.immunizationStatus != .success) {
+                return const ImmunizationCardLoading();
+              }
 
               return immunizations.isEmpty
                   ? SafeArea(
@@ -143,8 +150,6 @@ class CadreImmunizationListSection extends StatelessWidget {
                         },
                       ),
                     );
-            default:
-              return const ImmunizationCardLoading();
           }
         },
       ),

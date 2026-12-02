@@ -3,18 +3,25 @@ import 'dart:async' show Timer;
 import 'package:e_penting/app/cubits/measurement/measurement_cubit.dart';
 import 'package:e_penting/app/views/dashboard/widgets/cadre/measurement/cadre_measurement_header_section.dart';
 import 'package:e_penting/app/views/dashboard/widgets/cadre/measurement/cadre_measurement_list_section.dart';
+import 'package:e_penting/app/widgets/feature_highlight.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CadreMeasurement extends StatefulWidget {
-  const new({super.key});
+  const new({required this.isActive, super.key});
+
+  final bool isActive;
 
   @override
   State<CadreMeasurement> createState() => _CadreMeasurementState();
 }
 
 class _CadreMeasurementState extends State<CadreMeasurement> {
+  bool _guideShown = false;
   final _keywordController = TextEditingController();
+  final _searchKey = GlobalKey();
+  final _filterKey = GlobalKey();
+  final _addKey = GlobalKey();
   String? _keyword;
   Timer? _searchDebounce;
   DateTime? _selectedMonthYear;
@@ -100,6 +107,45 @@ class _CadreMeasurementState extends State<CadreMeasurement> {
   void initState() {
     super.initState();
     _initMeasurementData();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _maybeShowGuide());
+  }
+
+  @override
+  void didUpdateWidget(covariant CadreMeasurement oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.isActive && !oldWidget.isActive) _maybeShowGuide();
+  }
+
+  void _maybeShowGuide() {
+    if (_guideShown || !widget.isActive || !mounted) return;
+    _guideShown = true;
+
+    showFeatureHighlight(
+      context: context,
+      featureKey: 'cadre_measurement',
+      targets: [
+        featureTarget(
+          identify: 'filter',
+          key: _filterKey,
+          title: 'Filter Bulan',
+          description:
+              'Untuk menampilkan data pengukuran pada bulan tertentu saja, silakan tekan tombol ini, lalu pilih bulan dan tahun yang diinginkan',
+        ),
+        featureTarget(
+          identify: 'search',
+          key: _searchKey,
+          title: 'Cari Data Pengukuran',
+          description:
+              'Untuk mencari data pengukuran, ketikkan nama balita yang ingin dicari, lalu tekan enter',
+        ),
+        featureTarget(
+          identify: 'add',
+          key: _addKey,
+          title: 'Pengukuran Baru',
+          description: 'Untuk menambahkan pengukuran baru, tekan tombol ini',
+        ),
+      ],
+    );
   }
 
   @override
@@ -123,6 +169,9 @@ class _CadreMeasurementState extends State<CadreMeasurement> {
           selectedMonthYear: _selectedMonthYear,
           onSelectedMonthYear: _onSelectedMonthYear,
           onRemoveSelectedMonthYear: _onRemoveSelectedMonthYear,
+          searchKey: _searchKey,
+          filterKey: _filterKey,
+          addKey: _addKey,
         ),
         CadreMeasurementListSection(
           keyword: _keyword,
