@@ -15,7 +15,7 @@ import 'package:e_penting/app/views/onboard/onboard_page.dart';
 import 'package:e_penting/app/views/splash/splash_page.dart';
 import 'package:e_penting/app/views/survey/survey_page.dart';
 import 'package:e_penting/app/views/update/update_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppRouter {
   Route<dynamic>? onGenerateRoute(RouteSettings settings) {

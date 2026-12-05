@@ -1,5 +1,5 @@
 import 'package:e_penting/app/views/edit_immunization/widgets/edit_immunization_body.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class EditImmunizationView extends StatelessWidget {
   const new({required this.immunizationId, super.key});

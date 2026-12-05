@@ -2,7 +2,7 @@ import 'package:e_penting/app/utils/app_env.dart';
 import 'package:e_penting/app/widgets/base_handlestate.dart';
 import 'package:e_penting/app/widgets/base_skeletonizer.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DetailGuideView extends StatefulWidget {
   const new({required this.imageName, super.key});

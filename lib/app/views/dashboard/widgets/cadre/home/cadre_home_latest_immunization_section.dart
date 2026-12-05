@@ -4,7 +4,7 @@ import 'package:e_penting/app/views/dashboard/components/cadre/home/latest_immun
 import 'package:e_penting/app/views/dashboard/components/cadre/home/latest_immunization_card_loading.dart';
 import 'package:e_penting/app/widgets/base_handlestate.dart';
 import 'package:e_penting/app/widgets/base_textbutton.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CadreHomeLatestImmunizationSection extends StatelessWidget {

@@ -1,6 +1,6 @@
 import 'package:e_penting/app/views/dashboard/components/parent/home/last_measurement_card.dart';
 import 'package:e_penting/app/widgets/base_skeletonizer.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:remix_icons_flutter/remixicon_ids.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 

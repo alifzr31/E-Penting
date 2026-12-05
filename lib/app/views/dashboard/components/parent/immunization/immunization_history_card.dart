@@ -1,6 +1,6 @@
 import 'package:e_penting/app/utils/consts/app_colors.dart';
 import 'package:e_penting/app/utils/extensions/date_time_extension.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ImmunizationHistoryCard extends StatelessWidget {
   const new({

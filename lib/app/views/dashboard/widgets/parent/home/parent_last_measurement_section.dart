@@ -5,7 +5,7 @@ import 'package:e_penting/app/views/dashboard/components/parent/home/last_measur
 import 'package:e_penting/app/views/dashboard/components/parent/home/last_measurement_loading.dart';
 import 'package:e_penting/app/widgets/base_handlestate.dart';
 import 'package:e_penting/app/widgets/base_textbutton.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:remix_icons_flutter/remixicon_ids.dart';
 

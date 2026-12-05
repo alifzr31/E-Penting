@@ -12,7 +12,7 @@ import 'package:e_penting/app/utils/extensions/context_extension.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show SystemChrome, SystemUiOverlayStyle;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -116,6 +116,8 @@ class MyApp extends StatelessWidget {
         child: MaterialApp(
           title: 'E-Penting',
           debugShowCheckedModeBanner: false,
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          supportedLocales: const [Locale('id', 'ID'), Locale('en', 'US')],
           theme: ThemeData(
             colorScheme: ColorScheme.fromSeed(seedColor: AppColors.orangeColor),
             appBarTheme: const AppBarTheme(
@@ -135,6 +137,12 @@ class MyApp extends StatelessWidget {
             useMaterial3: true,
             applyElevationOverlayColor: false,
           ),
+          builder: (context, child) {
+            // ignore: deprecated_member_use
+            return MaterialUiCompatibilityBridge(
+              child: child ?? const SizedBox.shrink(),
+            );
+          },
           initialRoute: RouteName.splash,
           onGenerateRoute: di.sl<AppRouter>().onGenerateRoute,
           // home: const TestPage(),

@@ -5,7 +5,7 @@ import 'package:e_penting/app/views/dashboard/widgets/parent/growth/parent_measu
 import 'package:e_penting/app/views/dashboard/widgets/parent/growth/parent_measurement_history_section.dart';
 import 'package:e_penting/app/views/dashboard/widgets/parent/parent_child_section.dart';
 import 'package:e_penting/app/widgets/base_refresh_indicator.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ParentGrowth extends StatefulWidget {

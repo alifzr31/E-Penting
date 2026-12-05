@@ -1,6 +1,6 @@
 import 'package:e_penting/app/configs/router/route_name.dart';
 import 'package:e_penting/app/views/dashboard/components/parent/home/guide_card.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ParentGuideSection extends StatelessWidget {
   const new({required this.guides, super.key});

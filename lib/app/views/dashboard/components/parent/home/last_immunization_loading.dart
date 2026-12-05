@@ -1,6 +1,6 @@
 import 'package:e_penting/app/utils/consts/app_colors.dart';
 import 'package:e_penting/app/widgets/base_skeletonizer.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class LastImmunizationLoading extends StatelessWidget {

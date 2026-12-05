@@ -5,7 +5,7 @@ import 'package:e_penting/app/utils/consts/app_strings.dart';
 import 'package:e_penting/app/views/dashboard/components/cadre/home/latest_toddler_card.dart';
 import 'package:e_penting/app/views/dashboard/components/cadre/home/latest_toddler_loading.dart';
 import 'package:e_penting/app/widgets/base_textbutton.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lottie/lottie.dart';
 import 'package:remix_icons_flutter/remixicon_ids.dart';

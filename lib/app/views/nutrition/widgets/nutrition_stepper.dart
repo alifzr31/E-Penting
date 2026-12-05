@@ -1,6 +1,9 @@
 import 'package:e_penting/app/utils/consts/app_colors.dart';
 import 'package:easy_stepper/easy_stepper.dart';
-import 'package:flutter/material.dart';
+// easy_stepper ^1.2.0 masih menggunakan InkWell legacy yang membutuhkan ancestor Material legacy.
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as legacy show Material, MaterialType;
+import 'package:material_ui/material_ui.dart';
 
 class NutritionStepper extends StatelessWidget {
   const new({required this.stepLabels, required this.currentStep, super.key});
@@ -10,7 +13,9 @@ class NutritionStepper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return EasyStepper(
+    return legacy.Material(
+      type: legacy.MaterialType.transparency,
+      child: EasyStepper(
       activeStep: currentStep,
       padding: .zero,
       internalPadding: 0,
@@ -62,6 +67,7 @@ class NutritionStepper extends StatelessWidget {
           ),
         );
       }),
+      ),
     );
   }
 }

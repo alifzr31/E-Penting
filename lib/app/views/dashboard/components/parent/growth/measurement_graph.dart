@@ -1,7 +1,7 @@
 import 'package:e_penting/app/utils/consts/app_colors.dart';
 import 'package:e_penting/app/utils/extensions/number_extension.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MeasurementGraph extends StatelessWidget {
   const new({

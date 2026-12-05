@@ -5,7 +5,7 @@ import 'package:e_penting/app/utils/extensions/date_time_extension.dart';
 import 'package:e_penting/app/views/dashboard/components/parent/immunization/administered_immunization_loading.dart';
 import 'package:e_penting/app/views/dashboard/components/parent/immunization/administered_immunization_vaccine_card.dart';
 import 'package:e_penting/app/widgets/base_handlestate.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ParentAdministeredImmunizationSection extends StatelessWidget {

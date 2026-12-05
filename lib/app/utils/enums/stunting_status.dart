@@ -1,5 +1,5 @@
 import 'package:e_penting/app/utils/consts/app_colors.dart';
-import 'package:flutter/material.dart' show Color, Colors;
+import 'package:material_ui/material_ui.dart' show Color, Colors;
 
 enum StuntingStatus {
   veryShort(label: 'Sangat Pendek', color: AppColors.veryShortColor),

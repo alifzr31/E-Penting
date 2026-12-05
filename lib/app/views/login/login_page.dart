@@ -1,7 +1,7 @@
 import 'package:e_penting/app/configs/get_it/service_locator.dart';
 import 'package:e_penting/app/cubits/login/login_cubit.dart';
 import 'package:e_penting/app/views/login/login_view.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LoginPage extends StatelessWidget {

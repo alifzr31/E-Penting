@@ -7,7 +7,7 @@ import 'package:e_penting/app/views/dashboard/widgets/parent/home/parent_last_me
 import 'package:e_penting/app/views/dashboard/widgets/parent/parent_child_section.dart';
 import 'package:e_penting/app/views/dashboard/widgets/parent/parent_header_section.dart';
 import 'package:e_penting/app/widgets/base_refresh_indicator.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ParentHome extends StatefulWidget {

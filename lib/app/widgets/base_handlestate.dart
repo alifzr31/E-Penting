@@ -1,6 +1,6 @@
 import 'package:e_penting/app/utils/consts/app_colors.dart';
 import 'package:e_penting/app/utils/consts/app_strings.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:lottie/lottie.dart';
 import 'package:remix_icons_flutter/remixicon_ids.dart';
 

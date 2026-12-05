@@ -1,5 +1,5 @@
 import 'package:e_penting/app/utils/consts/app_colors.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LastImmunizationVaccineCard extends StatelessWidget {
   const new({required this.vaccineName, super.key});
