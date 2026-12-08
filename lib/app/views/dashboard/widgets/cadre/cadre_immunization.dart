@@ -28,11 +28,9 @@ class _CadreImmunizationState extends State<CadreImmunization> {
   final _scrollController = ScrollController();
 
   Future<void> _initMeasurementData() async {
-    _scrollController.addListener(_onScroll);
-
     final immunizationCubit = context.read<ImmunizationCubit>();
 
-    await immunizationCubit.fetchImmunizations(
+    immunizationCubit.refetchImmunizations(
       month: _selectedMonthYear?.month,
       year: _selectedMonthYear?.year,
     );
@@ -106,14 +104,19 @@ class _CadreImmunizationState extends State<CadreImmunization> {
   @override
   void initState() {
     super.initState();
-    _initMeasurementData();
+    _scrollController.addListener(_onScroll);
     WidgetsBinding.instance.addPostFrameCallback((_) => _maybeShowGuide());
   }
 
   @override
   void didUpdateWidget(covariant CadreImmunization oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.isActive && !oldWidget.isActive) _maybeShowGuide();
+    if (widget.isActive && !oldWidget.isActive) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _initMeasurementData();
+      });
+      _maybeShowGuide();
+    }
   }
 
   void _maybeShowGuide() {

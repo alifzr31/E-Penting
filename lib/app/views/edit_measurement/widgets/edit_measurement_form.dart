@@ -1,7 +1,9 @@
 import 'package:e_penting/app/utils/enums/boolean.dart';
+import 'package:e_penting/app/utils/enums/immunization_type.dart';
 import 'package:e_penting/app/utils/enums/measurement_type.dart';
 import 'package:e_penting/app/utils/extensions/string_extension.dart';
 import 'package:e_penting/app/utils/text_input_formatters/decimal_input_formatter.dart';
+import 'package:e_penting/app/utils/text_input_formatters/max_value_input_formatter.dart';
 import 'package:e_penting/app/widgets/base_checkboxgroupfield.dart';
 import 'package:e_penting/app/widgets/base_datepickerfield.dart';
 import 'package:e_penting/app/widgets/base_formfield.dart';
@@ -9,6 +11,7 @@ import 'package:e_penting/app/widgets/base_radiogroupfield.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_datetime_picker_plus/flutter_datetime_picker_plus.dart';
+import 'package:e_penting/app/utils/helpers/toddler_validator_helper.dart';
 import 'package:remix_icons_flutter/remixicon_ids.dart';
 
 class EditMeasurementForm extends StatelessWidget {
@@ -40,6 +43,10 @@ class EditMeasurementForm extends StatelessWidget {
     required this.onSelectedMotherToddlerClass,
     required this.selectedMbg,
     required this.onSelectedMbg,
+    required this.selectedHasImunisasi,
+    required this.onSelectedHasImunisasi,
+    required this.selectedImunisasiTypes,
+    required this.onSelectedImunisasiTypes,
     super.key,
   });
 
@@ -70,6 +77,10 @@ class EditMeasurementForm extends StatelessWidget {
   final void Function(Boolean value) onSelectedMotherToddlerClass;
   final Boolean? selectedMbg;
   final void Function(Boolean value) onSelectedMbg;
+  final Boolean? selectedHasImunisasi;
+  final void Function(Boolean value) onSelectedHasImunisasi;
+  final List<ImmunizationType> selectedImunisasiTypes;
+  final void Function(List<ImmunizationType> value) onSelectedImunisasiTypes;
 
   @override
   Widget build(BuildContext context) {
@@ -174,18 +185,21 @@ class EditMeasurementForm extends StatelessWidget {
                   controller: weightController,
                   textInputAction: .next,
                   keyboardType: const .numberWithOptions(decimal: true),
-                  inputFormatters: [DecimalInputFormatter()],
+                  inputFormatters: [
+                    DecimalInputFormatter(),
+                    MaxValueInputFormatter(max: 999),
+                  ],
                   suffixIcon: const Padding(
                     padding: EdgeInsets.only(top: 8),
                     child: Text('kg'),
                   ),
-                  validator: (value) {
-                    if (value!.isEmpty) {
-                      return 'Silahkan masukkan berat badan';
-                    }
-
-                    return null;
-                  },
+                  validator: (value) => validateBirthNumber(
+                    value,
+                    label: 'Berat badan',
+                    unit: 'kg',
+                    min: 0.1,
+                    max: 999,
+                  ),
                 ),
               ),
               const SizedBox(width: 10),
@@ -205,24 +219,21 @@ class EditMeasurementForm extends StatelessWidget {
                   controller: heightController,
                   textInputAction: .next,
                   keyboardType: const .numberWithOptions(decimal: true),
-                  inputFormatters: [DecimalInputFormatter()],
+                  inputFormatters: [
+                    DecimalInputFormatter(),
+                    MaxValueInputFormatter(max: 999),
+                  ],
                   suffixIcon: const Padding(
                     padding: EdgeInsets.only(top: 8),
                     child: Text('cm'),
                   ),
-                  validator: (value) {
-                    if (value!.isEmpty) {
-                      switch (selectedMeasurementType) {
-                        case .stand:
-                          return 'Silahkan masukkan tinggi badan';
-                        case .supine:
-                          return 'Silahkan masukkan panjang badan';
-                        default:
-                      }
-                    }
-
-                    return null;
-                  },
+                  validator: (value) => validateBirthNumber(
+                    value,
+                    label: 'Tinggi badan',
+                    unit: 'cm',
+                    min: 1,
+                    max: 999,
+                  ),
                 ),
               ),
             ],
@@ -268,18 +279,22 @@ class EditMeasurementForm extends StatelessWidget {
                   controller: lilaController,
                   textInputAction: .next,
                   keyboardType: const .numberWithOptions(decimal: true),
-                  inputFormatters: [DecimalInputFormatter()],
+                  inputFormatters: [
+                    DecimalInputFormatter(decimalRange: 3),
+                    MaxValueInputFormatter(max: 999),
+                  ],
                   suffixIcon: const Padding(
                     padding: EdgeInsets.only(top: 8),
                     child: Text('cm'),
                   ),
-                  validator: (value) {
-                    if (value!.isEmpty) {
-                      return 'Silahkan masukkan lingkar lengan atas (LILA)';
-                    }
-
-                    return null;
-                  },
+                  validator: (value) => validateBirthNumber(
+                    value,
+                    label: 'Lingkar lengan atas (LILA)',
+                    unit: 'cm',
+                    min: 0.1,
+                    max: 999,
+                    emptyMessage: 'Silahkan masukkan lingkar lengan atas (LILA)',
+                  ),
                 ),
               ),
               const SizedBox(width: 10),
@@ -291,18 +306,21 @@ class EditMeasurementForm extends StatelessWidget {
                   controller: headCircumferenceController,
                   textInputAction: .next,
                   keyboardType: const .numberWithOptions(decimal: true),
-                  inputFormatters: [DecimalInputFormatter()],
+                  inputFormatters: [
+                    DecimalInputFormatter(),
+                    MaxValueInputFormatter(max: 999),
+                  ],
                   suffixIcon: const Padding(
                     padding: EdgeInsets.only(top: 8),
                     child: Text('cm'),
                   ),
-                  validator: (value) {
-                    if (value!.isEmpty) {
-                      return 'Silahkan masukkan lingkar kepala';
-                    }
-
-                    return null;
-                  },
+                  validator: (value) => validateBirthNumber(
+                    value,
+                    label: 'Lingkar kepala',
+                    unit: 'cm',
+                    min: 0.1,
+                    max: 999,
+                  ),
                 ),
               ),
             ],
@@ -462,6 +480,69 @@ class EditMeasurementForm extends StatelessWidget {
               return null;
             },
           ),
+
+          const SizedBox(height: 10),
+          BaseRadioGroupField<Boolean>(
+            label: 'Apakah balita diimunisasi pada kunjungan ini?',
+            mandatory: true,
+            items: Boolean.values,
+            initialValue: selectedHasImunisasi,
+            itemLabelBuilder: (value) => value.valueBool
+                ? 'Ya, ada imunisasi'
+                : 'Tidak ada imunisasi',
+            onChanged: onSelectedHasImunisasi,
+            validator: (value) {
+              if (value == null) {
+                return 'Silahkan pilih apakah balita diimunisasi';
+              }
+
+              return null;
+            },
+          ),
+          if (selectedHasImunisasi == .yes) ...[
+            const SizedBox(height: 10),
+            Card(
+              elevation: 1,
+              color: Colors.white,
+              clipBehavior: .antiAlias,
+              margin: .zero,
+              shape: RoundedRectangleBorder(borderRadius: .circular(10)),
+              child: Padding(
+                padding: const .all(12),
+                child: Column(
+                  crossAxisAlignment: .start,
+                  children: [
+                    const Text(
+                      'Data Imunisasi',
+                      style: TextStyle(fontSize: 14, fontWeight: .w600),
+                    ),
+                    const SizedBox(height: 4),
+                    const Text(
+                      'Bagian ini hanya muncul ketika user memilih "Ya, ada imunisasi".',
+                      style: TextStyle(fontSize: 12, color: Colors.grey),
+                    ),
+                    const SizedBox(height: 10),
+                    BaseCheckboxGroupField<ImmunizationType>(
+                      label: 'Jenis Imunisasi',
+                      mandatory: true,
+                      items: ImmunizationType.filteredValues,
+                      initialValue: selectedImunisasiTypes,
+                      itemLabelBuilder: (value) => value.label,
+                      onChanged: onSelectedImunisasiTypes,
+                      crossAxisCount: 2,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Silahkan pilih jenis imunisasi';
+                        }
+
+                        return null;
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ],
       ),
     );

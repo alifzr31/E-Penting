@@ -79,6 +79,7 @@ class _CadreViewState extends State<CadreView> {
           children: [
             CadreHome(
               scaffoldKey: _scaffoldKey,
+              isActive: _currentTab == 0,
               onSeeAllToddler: () {
                 setState(() {
                   _currentTab = 3;

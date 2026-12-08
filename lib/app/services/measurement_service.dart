@@ -5,9 +5,51 @@ import 'package:e_penting/app/models/measurement_detail.dart';
 import 'package:e_penting/app/models/measurement.dart';
 import 'package:e_penting/app/models/measurement_graph_nik.dart';
 import 'package:e_penting/app/models/measurement_history_nik.dart';
+import 'package:e_penting/app/utils/enums/immunization_type.dart';
 import 'package:e_penting/app/utils/helpers/dio_helper.dart';
 import 'package:e_penting/app/utils/extensions/date_time_extension.dart';
 import 'package:flutter/foundation.dart';
+
+const _vaccineFields = <String>[
+  'hb', 'dpt_hb1', 'dpt_hb2', 'dpt_hb3', 'dpt_hbl',
+  'polio1', 'polio2', 'polio3', 'polio4',
+  'campak', 'campak_l', 'bcg', 'ipv_1', 'ipv_2',
+  'rotav_1', 'rotav_2', 'rotav_3', 'pcv_1', 'pcv_2', 'pcv_3',
+];
+
+Map<String, bool> buildImunisasiPayload(Iterable<ImmunizationType> types) {
+  final payload = {for (final field in _vaccineFields) field: false};
+
+  for (final type in types) {
+    final field = switch (type) {
+      ImmunizationType.hb => 'hb',
+      ImmunizationType.dptHb1 => 'dpt_hb1',
+      ImmunizationType.dptHb2 => 'dpt_hb2',
+      ImmunizationType.dptHb3 => 'dpt_hb3',
+      ImmunizationType.dptHbl => 'dpt_hbl',
+      ImmunizationType.polio1 => 'polio1',
+      ImmunizationType.polio2 => 'polio2',
+      ImmunizationType.polio3 => 'polio3',
+      ImmunizationType.polio4 => 'polio4',
+      ImmunizationType.campak => 'campak',
+      ImmunizationType.campakL => 'campak_l',
+      ImmunizationType.bcg => 'bcg',
+      ImmunizationType.ipv1 => 'ipv_1',
+      ImmunizationType.ipv2 => 'ipv_2',
+      ImmunizationType.rotav1 => 'rotav_1',
+      ImmunizationType.rotav2 => 'rotav_2',
+      ImmunizationType.rotav3 => 'rotav_3',
+      ImmunizationType.pcv1 => 'pcv_1',
+      ImmunizationType.pcv2 => 'pcv_2',
+      ImmunizationType.pcv3 => 'pcv_3',
+      ImmunizationType.unknown => null,
+    };
+
+    if (field != null) payload[field] = true;
+  }
+
+  return payload;
+}
 
 class MeasurementService {
   final DioClient _dioClient;
@@ -235,13 +277,15 @@ class MeasurementService {
     int? degrees,
     bool? motherToddlerClass,
     bool? mbg,
+    bool? isImunisasi,
+    List<String>? imunisasiTypes,
   }) async {
     final key = 'create_measurement';
     final cancelToken = DioHelper.createCancelToken(_cancelTokens, key: key);
 
     try {
       final response = await _dioClient.post(
-        '/penimbangan',
+        '/penimbangan-imunisasi',
         cancelToken: cancelToken,
         data: {
           "id_identitas": toddlerId,
@@ -263,6 +307,10 @@ class MeasurementService {
           "pitting_edema": (pittingEdema ?? false) ? degrees : 4,
           "kelas_ibu_balita": motherToddlerClass,
           "mbg": mbg,
+          "is_imunisasi": isImunisasi ?? false,
+          "imunisasi": buildImunisasiPayload(
+            imunisasiTypes?.map(ImmunizationType.fromString) ?? const [],
+          ),
         },
       );
 
@@ -300,13 +348,15 @@ class MeasurementService {
     int? degrees,
     bool? motherToddlerClass,
     bool? mbg,
+    bool? isImunisasi,
+    List<String>? imunisasiTypes,
   }) async {
     final key = 'edit_measurement';
     final cancelToken = DioHelper.createCancelToken(_cancelTokens, key: key);
 
     try {
       final response = await _dioClient.patch(
-        '/penimbangan',
+        '/penimbangan-imunisasi',
         cancelToken: cancelToken,
         queryParams: {'id_pengukuran': measurementId},
         data: {
@@ -329,6 +379,10 @@ class MeasurementService {
           "pitting_edema": (pittingEdema ?? false) ? degrees : 4,
           "kelas_ibu_balita": motherToddlerClass,
           "mbg": mbg,
+          "is_imunisasi": isImunisasi ?? false,
+          "imunisasi": buildImunisasiPayload(
+            imunisasiTypes?.map(ImmunizationType.fromString) ?? const [],
+          ),
         },
       );
 

@@ -411,6 +411,8 @@ class MeasurementCubit extends Cubit<MeasurementState> {
     int? degrees,
     bool? motherToddlerClass,
     bool? mbg,
+    bool? isImunisasi,
+    List<String>? imunisasiTypes,
   }) async {
     emit(state.copyWith(formStatus: .loading));
 
@@ -436,6 +438,8 @@ class MeasurementCubit extends Cubit<MeasurementState> {
         degrees: degrees,
         motherToddlerClass: motherToddlerClass,
         mbg: mbg,
+        isImunisasi: isImunisasi,
+        imunisasiTypes: imunisasiTypes,
       );
 
       if (isClosed || responseData == null) return;
@@ -474,6 +478,8 @@ class MeasurementCubit extends Cubit<MeasurementState> {
     int? degrees,
     bool? motherToddlerClass,
     bool? mbg,
+    bool? isImunisasi,
+    List<String>? imunisasiTypes,
   }) async {
     emit(state.copyWith(formStatus: .loading));
 
@@ -500,6 +506,8 @@ class MeasurementCubit extends Cubit<MeasurementState> {
         degrees: degrees,
         motherToddlerClass: motherToddlerClass,
         mbg: mbg,
+        isImunisasi: isImunisasi,
+        imunisasiTypes: imunisasiTypes,
       );
 
       if (isClosed || responseData == null) return;

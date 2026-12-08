@@ -38,13 +38,12 @@ class _CadreToddlerState extends State<CadreToddler> {
   String? _selectedRangeMonthAge;
 
   Future<void> _initToddlerData() async {
-    _selectedRangeMonthAge = _rangeMonthAge.first;
-    _scrollController.addListener(_onScroll);
+    _selectedRangeMonthAge ??= _rangeMonthAge.first;
     setState(() {});
 
     final toddlerCubit = context.read<ToddlerCubit>();
 
-    await toddlerCubit.fetchToddlers(rangeMonthAge: _selectedRangeMonthAge);
+    toddlerCubit.refetchToddlers(rangeMonthAge: _selectedRangeMonthAge);
   }
 
   void _onScroll() {
@@ -52,12 +51,15 @@ class _CadreToddlerState extends State<CadreToddler> {
 
     final currentScroll = _scrollController.position.pixels;
     final maxScroll = _scrollController.position.maxScrollExtent;
-    final hasMore = context.read<ToddlerCubit>().state.hasMoreToddler;
+    final cubit = context.read<ToddlerCubit>();
+    final hasMore = cubit.state.hasMoreToddler;
 
-    if (currentScroll == maxScroll && hasMore) {
-      context.read<ToddlerCubit>().fetchToddlers(
-        rangeMonthAge: _selectedRangeMonthAge,
-      );
+    // Jangan mulai halaman baru saat masih ada request berjalan — itu akan
+    // membatalkan request yang sedang aktif (cancel token sama).
+    if (cubit.state.toddlerStatus == .loading || !hasMore) return;
+
+    if (currentScroll == maxScroll) {
+      cubit.fetchToddlers(rangeMonthAge: _selectedRangeMonthAge);
     }
   }
 
@@ -99,17 +101,33 @@ class _CadreToddlerState extends State<CadreToddler> {
     );
   }
 
+  void _onToddlerCreated() {
+    _keyword = null;
+    _keywordController.clear();
+    _selectedRangeMonthAge = _rangeMonthAge.first;
+    setState(() {});
+
+    // Reset search & filter, lalu fetch ulang list penuh agar balita baru
+    // langsung muncul tanpa user harus pull-to-refresh.
+    context.read<ToddlerCubit>().refetchToddlers();
+  }
+
   @override
   void initState() {
     super.initState();
-    _initToddlerData();
+    _scrollController.addListener(_onScroll);
     WidgetsBinding.instance.addPostFrameCallback((_) => _maybeShowGuide());
   }
 
   @override
   void didUpdateWidget(covariant CadreToddler oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.isActive && !oldWidget.isActive) _maybeShowGuide();
+    if (widget.isActive && !oldWidget.isActive) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _initToddlerData();
+      });
+      _maybeShowGuide();
+    }
   }
 
   void _maybeShowGuide() {
@@ -159,10 +177,9 @@ class _CadreToddlerState extends State<CadreToddler> {
     return Column(
       children: [
         CadreToddlerHeaderSection(
-          keyword: _keyword,
           keywordController: _keywordController,
           onSearchToddler: _onSearchToddler,
-          selectedRangeMonthAge: _selectedRangeMonthAge,
+          onToddlerCreated: _onToddlerCreated,
           searchKey: _searchKey,
           addKey: _addKey,
         ),

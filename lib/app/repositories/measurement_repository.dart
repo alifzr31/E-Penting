@@ -39,6 +39,8 @@ abstract class MeasurementRepository {
     int? degrees,
     bool? motherToddlerClass,
     bool? mbg,
+    bool? isImunisasi,
+    List<String>? imunisasiTypes,
   });
   Future<Map<String, dynamic>?> editMeasurement({
     int? measurementId,
@@ -62,6 +64,8 @@ abstract class MeasurementRepository {
     int? degrees,
     bool? motherToddlerClass,
     bool? mbg,
+    bool? isImunisasi,
+    List<String>? imunisasiTypes,
   });
   void cancelAllRequests();
 }
@@ -202,6 +206,8 @@ class MeasurementRepositoryImpl implements MeasurementRepository {
     int? degrees,
     bool? motherToddlerClass,
     bool? mbg,
+    bool? isImunisasi,
+    List<String>? imunisasiTypes,
   }) async {
     try {
       return await _service.createMeasurement(
@@ -225,6 +231,8 @@ class MeasurementRepositoryImpl implements MeasurementRepository {
         degrees: degrees,
         motherToddlerClass: motherToddlerClass,
         mbg: mbg,
+        isImunisasi: isImunisasi,
+        imunisasiTypes: imunisasiTypes,
       );
     } on RequestCancelledException {
       rethrow;
@@ -258,6 +266,8 @@ class MeasurementRepositoryImpl implements MeasurementRepository {
     int? degrees,
     bool? motherToddlerClass,
     bool? mbg,
+    bool? isImunisasi,
+    List<String>? imunisasiTypes,
   }) async {
     try {
       return await _service.editMeasurement(
@@ -282,6 +292,8 @@ class MeasurementRepositoryImpl implements MeasurementRepository {
         degrees: degrees,
         motherToddlerClass: motherToddlerClass,
         mbg: mbg,
+        isImunisasi: isImunisasi,
+        imunisasiTypes: imunisasiTypes,
       );
     } on RequestCancelledException {
       rethrow;

@@ -1,26 +1,22 @@
 import 'package:e_penting/app/configs/router/route_name.dart';
-import 'package:e_penting/app/cubits/toddler/toddler_cubit.dart';
 import 'package:e_penting/app/widgets/base_button.dart';
 import 'package:e_penting/app/widgets/base_formfield.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:remix_icons_flutter/remixicon_ids.dart';
 
 class CadreToddlerHeaderSection extends StatelessWidget {
   const new({
-    required this.keyword,
     required this.keywordController,
     required this.onSearchToddler,
-    required this.selectedRangeMonthAge,
+    this.onToddlerCreated,
     this.searchKey,
     this.addKey,
     super.key,
   });
 
-  final String? keyword;
   final TextEditingController keywordController;
   final void Function(String? value) onSearchToddler;
-  final String? selectedRangeMonthAge;
+  final void Function()? onToddlerCreated;
   final GlobalKey? searchKey;
   final GlobalKey? addKey;
 
@@ -70,10 +66,7 @@ class CadreToddlerHeaderSection extends StatelessWidget {
                     final isSuccess = result as bool;
 
                     if (isSuccess) {
-                      context.read<ToddlerCubit>().refetchToddlers(
-                        keyword: keyword,
-                        rangeMonthAge: selectedRangeMonthAge,
-                      );
+                      onToddlerCreated?.call();
                     }
                   },
                 ),

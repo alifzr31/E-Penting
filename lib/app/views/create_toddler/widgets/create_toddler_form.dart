@@ -3,7 +3,9 @@ import 'package:e_penting/app/cubits/toddler/toddler_cubit.dart';
 import 'package:e_penting/app/models/toddler.dart';
 import 'package:e_penting/app/utils/enums/boolean.dart';
 import 'package:e_penting/app/utils/enums/gender.dart';
+import 'package:e_penting/app/utils/helpers/toddler_validator_helper.dart';
 import 'package:e_penting/app/utils/text_input_formatters/decimal_input_formatter.dart';
+import 'package:e_penting/app/utils/text_input_formatters/max_value_input_formatter.dart';
 import 'package:e_penting/app/widgets/base_datepickerfield.dart';
 import 'package:e_penting/app/widgets/base_dropdownfield.dart';
 import 'package:e_penting/app/widgets/base_formfield.dart';
@@ -197,21 +199,7 @@ class CreateToddlerForm extends StatelessWidget {
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               validator: !selectedNewToddler.valueBool
                   ? null
-                  : (value) {
-                      if (value!.isEmpty) {
-                        return 'Silahkan masukkan NIK balita';
-                      } else {
-                        if (!value.isInt) {
-                          return 'NIK balita yang dimasukkan tidak valid';
-                        } else {
-                          if (value.length != 16) {
-                            return 'NIK balita harus berjumlah 16 digit';
-                          }
-                        }
-                      }
-
-                      return null;
-                    },
+                  : (value) => validateNik(value, 'NIK balita'),
             ),
           ] else ...[
             const SizedBox(height: 6),
@@ -258,21 +246,7 @@ class CreateToddlerForm extends StatelessWidget {
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             validator: !selectedNewToddler.valueBool
                 ? null
-                : (value) {
-                    if (value!.isEmpty) {
-                      return 'Silahkan masukkan No. Kartu Keluarga balita';
-                    } else {
-                      if (!value.isInt) {
-                        return 'No. kartu keluarga yang dimasukkan tidak valid';
-                      } else {
-                        if (value.length != 16) {
-                          return 'No. kartu keluarga harus berjumlah 16 digit';
-                        }
-                      }
-                    }
-
-                    return null;
-                  },
+                : validateNoKk,
           ),
           const SizedBox(height: 10),
           if (selectedNewToddler.valueBool) ...[
@@ -289,6 +263,8 @@ class CreateToddlerForm extends StatelessWidget {
                         return 'Silahkan masukkan nama lengkap balita';
                       } else if (value.trim().length < 2) {
                         return 'Nama lengkap balita minimal 2 karakter';
+                      } else if (!RegExp(r"^[\p{L}\s.,'\-]+$", unicode: true).hasMatch(value.trim())) {
+                        return 'Nama hanya boleh huruf, spasi, titik, koma, apostrof, dan strip';
                       }
 
                       return null;
@@ -379,6 +355,7 @@ class CreateToddlerForm extends StatelessWidget {
             label: 'Anak Ke',
             hint: 'Masukkan anak ke berapa',
             controller: toddlerNumberController,
+            maxLength: 2,
             mandatory: selectedNewToddler.valueBool,
             textInputAction: .next,
             keyboardType: .number,
@@ -389,8 +366,11 @@ class CreateToddlerForm extends StatelessWidget {
                 : (value) {
                     if (value!.isEmpty) {
                       return 'Silahkan masukkan anak ke berapa';
-                    } else if (int.tryParse(value) == null) {
-                      return 'Anak ke harus berupa angka bulat';
+                    } else {
+                      final number = int.tryParse(value);
+                      if (number == null || value.length > 2 || number < 1 || number > 99) {
+                        return 'Anak ke harus angka 1 sampai 99 (maksimal 2 digit)';
+                      }
                     }
 
                     return null;
@@ -408,20 +388,24 @@ class CreateToddlerForm extends StatelessWidget {
                   textInputAction: .next,
                   readOnly: !selectedNewToddler.valueBool,
                   keyboardType: const .numberWithOptions(decimal: true),
-                  inputFormatters: [DecimalInputFormatter()],
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp(r'^\d{0,4}$')),
+                    DecimalInputFormatter(),
+                    MaxValueInputFormatter(max: 999),
+                  ],
                   suffixIcon: const Padding(
                     padding: EdgeInsets.only(top: 8),
                     child: Text('kg'),
                   ),
                   validator: !selectedNewToddler.valueBool
                       ? null
-                      : (value) {
-                          if (value!.isEmpty) {
-                            return 'Silahkan masukkan berat lahir';
-                          }
-
-                          return null;
-                        },
+                      : (value) => validateBirthNumber(
+                          value,
+                          label: 'Berat lahir',
+                          unit: 'kg',
+                          min: 0.1,
+                          max: 999,
+                        ),
                 ),
               ),
               const SizedBox(width: 10),
@@ -434,20 +418,23 @@ class CreateToddlerForm extends StatelessWidget {
                   textInputAction: .next,
                   readOnly: !selectedNewToddler.valueBool,
                   keyboardType: const .numberWithOptions(decimal: true),
-                  inputFormatters: [DecimalInputFormatter()],
+                  inputFormatters: [
+                    DecimalInputFormatter(),
+                    MaxValueInputFormatter(max: 999),
+                  ],
                   suffixIcon: const Padding(
                     padding: EdgeInsets.only(top: 8),
                     child: Text('cm'),
                   ),
                   validator: !selectedNewToddler.valueBool
                       ? null
-                      : (value) {
-                          if (value!.isEmpty) {
-                            return 'Silahkan masukkan tinggi lahir';
-                          }
-
-                          return null;
-                        },
+                      : (value) => validateBirthNumber(
+                          value,
+                          label: 'Tinggi lahir',
+                          unit: 'cm',
+                          min: 1,
+                          max: 999,
+                        ),
                 ),
               ),
             ],
@@ -457,24 +444,28 @@ class CreateToddlerForm extends StatelessWidget {
             label: 'Lingkar Kepala Lahir',
             hint: 'Masukkan lingkar kepala lahir',
             controller: toddlerHeadCircumferenceController,
-            mandatory: selectedNewToddler.valueBool,
+            mandatory: false,
             textInputAction: .next,
             readOnly: !selectedNewToddler.valueBool,
             keyboardType: const .numberWithOptions(decimal: true),
-            inputFormatters: [DecimalInputFormatter()],
+            inputFormatters: [
+              DecimalInputFormatter(),
+              MaxValueInputFormatter(max: 99),
+            ],
             suffixIcon: const Padding(
               padding: EdgeInsets.only(top: 8),
               child: Text('cm'),
             ),
             validator: !selectedNewToddler.valueBool
                 ? null
-                : (value) {
-                    if (value!.isEmpty) {
-                      return 'Silahkan masukkan lingkar kepala lahir';
-                    }
-
-                    return null;
-                  },
+                : (value) => validateBirthNumber(
+                    value,
+                    label: 'Lingkar kepala lahir',
+                    unit: 'cm',
+                    max: 99,
+                    mandatory: false,
+                    min: 0.1,
+                  ),
           ),
           const SizedBox(height: 6),
           Container(
@@ -510,24 +501,21 @@ class CreateToddlerForm extends StatelessWidget {
             label: 'Usia Kehamilan',
             hint: 'Masukkan usia kehamilan',
             controller: gestationalAgeController,
-            mandatory: selectedNewToddler.valueBool,
+            mandatory: false,
             textInputAction: .next,
             keyboardType: .number,
             readOnly: !selectedNewToddler.valueBool,
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+            inputFormatters: [
+              FilteringTextInputFormatter.digitsOnly,
+              MaxValueInputFormatter(max: 99),
+            ],
             suffixIcon: const Padding(
               padding: EdgeInsets.only(top: 8),
               child: Text('minggu'),
             ),
             validator: !selectedNewToddler.valueBool
                 ? null
-                : (value) {
-                    if (value!.isEmpty) {
-                      return 'Silahkan masukkan usia kehamilan';
-                    }
-
-                    return null;
-                  },
+                : validateGestationalAge,
           ),
           const SizedBox(height: 10),
           BaseRadioGroupField(
@@ -600,21 +588,7 @@ class CreateToddlerForm extends StatelessWidget {
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             validator: !selectedNewToddler.valueBool
                 ? null
-                : (value) {
-                    if (value!.isEmpty) {
-                      return 'Silahkan masukkan NIK ayah';
-                    } else {
-                      if (!value.isInt) {
-                        return 'NIK ayah yang dimasukkan tidak valid';
-                      } else {
-                        if (value.length != 16) {
-                          return 'NIK ayah harus berjumlah 16 digit';
-                        }
-                      }
-                    }
-
-                    return null;
-                  },
+                : (value) => validateNik(value, 'NIK ayah'),
           ),
           const SizedBox(height: 10),
           BaseFormGroupField(
@@ -630,7 +604,9 @@ class CreateToddlerForm extends StatelessWidget {
                     if (value!.isEmpty) {
                       return 'Silahkan masukkan nama ayah';
                     } else if (value.trim().length < 2) {
-                      return 'nama ayah minimal 2 karakter';
+                      return 'Nama ayah minimal 2 karakter';
+                    } else if (!RegExp(r"^[\p{L}\s.,'\-]+$", unicode: true).hasMatch(value.trim())) {
+                      return 'Nama hanya boleh huruf, spasi, titik, koma, apostrof, dan strip';
                     }
 
                     return null;
@@ -650,21 +626,7 @@ class CreateToddlerForm extends StatelessWidget {
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             validator: !selectedNewToddler.valueBool
                 ? null
-                : (value) {
-                    if (value!.isEmpty) {
-                      return 'Silahkan masukkan NIK ibu';
-                    } else {
-                      if (!value.isInt) {
-                        return 'NIK ibu yang dimasukkan tidak valid';
-                      } else {
-                        if (value.length != 16) {
-                          return 'NIK ibu harus berjumlah 16 digit';
-                        }
-                      }
-                    }
-
-                    return null;
-                  },
+                : (value) => validateNik(value, 'NIK ibu'),
           ),
           const SizedBox(height: 10),
           BaseFormGroupField(
@@ -680,7 +642,9 @@ class CreateToddlerForm extends StatelessWidget {
                     if (value!.isEmpty) {
                       return 'Silahkan masukkan nama ibu';
                     } else if (value.trim().length < 2) {
-                      return 'nama ibu minimal 2 karakter';
+                      return 'Nama ibu minimal 2 karakter';
+                    } else if (!RegExp(r"^[\p{L}\s.,'\-]+$", unicode: true).hasMatch(value.trim())) {
+                      return 'Nama hanya boleh huruf, spasi, titik, koma, apostrof, dan strip';
                     }
 
                     return null;

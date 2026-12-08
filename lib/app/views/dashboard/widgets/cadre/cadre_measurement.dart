@@ -28,11 +28,9 @@ class _CadreMeasurementState extends State<CadreMeasurement> {
   final _scrollController = ScrollController();
 
   Future<void> _initMeasurementData() async {
-    _scrollController.addListener(_onScroll);
-
     final measurementCubit = context.read<MeasurementCubit>();
 
-    await measurementCubit.fetchMeasurements(
+    measurementCubit.refetchMeasurements(
       month: _selectedMonthYear?.month,
       year: _selectedMonthYear?.year,
     );
@@ -106,14 +104,19 @@ class _CadreMeasurementState extends State<CadreMeasurement> {
   @override
   void initState() {
     super.initState();
-    _initMeasurementData();
+    _scrollController.addListener(_onScroll);
     WidgetsBinding.instance.addPostFrameCallback((_) => _maybeShowGuide());
   }
 
   @override
   void didUpdateWidget(covariant CadreMeasurement oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.isActive && !oldWidget.isActive) _maybeShowGuide();
+    if (widget.isActive && !oldWidget.isActive) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _initMeasurementData();
+      });
+      _maybeShowGuide();
+    }
   }
 
   void _maybeShowGuide() {

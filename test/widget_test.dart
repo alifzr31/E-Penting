@@ -5,12 +5,18 @@ import 'package:e_penting/app/cubits/auth/auth_cubit.dart';
 import 'package:e_penting/app/models/profile.dart';
 import 'package:e_penting/app/repositories/auth_repository.dart';
 import 'package:e_penting/app/repositories/storage_repository.dart';
+import 'package:e_penting/app/services/measurement_service.dart';
 import 'package:e_penting/app/services/storage_service.dart';
 import 'package:e_penting/app/utils/consts/app_strings.dart';
 import 'package:e_penting/app/utils/enums/boolean.dart';
+import 'package:e_penting/app/utils/enums/immunization_type.dart';
 import 'package:e_penting/app/utils/helpers/dio_helper.dart';
+import 'package:e_penting/app/utils/helpers/toddler_validator_helper.dart';
+import 'package:e_penting/app/utils/text_input_formatters/decimal_input_formatter.dart';
+import 'package:e_penting/app/utils/text_input_formatters/max_value_input_formatter.dart';
 import 'package:e_penting/app/widgets/base_formfield.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show TextEditingValue;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:local_auth/local_auth.dart';
@@ -156,6 +162,35 @@ void main() {
     });
   });
 
+  group('buildImunisasiPayload', () {
+    test('sets only the chosen vaccine and keeps all 20 fields', () {
+      final payload = buildImunisasiPayload([ImmunizationType.pcv3]);
+
+      expect(payload, hasLength(20));
+      expect(payload['pcv_3'], isTrue);
+      expect(payload['hb'], isFalse);
+      expect(payload['dpt_hb1'], isFalse);
+
+      final empty = buildImunisasiPayload(const []);
+      expect(empty, hasLength(20));
+      expect(empty.values.every((value) => value == false), isTrue);
+    });
+
+    test('sets every selected vaccine to true', () {
+      final payload = buildImunisasiPayload([
+        ImmunizationType.hb,
+        ImmunizationType.pcv3,
+        ImmunizationType.polio1,
+      ]);
+
+      expect(payload['hb'], isTrue);
+      expect(payload['pcv_3'], isTrue);
+      expect(payload['polio1'], isTrue);
+      expect(payload['bcg'], isFalse);
+      expect(payload, hasLength(20));
+    });
+  });
+
   testWidgets('digit helper counts down while typing', (tester) async {
     final controller = TextEditingController();
 
@@ -187,7 +222,122 @@ void main() {
     await tester.enterText(find.byType(TextFormField), '1234567890123456');
     await tester.pump();
     expect(find.text('Sudah memenuhi 16 digit'), findsOneWidget);
+    expect(find.text('Kurang 11 digit lagi'), findsNothing);
+    expect(find.text('NIK harus 16 digit'), findsNothing);
 
     controller.dispose();
+  });
+
+  group('MaxValueInputFormatter', () {
+    TextEditingValue _format(double max, String text, {String previous = ''}) {
+      return MaxValueInputFormatter(max: max).formatEditUpdate(
+        TextEditingValue(text: previous),
+        TextEditingValue(text: text),
+      );
+    }
+
+    test('allows values up to max and rejects anything above', () {
+      expect(_format(999, '9').text, '9');
+      expect(_format(999, '99.5').text, '99.5');
+      expect(_format(999, '999').text, '999');
+
+      // nilai melewati batas → huruf terakhir diabaikan, nilai lama dipertahankan
+      expect(_format(999, '1000', previous: '999').text, '999');
+      expect(_format(99, '100').text, '');
+      expect(_format(99, '99').text, '99');
+    });
+
+    test('keeps empty input and non-numeric text untouched', () {
+      expect(_format(999, '').text, '');
+      expect(_format(99, '5.5').text, '5.5');
+    });
+  });
+
+  group('DecimalInputFormatter', () {
+    TextEditingValue _format(
+      int decimalRange,
+      String text, {
+      String previous = '',
+    }) {
+      return DecimalInputFormatter(decimalRange: decimalRange).formatEditUpdate(
+        TextEditingValue(text: previous),
+        TextEditingValue(text: text),
+      );
+    }
+
+    test('LiLA allows three decimals but rejects a fourth', () {
+      expect(_format(3, '15.125').text, '15.125');
+      // Digit ke-4 diabaikan, nilai lama dipertahankan.
+      expect(_format(3, '15.1256', previous: '15.125').text, '15.125');
+      // Field lain tetap dua desimal.
+      expect(_format(2, '12.34').text, '12.34');
+      expect(_format(2, '12.345', previous: '12.34').text, '12.34');
+    });
+  });
+
+  group('toddler validator helper', () {
+    test('rejects a leading zero without a dot but allows 0.x', () {
+      final validator = (String? value) => validateBirthNumber(
+        value,
+        label: 'Berat lahir',
+        unit: 'kg',
+        min: 0.1,
+        max: 999,
+      );
+
+      expect(validator('088'), 'Tidak boleh diawali 0 tanpa koma');
+      expect(validator('0'), 'Tidak boleh diawali 0 tanpa koma');
+      expect(validator('0.5'), isNull);
+      expect(validator('12.5'), isNull);
+    });
+
+    test('rejects 0000 and 0.000 with short message', () {
+      final validator = (String? value) => validateBirthNumber(
+        value,
+        label: 'Berat lahir',
+        unit: 'kg',
+        min: 0.1,
+        max: 999,
+      );
+      expect(validator('0000'), 'Tidak boleh diawali 0 tanpa koma');
+      expect(validator('0.000'), 'Berat lahir minimal 0.1 kg');
+      expect(validator('1000'), 'Berat lahir maksimal 999 kg');
+    });
+
+    test('NIK rejects all-zero and leading zero, accepts 16 digits', () {
+      expect(
+        validateNik('0000000000000000', 'NIK balita'),
+        'NIK balita yang dimasukkan tidak valid',
+      );
+      expect(
+        validateNik('0123456789012345', 'NIK balita'),
+        'NIK balita yang dimasukkan tidak valid',
+      );
+      expect(
+        validateNik('123456789012345', 'NIK balita'),
+        'NIK balita harus berjumlah 16 digit',
+      );
+      expect(validateNik('1234567890123456', 'NIK balita'), isNull);
+    });
+
+    test('No KK rejects leading zero and enforces 16 digits', () {
+      expect(
+        validateNoKk('0123456789012345'),
+        'No. Kartu Keluarga tidak boleh diawali angka 0',
+      );
+      expect(
+        validateNoKk('123456789012345'),
+        'No. kartu keluarga harus berjumlah 16 digit',
+      );
+      expect(validateNoKk('1234567890123456'), isNull);
+    });
+
+    test('gestational age is optional but integer and capped at 99', () {
+      expect(validateGestationalAge(''), isNull);
+      expect(validateGestationalAge('12.5'),
+          'Usia kehamilan harus berupa angka bulat');
+      expect(validateGestationalAge('100'), 'Usia kehamilan maksimal 99 minggu');
+      expect(validateGestationalAge('20'), isNull);
+    });
   });
 }

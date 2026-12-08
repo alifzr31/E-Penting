@@ -1,5 +1,6 @@
 import 'package:e_penting/app/cubits/measurement/measurement_cubit.dart';
 import 'package:e_penting/app/utils/enums/boolean.dart';
+import 'package:e_penting/app/utils/enums/immunization_type.dart';
 import 'package:e_penting/app/utils/enums/measurement_type.dart';
 import 'package:e_penting/app/utils/extensions/date_time_extension.dart';
 import 'package:e_penting/app/views/create_measurement/widgets/create_measurement_form.dart';
@@ -37,6 +38,8 @@ class _CreateMeasurementBodyState extends State<CreateMeasurementBody> {
   int? _selectedDegrees;
   Boolean? _selectedMotherToddlerClass = .no;
   Boolean? _selectedMbg = .no;
+  Boolean? _selectedHasImunisasi = .no;
+  List<ImmunizationType> _selectedImunisasiTypes = [];
 
   @override
   void initState() {
@@ -184,6 +187,19 @@ class _CreateMeasurementBodyState extends State<CreateMeasurementBody> {
                           _selectedMbg = value;
                         });
                       },
+                      selectedHasImunisasi: _selectedHasImunisasi,
+                      onSelectedHasImunisasi: (value) {
+                        setState(() {
+                          _selectedHasImunisasi = value;
+                          if (value == .no) _selectedImunisasiTypes = [];
+                        });
+                      },
+                      selectedImunisasiTypes: _selectedImunisasiTypes,
+                      onSelectedImunisasiTypes: (value) {
+                        setState(() {
+                          _selectedImunisasiTypes = value;
+                        });
+                      },
                     ),
                   ),
                 ),
@@ -237,6 +253,9 @@ class _CreateMeasurementBodyState extends State<CreateMeasurementBody> {
                       motherToddlerClass:
                           _selectedMotherToddlerClass?.valueBool,
                       mbg: _selectedMbg?.valueBool,
+                      isImunisasi: _selectedHasImunisasi?.valueBool ?? false,
+                      imunisasiTypes:
+                          _selectedImunisasiTypes.map((e) => e.label).toList(),
                     );
                   }
                 },

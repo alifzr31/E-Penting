@@ -112,87 +112,84 @@ class _LoginViewState extends State<LoginView> {
                         Padding(
                           padding: const .symmetric(horizontal: 0),
                           child: Row(
-                            mainAxisAlignment: .center,
                             children: List.generate(2, (index) {
-                              return Container(
-                                width: 150,
-                                margin: .only(right: index == 0 ? 32 : 0),
+                              return Expanded(
                                 child: InkWell(
-                                  borderRadius: .circular(10),
-                                  onTap: () {
-                                    if (_currentTab != index) {
-                                      setState(() {
-                                        _currentTab = index;
-                                        _obscurePass = true;
-                                      });
+                                    borderRadius: .circular(10),
+                                    onTap: () {
+                                      if (_currentTab != index) {
+                                        setState(() {
+                                          _currentTab = index;
+                                          _obscurePass = true;
+                                        });
 
-                                      SchedulerBinding.instance
-                                          .addPostFrameCallback((_) {
-                                            FocusScope.of(context).unfocus();
-                                            _formKey.currentState?.reset();
-                                            if (kDebugMode) {
-                                              _userController.text =
-                                                  _currentTab == 0
-                                                  ? 'PosyanduKarangPamulangMelati1'
-                                                  : '3273054401910005';
-                                            } else {
-                                              _userController.clear();
-                                              _passwordController.clear();
-                                            }
-                                          });
-                                    }
-                                  },
-                                  child: AnimatedContainer(
-                                    duration: const Duration(milliseconds: 300),
-                                    curve: Curves.easeInOutCubic,
-                                    height: 180,
-                                    padding: const .symmetric(
-                                      vertical: 20,
-                                      horizontal: 10,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: _currentTab == index
-                                          ? const Color(0xFFCFE5F7)
-                                          : null,
-                                      borderRadius: .circular(10),
-                                    ),
-                                    child: Column(
-                                      children: [
-                                        Expanded(
-                                          child: AnimatedOpacity(
-                                            duration: const Duration(
-                                              milliseconds: 300,
-                                            ),
-                                            curve: Curves.easeInOutCubic,
-                                            opacity: _currentTab == index
-                                                ? 1
-                                                : 0.4,
-                                            child: SvgPicture.asset(
-                                              index == 0
-                                                  ? '${AppStrings.assetsImages}/kader.svg'
-                                                  : '${AppStrings.assetsImages}/keluarga.svg',
+                                        SchedulerBinding.instance
+                                            .addPostFrameCallback((_) {
+                                              FocusScope.of(context).unfocus();
+                                              _formKey.currentState?.reset();
+                                              if (kDebugMode) {
+                                                _userController.text =
+                                                    _currentTab == 0
+                                                    ? 'PosyanduKarangPamulangMelati1'
+                                                    : '3273054401910005';
+                                              } else {
+                                                _userController.clear();
+                                                _passwordController.clear();
+                                              }
+                                            });
+                                      }
+                                    },
+                                    child: AnimatedContainer(
+                                      duration: const Duration(milliseconds: 300),
+                                      curve: Curves.easeInOutCubic,
+                                      height: 180,
+                                      padding: const .symmetric(
+                                        vertical: 20,
+                                        horizontal: 10,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: _currentTab == index
+                                            ? const Color(0xFFCFE5F7)
+                                            : null,
+                                        borderRadius: .circular(10),
+                                      ),
+                                      child: Column(
+                                        children: [
+                                          Expanded(
+                                            child: AnimatedOpacity(
+                                              duration: const Duration(
+                                                milliseconds: 300,
+                                              ),
+                                              curve: Curves.easeInOutCubic,
+                                              opacity: _currentTab == index
+                                                  ? 1
+                                                  : 0.4,
+                                              child: SvgPicture.asset(
+                                                index == 0
+                                                    ? '${AppStrings.assetsImages}/kader.svg'
+                                                    : '${AppStrings.assetsImages}/keluarga.svg',
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                        const SizedBox(height: 10),
-                                        Text(
-                                          index == 0
-                                              ? 'Kader Posyandu'
-                                              : 'Orang Tua Anak',
-                                          textAlign: .center,
-                                          style: TextStyle(
-                                            fontSize: 14,
-                                            fontWeight: .w600,
-                                            color: _currentTab == index
-                                                ? AppColors.blueColor
-                                                : Colors.grey.shade300,
+                                          const SizedBox(height: 10),
+                                          Text(
+                                            index == 0
+                                                ? 'Kader Posyandu'
+                                                : 'Orang Tua Anak',
+                                            textAlign: .center,
+                                            style: TextStyle(
+                                              fontSize: 14,
+                                              fontWeight: .w600,
+                                              color: _currentTab == index
+                                                  ? AppColors.blueColor
+                                                  : Colors.grey.shade300,
+                                            ),
                                           ),
-                                        ),
-                                      ],
+                                        ],
+                                      ),
                                     ),
                                   ),
-                                ),
-                              );
+                                );
                             }),
                           ),
                         ),

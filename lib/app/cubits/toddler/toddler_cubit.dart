@@ -120,15 +120,19 @@ class ToddlerCubit extends Cubit<ToddlerState> {
       emit(
         state.copyWith(
           toddlerStatus: .success,
-          toddlers: List.of(state.toddlers)..addAll(toddlers),
+          // Page 1 menggantikan list (refetch tidak lagi membersihkan list);
+          // halaman berikutnya menambah.
+          toddlers: _currentToddlerPage == 1
+              ? toddlers
+              : (List.of(state.toddlers)..addAll(toddlers)),
         ),
       );
       _currentToddlerPage++;
     } on RequestCancelledException {
-      // A newer request replaced this one. Do not leave the list on loading.
-      if (!isClosed) {
-        emit(state.copyWith(toddlerStatus: .success));
-      }
+      // A newer request owns the state. Never emit success here: the list has
+      // already been cleared by refetchToddlers, so emitting success would
+      // render a false "no data" state even though the backend has data.
+      return;
     } catch (e) {
       if (isClosed) return;
 
@@ -151,9 +155,7 @@ class ToddlerCubit extends Cubit<ToddlerState> {
 
       emit(state.copyWith(toddlerStatus: .success, toddlers: toddlers));
     } on RequestCancelledException {
-      if (!isClosed) {
-        emit(state.copyWith(toddlerStatus: .success));
-      }
+      return;
     } catch (e) {
       if (isClosed) return;
 
@@ -169,29 +171,21 @@ class ToddlerCubit extends Cubit<ToddlerState> {
   void refetchToddlers({String? keyword, String? rangeMonthAge}) async {
     if (isClosed) return;
 
-    if (keyword == null || keyword.isEmpty) {
-      _currentToddlerPage = 1;
-      emit(
-        state.copyWith(
-          toddlerStatus: .initial,
-          toddlers: const [],
-          hasMoreToddler: true,
-          toddlerErrorMessage: null,
-        ),
-      );
+    _currentToddlerPage = 1;
+    // Jangan kosongkan list: kalau request ini dibatalkan (mis. oleh request
+    // lain dengan cancel token yang sama), list lama tetap tampil dan tidak
+    // pernah macet di skeleton/"belum ada data".
+    emit(
+      state.copyWith(
+        toddlerStatus: .loading,
+        hasMoreToddler: keyword == null || keyword.isEmpty,
+        toddlerErrorMessage: null,
+      ),
+    );
 
+    if (keyword == null || keyword.isEmpty) {
       await fetchToddlers(rangeMonthAge: rangeMonthAge);
     } else {
-      _currentToddlerPage = 1;
-      emit(
-        state.copyWith(
-          toddlerStatus: .initial,
-          toddlers: const [],
-          hasMoreToddler: false,
-          toddlerErrorMessage: null,
-        ),
-      );
-
       await fetchSearchToddlers(keyword: keyword);
     }
   }

@@ -15,6 +15,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class CadreHome extends StatefulWidget {
   const new({
     required this.scaffoldKey,
+    this.isActive = true,
     this.onSeeAllToddler,
     this.onSeeAllMeasurement,
     this.onSeeAllImmunization,
@@ -22,6 +23,7 @@ class CadreHome extends StatefulWidget {
   });
 
   final GlobalKey<ScaffoldState> scaffoldKey;
+  final bool isActive;
   final VoidCallback? onSeeAllToddler;
   final VoidCallback? onSeeAllMeasurement;
   final VoidCallback? onSeeAllImmunization;
@@ -44,25 +46,35 @@ class _CadreHomeState extends State<CadreHome> {
   }
 
   Future<void> _onRefresh() async {
-    await Future.delayed(const Duration(milliseconds: 2500), () async {
-      if (!mounted) return;
-
-      final statCubit = context.read<StatCubit>();
-      final toddlerCubit = context.read<ToddlerCubit>();
-      final measurementCubit = context.read<MeasurementCubit>();
-      final immunizationCubit = context.read<ImmunizationCubit>();
-
-      statCubit.refetchPercentage();
-      toddlerCubit.refetchLatestToddlers();
-      measurementCubit.refetchLatestMeasurements();
-      immunizationCubit.refetchLatestImmunizations();
+    await Future.delayed(const Duration(milliseconds: 2500), () {
+      _refreshHomeData();
     });
+  }
+
+  void _refreshHomeData() {
+    if (!mounted) return;
+
+    final statCubit = context.read<StatCubit>();
+    final toddlerCubit = context.read<ToddlerCubit>();
+    final measurementCubit = context.read<MeasurementCubit>();
+    final immunizationCubit = context.read<ImmunizationCubit>();
+
+    statCubit.refetchPercentage();
+    toddlerCubit.refetchLatestToddlers();
+    measurementCubit.refetchLatestMeasurements();
+    immunizationCubit.refetchLatestImmunizations();
   }
 
   @override
   void initState() {
     super.initState();
     _initHomeData();
+  }
+
+  @override
+  void didUpdateWidget(covariant CadreHome oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.isActive && !oldWidget.isActive) _refreshHomeData();
   }
 
   @override

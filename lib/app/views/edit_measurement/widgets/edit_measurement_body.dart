@@ -1,6 +1,7 @@
 import 'package:e_penting/app/cubits/measurement/measurement_cubit.dart';
 import 'package:e_penting/app/models/measurement_detail.dart';
 import 'package:e_penting/app/utils/enums/boolean.dart';
+import 'package:e_penting/app/utils/enums/immunization_type.dart';
 import 'package:e_penting/app/utils/enums/measurement_type.dart';
 import 'package:e_penting/app/utils/extensions/date_time_extension.dart';
 import 'package:e_penting/app/views/edit_measurement/widgets/edit_measurement_form.dart';
@@ -40,6 +41,8 @@ class _EditMeasurementBodyState extends State<EditMeasurementBody> {
   int? _selectedDegrees;
   Boolean? _selectedMotherToddlerClass;
   Boolean? _selectedMbg;
+  Boolean? _selectedHasImunisasi = .no;
+  List<ImmunizationType> _selectedImunisasiTypes = [];
 
   Future<void> _initMeasurementDetailData() async {
     final measurementId = widget.measurementId;
@@ -94,14 +97,13 @@ class _EditMeasurementBodyState extends State<EditMeasurementBody> {
       measurementDetail.penimbangan?.caraUkur,
     );
     _weightController.text =
-        measurementDetail.penimbangan?.berat?.toStringAsPrecision(2) ?? '';
+        measurementDetail.penimbangan?.berat?.toString() ?? '';
     _heightController.text =
-        measurementDetail.penimbangan?.tinggi?.toStringAsPrecision(2) ?? '';
+        measurementDetail.penimbangan?.tinggi?.toString() ?? '';
     _lilaController.text =
-        measurementDetail.penimbangan?.lila?.toStringAsPrecision(2) ?? '';
+        measurementDetail.penimbangan?.lila?.toString() ?? '';
     _headCircumferenceController.text =
-        measurementDetail.penimbangan?.lingkarKepala?.toStringAsPrecision(2) ??
-        '';
+        measurementDetail.penimbangan?.lingkarKepala?.toString() ?? '';
 
     _selectedAsiMonths.clear();
     final asiMonths = [
@@ -275,6 +277,19 @@ class _EditMeasurementBodyState extends State<EditMeasurementBody> {
                           _selectedMbg = value;
                         });
                       },
+                      selectedHasImunisasi: _selectedHasImunisasi,
+                      onSelectedHasImunisasi: (value) {
+                        setState(() {
+                          _selectedHasImunisasi = value;
+                          if (value == .no) _selectedImunisasiTypes = [];
+                        });
+                      },
+                      selectedImunisasiTypes: _selectedImunisasiTypes,
+                      onSelectedImunisasiTypes: (value) {
+                        setState(() {
+                          _selectedImunisasiTypes = value;
+                        });
+                      },
                     ),
                   ),
                 ),
@@ -329,6 +344,9 @@ class _EditMeasurementBodyState extends State<EditMeasurementBody> {
                       motherToddlerClass:
                           _selectedMotherToddlerClass?.valueBool,
                       mbg: _selectedMbg?.valueBool,
+                      isImunisasi: _selectedHasImunisasi?.valueBool ?? false,
+                      imunisasiTypes:
+                          _selectedImunisasiTypes.map((e) => e.label).toList(),
                     );
                   }
                 },

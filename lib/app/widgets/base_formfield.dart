@@ -72,7 +72,7 @@ class BaseFormField extends StatelessWidget {
         ),
         helperText: helperText,
         helperMaxLines: 2,
-        errorMaxLines: 2,
+        errorMaxLines: 3,
         helperStyle: TextStyle(fontSize: 12, color: helperTextColor),
         errorStyle: TextStyle(fontSize: 12, color: Colors.red.shade600),
         counterText: '',
@@ -256,10 +256,7 @@ class _BaseFormGroupFieldState extends State<BaseFormGroupField> {
       !widget.readOnly &&
       (_touched || (widget.controller?.text.isNotEmpty ?? false));
 
-  String? get _helperText {
-    if (widget.minLength == null) return widget.helperText;
-
-    final text = widget.controller?.text ?? '';
+  String? _helperTextFor(String text) {
     if (text.isEmpty) return 'Minimal ${widget.minLength} digit';
     if (text.length < widget.minLength!) {
       return 'Kurang ${widget.minLength! - text.length} digit lagi';
@@ -268,6 +265,24 @@ class _BaseFormGroupFieldState extends State<BaseFormGroupField> {
       return 'Maksimal ${widget.maxLength} digit';
     }
     return 'Sudah memenuhi ${widget.maxLength ?? widget.minLength} digit';
+  }
+
+  String? get _helperText {
+    if (widget.minLength == null) return widget.helperText;
+    return _helperTextFor(widget.controller?.text ?? '');
+  }
+
+  // While the user is correcting a field, show the countdown as the error text
+  // so a stale error from a failed submit does not linger.
+  String? _liveErrorMessage(String? value, String? message) {
+    if (message == null || widget.minLength == null) return message;
+
+    final touched = _touched || (value?.isNotEmpty ?? false);
+    if (!touched) return message;
+
+    final text = value ?? '';
+    if (text.length < widget.minLength!) return _helperTextFor(text);
+    return message;
   }
 
   Color? get _helperColor {
@@ -355,7 +370,7 @@ class _BaseFormGroupFieldState extends State<BaseFormGroupField> {
             ),
             helperText: _helperText,
             helperMaxLines: 2,
-            errorMaxLines: 2,
+            errorMaxLines: 3,
             counterText: '',
             helperStyle: TextStyle(fontSize: 12, color: _helperColor),
             errorStyle: const TextStyle(
@@ -403,8 +418,9 @@ class _BaseFormGroupFieldState extends State<BaseFormGroupField> {
                 if (mounted) setState(() => _error = message);
               });
             }
-            return message;
+            return _liveErrorMessage(value, message);
           },
+          autovalidateMode: AutovalidateMode.onUserInteraction,
           onChanged: _handleChanged,
           onTap: widget.onTap,
           readOnly: readOnly || widget.isDate,
