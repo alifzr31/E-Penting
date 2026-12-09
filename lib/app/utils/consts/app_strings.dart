@@ -1,4 +1,5 @@
 class AppStrings {
+  static const String fontsPoppins = 'Poppins';
   static const String indonesianLocale = 'id_ID';
   static const String accessToken = 'access_token';
   static const String profileData = 'profile_data';
