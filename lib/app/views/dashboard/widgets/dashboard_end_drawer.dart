@@ -332,9 +332,9 @@ class DashboardEndDrawer extends StatelessWidget {
                             ),
                             title: 'Test Notifikasi',
                             onTap: () async {
-                              final deviceToken =
+                              final installationId =
                                   await sl<FirebaseNotification>()
-                                      .getDeviceToken();
+                                      .getInstallationId();
 
                               await sl<LocalNotification>().showNotifications(
                                 id: 1,
@@ -342,7 +342,7 @@ class DashboardEndDrawer extends StatelessWidget {
                                 body: 'Contoh test notifikasi',
                               );
 
-                              if (kDebugMode) print(deviceToken);
+                              if (kDebugMode) print(installationId);
                             },
                           ),
                         ],

@@ -1,15 +1,34 @@
-import 'dart:io' show Platform;
+import 'dart:async';
 
+import 'package:e_penting/app/configs/local_notification/local_notification.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
-import 'package:e_penting/app/configs/local_notification/local_notification.dart';
 
 class FirebaseNotification {
-  new(this._localNotification);
+  new(
+    this._localNotification, {
+    FirebaseMessaging? firebaseMessaging,
+    this._apnsRetryDelay = const Duration(seconds: 3),
+    this._registrationTimeout = const Duration(seconds: 10),
+  }) : _firebaseMessagingOverride = firebaseMessaging;
 
   final LocalNotification _localNotification;
+  final FirebaseMessaging? _firebaseMessagingOverride;
+  final Duration _apnsRetryDelay;
+  final Duration _registrationTimeout;
 
-  final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
+  FirebaseMessaging get _firebaseMessaging =>
+      _firebaseMessagingOverride ?? FirebaseMessaging.instance;
+
+  String? _installationId;
+  Future<bool>? _inFlightRegister;
+
+  StreamSubscription<RemoteMessage>? _onMessageSubscription;
+  StreamSubscription<RemoteMessage>? _onMessageOpenedAppSubscription;
+  StreamSubscription<String>? _onRegisteredSubscription;
+  StreamSubscription<String>? _onUnregisteredSubscription;
+
+  String? get installationId => _installationId;
 
   Future<void> requestNotificationPermission() async {
     try {
@@ -39,14 +58,14 @@ class FirebaseNotification {
 
   Future<void> init() async {
     try {
-      await FirebaseMessaging.instance
-          .setForegroundNotificationPresentationOptions(
-            alert: true,
-            badge: true,
-            sound: true,
-          );
+      await _firebaseMessaging.setForegroundNotificationPresentationOptions(
+        alert: true,
+        badge: true,
+        sound: true,
+      );
 
-      FirebaseMessaging.onMessage.listen((message) {
+      await _onMessageSubscription?.cancel();
+      _onMessageSubscription = FirebaseMessaging.onMessage.listen((message) {
         if (kDebugMode) print('FOREGROUND FIREBASE NOTIF : $message');
         if (kDebugMode) print('DATA : ${message.data}');
         if (kDebugMode) print('DATA DATA : ${message.data['data']}');
@@ -62,18 +81,20 @@ class FirebaseNotification {
         }
       });
 
-      FirebaseMessaging.onMessageOpenedApp.listen((
-        RemoteMessage message,
-      ) async {
-        if (kDebugMode) print(message.notification?.title);
-        if (kDebugMode) print(message.notification?.body);
-        if (kDebugMode) print(message.notification?.android?.imageUrl);
-        if (kDebugMode) print(message.notification?.apple?.imageUrl);
-        if (kDebugMode) print(message.data);
-      });
+      await _onMessageOpenedAppSubscription?.cancel();
+      _onMessageOpenedAppSubscription = FirebaseMessaging.onMessageOpenedApp
+          .listen((RemoteMessage message) async {
+            if (kDebugMode) print(message.notification?.title);
+            if (kDebugMode) print(message.notification?.body);
+            if (kDebugMode) print(message.notification?.android?.imageUrl);
+            if (kDebugMode) print(message.notification?.apple?.imageUrl);
+            if (kDebugMode) print(message.data);
+          });
 
-      final initialMessage = await FirebaseMessaging.instance
-          .getInitialMessage();
+      _listenRegistrationChanges();
+      unawaited(_register());
+
+      final initialMessage = await _firebaseMessaging.getInitialMessage();
 
       if (initialMessage != null) {
         if (kDebugMode) {
@@ -89,13 +110,59 @@ class FirebaseNotification {
     }
   }
 
+  void _listenRegistrationChanges() {
+    _onRegisteredSubscription ??= _firebaseMessaging.onRegistered.listen(
+      (fid) {
+        if (fid.isEmpty) return;
+        _installationId = fid;
+        if (kDebugMode) print('FCM Registered FID : $fid');
+      },
+      onError: (Object e) {
+        if (kDebugMode) print('FCM onRegistered error: $e');
+      },
+    );
+
+    _onUnregisteredSubscription ??= _firebaseMessaging.onUnregistered.listen(
+      (fid) {
+        if (_installationId == fid) _installationId = null;
+        if (kDebugMode) print('FCM Unregistered FID : $fid');
+      },
+      onError: (Object e) {
+        if (kDebugMode) print('FCM onUnregistered error: $e');
+      },
+    );
+  }
+
+  Future<bool> _register() {
+    _listenRegistrationChanges();
+    return _inFlightRegister ??= _performRegister().whenComplete(() {
+      _inFlightRegister = null;
+    });
+  }
+
+  Future<bool> _performRegister() async {
+    try {
+      if (defaultTargetPlatform == TargetPlatform.iOS &&
+          await _getApnsToken() == null) {
+        if (kDebugMode) print('APNs token kosong');
+        return false;
+      }
+
+      await _firebaseMessaging.register();
+      return true;
+    } catch (e) {
+      if (kDebugMode) print('Gagal registrasi Firebase Messaging: $e');
+      return false;
+    }
+  }
+
   Future<String?> _getApnsToken() async {
     try {
       String? apnsToken = await _firebaseMessaging.getAPNSToken();
 
       if (apnsToken != null) return apnsToken;
 
-      await Future<void>.delayed(const Duration(seconds: 3));
+      await Future<void>.delayed(_apnsRetryDelay);
 
       apnsToken = await _firebaseMessaging.getAPNSToken();
 
@@ -112,28 +179,61 @@ class FirebaseNotification {
     }
   }
 
-  Future<String?> getDeviceToken() async {
-    try {
-      if (Platform.isIOS) {
-        final apnsToken = await _getApnsToken();
+  Future<String?> getInstallationId() async {
+    if (_installationId case final id? when id.isNotEmpty) {
+      return id;
+    }
 
-        if (apnsToken == null) {
-          if (kDebugMode) print('APNs token kosong');
+    _listenRegistrationChanges();
 
-          return null;
+    final completer = Completer<String?>();
+    final waiter = _firebaseMessaging.onRegistered.listen(
+      (fid) {
+        if (fid.isNotEmpty && !completer.isCompleted) {
+          completer.complete(fid);
         }
+      },
+      onError: (Object _) {
+        if (!completer.isCompleted) completer.complete(_installationId);
+      },
+      onDone: () {
+        if (!completer.isCompleted) completer.complete(_installationId);
+      },
+    );
+
+    try {
+      final registered = await _register();
+      if (!registered) return _installationId;
+
+      if (_installationId case final id? when id.isNotEmpty) {
+        return id;
       }
 
-      return await _firebaseMessaging.getToken();
+      final fid = await completer.future.timeout(
+        _registrationTimeout,
+        onTimeout: () => _installationId,
+      );
+      if (fid != null && fid.isNotEmpty) _installationId = fid;
+      return _installationId;
     } catch (e) {
-      if (kDebugMode) print(e);
-      return null;
+      if (kDebugMode) print('Gagal mendapatkan Firebase Installation ID: $e');
+      return _installationId;
+    } finally {
+      await waiter.cancel();
     }
   }
 
-  void isTokenRefresh() async {
-    _firebaseMessaging.onTokenRefresh.listen((event) {
-      event.toString();
-    });
+  Future<void> dispose() async {
+    await _onMessageSubscription?.cancel();
+    _onMessageSubscription = null;
+
+    await _onMessageOpenedAppSubscription?.cancel();
+    _onMessageOpenedAppSubscription = null;
+
+    await _onRegisteredSubscription?.cancel();
+    _onRegisteredSubscription = null;
+
+    await _onUnregisteredSubscription?.cancel();
+    _onUnregisteredSubscription = null;
   }
 }

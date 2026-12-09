@@ -79,6 +79,7 @@ Future<void> setupServiceLocator({
   sl.registerLazySingleton<LocalNotification>(() => LocalNotification());
   sl.registerLazySingleton<FirebaseNotification>(
     () => FirebaseNotification(sl()),
+    dispose: (firebaseNotification) => firebaseNotification.dispose(),
   );
 
   sl.registerLazySingleton<PackageInfoCubit>(
