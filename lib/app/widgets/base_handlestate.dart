@@ -61,7 +61,7 @@ class BaseHandleState extends StatelessWidget {
                   style: TextStyle(
                     fontSize: labelButtonSize,
                     fontWeight: .w500,
-                    fontFamily: 'Poppins',
+                    fontFamily: AppStrings.fontsPoppins,
                   ),
                 ),
               ],

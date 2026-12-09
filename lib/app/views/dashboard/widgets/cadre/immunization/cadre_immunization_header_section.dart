@@ -1,6 +1,7 @@
 import 'package:e_penting/app/configs/router/route_name.dart';
 import 'package:e_penting/app/cubits/immunization/immunization_cubit.dart';
 import 'package:e_penting/app/utils/consts/app_colors.dart';
+import 'package:e_penting/app/utils/consts/app_strings.dart';
 import 'package:e_penting/app/utils/extensions/date_time_extension.dart';
 import 'package:e_penting/app/widgets/base_button.dart';
 import 'package:e_penting/app/widgets/base_formfield.dart';
@@ -177,7 +178,7 @@ class CadreImmunizationHeaderSection extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: .w500,
-                                fontFamily: 'Poppins',
+                                fontFamily: AppStrings.fontsPoppins,
                                 color: Colors.red.shade600,
                               ),
                             ),

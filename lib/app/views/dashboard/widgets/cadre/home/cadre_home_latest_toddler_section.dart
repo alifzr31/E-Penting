@@ -88,7 +88,7 @@ class CadreHomeLatestToddlerSection extends StatelessWidget {
                                       style: TextStyle(
                                         fontSize: 12,
                                         fontWeight: .w500,
-                                        fontFamily: 'Poppins',
+                                        fontFamily: AppStrings.fontsPoppins,
                                       ),
                                     ),
                                   ],
@@ -146,7 +146,8 @@ class CadreHomeLatestToddlerSection extends StatelessWidget {
                                             style: TextStyle(
                                               fontSize: 12,
                                               fontWeight: .w500,
-                                              fontFamily: 'Poppins',
+                                              fontFamily:
+                                                  AppStrings.fontsPoppins,
                                             ),
                                           ),
                                         ],

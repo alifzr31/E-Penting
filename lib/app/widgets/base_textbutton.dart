@@ -1,5 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:e_penting/app/utils/consts/app_colors.dart';
+import 'package:e_penting/app/utils/consts/app_strings.dart';
 
 class BaseTextButton extends StatelessWidget {
   const new({
@@ -28,7 +29,7 @@ class BaseTextButton extends StatelessWidget {
         text,
         style: TextStyle(
           fontSize: size,
-          fontFamily: 'Poppins',
+          fontFamily: AppStrings.fontsPoppins,
           fontWeight: .w500,
           decoration: decoration,
           color: color,

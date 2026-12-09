@@ -1,4 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:e_penting/app/utils/consts/app_strings.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:e_penting/app/utils/consts/app_colors.dart';
@@ -41,7 +42,7 @@ class BaseDropdownField<T> extends StatelessWidget {
       style: const TextStyle(
         fontSize: 14,
         color: Colors.black,
-        fontFamily: 'Poppins',
+        fontFamily: AppStrings.fontsPoppins,
       ),
       buttonStyleData: const FormFieldButtonStyleData(width: .infinity),
       menuItemStyleData: MenuItemStyleData(padding: menuItemStylePadding),
@@ -59,7 +60,7 @@ class BaseDropdownField<T> extends StatelessWidget {
           fontSize: 14,
           color: Colors.grey.shade600,
           fontWeight: .w500,
-          fontFamily: 'Poppins',
+          fontFamily: AppStrings.fontsPoppins,
         ),
       ),
       valueListenable: value,
@@ -73,7 +74,7 @@ class BaseDropdownField<T> extends StatelessWidget {
           fontSize: 14,
           color: Colors.grey.shade600,
           fontWeight: .w500,
-          fontFamily: 'Poppins',
+          fontFamily: AppStrings.fontsPoppins,
         ),
         helperText: helperText,
         helperMaxLines: 2,
@@ -194,7 +195,7 @@ class BaseDropdownGroupField<T> extends StatelessWidget {
           style: const TextStyle(
             fontSize: 14,
             color: Colors.black,
-            fontFamily: 'Poppins',
+            fontFamily: AppStrings.fontsPoppins,
           ),
           buttonStyleData: const FormFieldButtonStyleData(width: .infinity),
           menuItemStyleData: MenuItemStyleData(padding: menuItemStylePadding),
@@ -212,7 +213,7 @@ class BaseDropdownGroupField<T> extends StatelessWidget {
               fontSize: 14,
               color: Colors.grey.shade600,
               fontWeight: .w500,
-              fontFamily: 'Poppins',
+              fontFamily: AppStrings.fontsPoppins,
             ),
           ),
           valueListenable: value,
@@ -226,7 +227,7 @@ class BaseDropdownGroupField<T> extends StatelessWidget {
               fontSize: 14,
               color: Colors.grey.shade600,
               fontWeight: .w500,
-              fontFamily: 'Poppins',
+              fontFamily: AppStrings.fontsPoppins,
             ),
             helperText: helperText,
             helperMaxLines: 2,
@@ -328,7 +329,7 @@ class BaseDropdownSearchField<T> extends StatelessWidget {
       style: const TextStyle(
         fontSize: 14,
         color: Colors.black,
-        fontFamily: 'Poppins',
+        fontFamily: AppStrings.fontsPoppins,
       ),
       buttonStyleData: const FormFieldButtonStyleData(width: .infinity),
       menuItemStyleData: MenuItemStyleData(padding: menuItemStylePadding),
@@ -346,7 +347,7 @@ class BaseDropdownSearchField<T> extends StatelessWidget {
           fontSize: 14,
           color: Colors.grey.shade600,
           fontWeight: .w500,
-          fontFamily: 'Poppins',
+          fontFamily: AppStrings.fontsPoppins,
         ),
       ),
       valueListenable: value,
@@ -360,7 +361,7 @@ class BaseDropdownSearchField<T> extends StatelessWidget {
           fontSize: 14,
           color: Colors.grey.shade600,
           fontWeight: .w500,
-          fontFamily: 'Poppins',
+          fontFamily: AppStrings.fontsPoppins,
         ),
         helperText: helperText,
         helperMaxLines: 2,
@@ -533,7 +534,7 @@ class BaseDropdownSearchGroupField<T> extends StatelessWidget {
           style: const TextStyle(
             fontSize: 14,
             color: Colors.black,
-            fontFamily: 'Poppins',
+            fontFamily: AppStrings.fontsPoppins,
           ),
           buttonStyleData: const FormFieldButtonStyleData(width: .infinity),
           menuItemStyleData: MenuItemStyleData(padding: menuItemStylePadding),
@@ -551,7 +552,7 @@ class BaseDropdownSearchGroupField<T> extends StatelessWidget {
               fontSize: 14,
               color: Colors.grey.shade600,
               fontWeight: .w500,
-              fontFamily: 'Poppins',
+              fontFamily: AppStrings.fontsPoppins,
             ),
           ),
           valueListenable: value,
@@ -565,7 +566,7 @@ class BaseDropdownSearchGroupField<T> extends StatelessWidget {
               fontSize: 14,
               color: Colors.grey.shade600,
               fontWeight: .w500,
-              fontFamily: 'Poppins',
+              fontFamily: AppStrings.fontsPoppins,
             ),
             helperText: helperText,
             helperMaxLines: 2,

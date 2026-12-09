@@ -1,4 +1,5 @@
 import 'package:e_penting/app/utils/consts/app_colors.dart';
+import 'package:e_penting/app/utils/consts/app_strings.dart';
 import 'package:e_penting/app/widgets/base_formfield.dart';
 import 'package:flutter_datetime_picker_plus/flutter_datetime_picker_plus.dart'
     as picker;
@@ -54,17 +55,17 @@ class BaseDatePickerField extends StatelessWidget {
                 theme: picker.DatePickerTheme(
                   itemStyle: const TextStyle(
                     fontSize: 14,
-                    fontFamily: 'Poppins',
+                    fontFamily: AppStrings.fontsPoppins,
                   ),
                   cancelStyle: TextStyle(
                     fontSize: 14,
-                    fontFamily: 'Poppins',
+                    fontFamily: AppStrings.fontsPoppins,
                     color: Colors.grey.shade600,
                     fontWeight: .w500,
                   ),
                   doneStyle: const TextStyle(
                     fontSize: 14,
-                    fontFamily: 'Poppins',
+                    fontFamily: AppStrings.fontsPoppins,
                     color: AppColors.blueColor,
                     fontWeight: .w500,
                   ),
@@ -157,17 +158,17 @@ class BaseDatePickerGroupField extends StatelessWidget {
                     theme: picker.DatePickerTheme(
                       itemStyle: const TextStyle(
                         fontSize: 14,
-                        fontFamily: 'Poppins',
+                        fontFamily: AppStrings.fontsPoppins,
                       ),
                       cancelStyle: TextStyle(
                         fontSize: 14,
-                        fontFamily: 'Poppins',
+                        fontFamily: AppStrings.fontsPoppins,
                         color: Colors.grey.shade600,
                         fontWeight: .w500,
                       ),
                       doneStyle: const TextStyle(
                         fontSize: 14,
-                        fontFamily: 'Poppins',
+                        fontFamily: AppStrings.fontsPoppins,
                         color: AppColors.blueColor,
                         fontWeight: .w500,
                       ),
@@ -231,16 +232,19 @@ class BaseDateTimePickerField extends StatelessWidget {
           minTime: minDateTime,
           maxTime: maxDateTime,
           theme: picker.DatePickerTheme(
-            itemStyle: const TextStyle(fontSize: 14, fontFamily: 'Poppins'),
+            itemStyle: const TextStyle(
+              fontSize: 14,
+              fontFamily: AppStrings.fontsPoppins,
+            ),
             cancelStyle: TextStyle(
               fontSize: 14,
-              fontFamily: 'Poppins',
+              fontFamily: AppStrings.fontsPoppins,
               color: Colors.grey.shade600,
               fontWeight: .w500,
             ),
             doneStyle: const TextStyle(
               fontSize: 14,
-              fontFamily: 'Poppins',
+              fontFamily: AppStrings.fontsPoppins,
               color: AppColors.blueColor,
               fontWeight: .w500,
             ),
@@ -332,16 +336,19 @@ class BaseDateTimePickerGroupField extends StatelessWidget {
               minTime: minDateTime,
               maxTime: maxDateTime,
               theme: picker.DatePickerTheme(
-                itemStyle: const TextStyle(fontSize: 14, fontFamily: 'Poppins'),
+                itemStyle: const TextStyle(
+                  fontSize: 14,
+                  fontFamily: AppStrings.fontsPoppins,
+                ),
                 cancelStyle: TextStyle(
                   fontSize: 14,
-                  fontFamily: 'Poppins',
+                  fontFamily: AppStrings.fontsPoppins,
                   color: Colors.grey.shade600,
                   fontWeight: .w500,
                 ),
                 doneStyle: const TextStyle(
                   fontSize: 14,
-                  fontFamily: 'Poppins',
+                  fontFamily: AppStrings.fontsPoppins,
                   color: AppColors.blueColor,
                   fontWeight: .w500,
                 ),

@@ -1,5 +1,6 @@
 import 'package:e_penting/app/utils/consts/app_colors.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:e_penting/app/utils/consts/app_strings.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:remix_icons_flutter/remixicon_ids.dart';
 
@@ -90,7 +91,7 @@ class BaseRadioGroupField<T> extends FormField<T> {
                                    fontSize: 14,
                                    fontWeight: isSelected ? .w500 : .w400,
                                    color: Colors.black,
-                                   fontFamily: 'Poppins',
+                                   fontFamily: AppStrings.fontsPoppins,
                                  ),
                                ),
                              ),

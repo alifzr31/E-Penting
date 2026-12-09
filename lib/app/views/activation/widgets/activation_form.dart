@@ -1,5 +1,6 @@
 import 'package:e_penting/app/cubits/activation/activation_cubit.dart';
 import 'package:e_penting/app/utils/consts/app_colors.dart';
+import 'package:e_penting/app/utils/consts/app_strings.dart';
 import 'package:e_penting/app/widgets/base_button.dart';
 import 'package:e_penting/app/widgets/base_formfield.dart';
 import 'package:e_penting/app/widgets/base_textbutton.dart';
@@ -36,12 +37,12 @@ class _ActivationFormState extends State<ActivationForm> {
           titleTextStyle: const TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w600,
-            fontFamily: 'Poppins',
+            fontFamily: AppStrings.fontsPoppins,
             color: Colors.black,
           ),
           contentTextStyle: const TextStyle(
             fontSize: 14,
-            fontFamily: 'Poppins',
+            fontFamily: AppStrings.fontsPoppins,
             color: Colors.black,
           ),
           title: const Text('Informasi Aktivasi Akun'),

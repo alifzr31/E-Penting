@@ -26,6 +26,7 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
+
     final LocalNotification localNotification = LocalNotification();
 
     await localNotification.showNotifications(
@@ -129,11 +130,11 @@ class MyApp extends StatelessWidget {
                 fontSize: 22,
                 fontWeight: .w600,
                 color: Colors.black,
-                fontFamily: 'Poppins',
+                fontFamily: AppStrings.fontsPoppins,
               ),
             ),
             scaffoldBackgroundColor: AppColors.scaffoldBgColor,
-            fontFamily: 'Poppins',
+            fontFamily: AppStrings.fontsPoppins,
             useMaterial3: true,
             applyElevationOverlayColor: false,
           ),
