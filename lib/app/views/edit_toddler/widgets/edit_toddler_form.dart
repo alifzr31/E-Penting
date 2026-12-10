@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_datetime_picker_plus/flutter_datetime_picker_plus.dart';
 import 'package:remix_icons_flutter/remixicon_ids.dart';
+import 'package:string_validator/string_validator.dart';
 
 class EditToddlerForm extends StatelessWidget {
   const new({
@@ -33,8 +34,10 @@ class EditToddlerForm extends StatelessWidget {
     required this.onSelectedHasKiaBook,
     required this.selectedImd,
     required this.onSelectedImd,
-    required this.parentNikController,
-    required this.parentNameController,
+    required this.fatherNikController,
+    required this.fatherNameController,
+    required this.motherNikController,
+    required this.motherNameController,
     required this.parentPhoneNumberController,
     required this.addressController,
     required this.rts,
@@ -71,8 +74,10 @@ class EditToddlerForm extends StatelessWidget {
   final void Function(Boolean value) onSelectedHasKiaBook;
   final Boolean? selectedImd;
   final void Function(Boolean value) onSelectedImd;
-  final TextEditingController parentNikController;
-  final TextEditingController parentNameController;
+  final TextEditingController fatherNikController;
+  final TextEditingController fatherNameController;
+  final TextEditingController motherNikController;
+  final TextEditingController motherNameController;
   final TextEditingController parentPhoneNumberController;
   final TextEditingController addressController;
   final List<String> rts;
@@ -367,9 +372,9 @@ class EditToddlerForm extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           BaseFormGroupField(
-            label: 'NIK Orang Tua atau NIK Panti',
-            hint: 'Masukkan NIK orang tua atau NIK panti',
-            controller: parentNikController,
+            label: 'NIK Ayah',
+            hint: 'Masukkan NIK ayah',
+            controller: fatherNikController,
             mandatory: true,
             textInputAction: .next,
             maxLength: 16,
@@ -377,7 +382,15 @@ class EditToddlerForm extends StatelessWidget {
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             validator: (value) {
               if (value!.isEmpty) {
-                return 'Silahkan masukkan NIK orang tua atau NIK panti';
+                return 'Silahkan masukkan NIK ayah';
+              } else {
+                if (!value.isInt) {
+                  return 'NIK ayah yang dimasukkan tidak valid';
+                } else {
+                  if (value.length != 16) {
+                    return 'NIK ayah harus berjumlah 16 digit';
+                  }
+                }
               }
 
               return null;
@@ -385,14 +398,14 @@ class EditToddlerForm extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           BaseFormGroupField(
-            label: 'Nama Orang Tua atau Nama Panti',
-            hint: 'Masukkan nama orang tua atau nama panti',
-            controller: parentNameController,
+            label: 'Nama Ayah',
+            hint: 'Masukkan nama ayah',
+            controller: fatherNameController,
             mandatory: true,
             textInputAction: .next,
             validator: (value) {
               if (value!.isEmpty) {
-                return 'Silahkan masukkan nama orang tua atau nama panti';
+                return 'Silahkan masukkan nama ayah';
               }
 
               return null;
@@ -400,8 +413,49 @@ class EditToddlerForm extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           BaseFormGroupField(
-            label: 'No. HP Orang Tua atau No. HP Panti',
-            hint: 'Masukkan no. hp orang tua atau no. hp panti',
+            label: 'NIK Ibu',
+            hint: 'Masukkan NIK ibu',
+            controller: motherNikController,
+            mandatory: true,
+            textInputAction: .next,
+            maxLength: 16,
+            keyboardType: .number,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+            validator: (value) {
+              if (value!.isEmpty) {
+                return 'Silahkan masukkan NIK ibu';
+              } else {
+                if (!value.isInt) {
+                  return 'NIK ibu yang dimasukkan tidak valid';
+                } else {
+                  if (value.length != 16) {
+                    return 'NIK ibu harus berjumlah 16 digit';
+                  }
+                }
+              }
+
+              return null;
+            },
+          ),
+          const SizedBox(height: 10),
+          BaseFormGroupField(
+            label: 'Nama Ibu',
+            hint: 'Masukkan nama ibu',
+            controller: motherNameController,
+            mandatory: true,
+            textInputAction: .next,
+            validator: (value) {
+              if (value!.isEmpty) {
+                return 'Silahkan masukkan nama ibu';
+              }
+
+              return null;
+            },
+          ),
+          const SizedBox(height: 10),
+          BaseFormGroupField(
+            label: 'No. HP Orang Tua',
+            hint: 'Masukkan no. hp orang tua',
             controller: parentPhoneNumberController,
             mandatory: true,
             textInputAction: .next,
@@ -409,7 +463,15 @@ class EditToddlerForm extends StatelessWidget {
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             validator: (value) {
               if (value!.isEmpty) {
-                return 'Silahkan masukkan no. hp orang tua atau no. hp panti';
+                return 'Silahkan masukkan no. hp orang tua';
+              } else {
+                if (!value.isNumeric) {
+                  return 'No. hp orang tua yang dimasukkan tidak valid';
+                } else {
+                  if (value.length < 10 || value.length > 14) {
+                    return 'No. hp orang tua harus terdiri dari 10 sampai 14 digit';
+                  }
+                }
               }
 
               return null;

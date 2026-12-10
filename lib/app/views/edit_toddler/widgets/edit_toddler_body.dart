@@ -39,8 +39,10 @@ class _EditToddlerBodyState extends State<EditToddlerBody> {
   Boolean? _selectedKiaBayiKecil;
   Boolean? _selectedHasKiaBook;
   Boolean? _selectedImd;
-  final _parentNikController = TextEditingController();
-  final _parentNameController = TextEditingController();
+  final _fatherNikController = TextEditingController();
+  final _fatherNameController = TextEditingController();
+  final _motherNikController = TextEditingController();
+  final _motherNameController = TextEditingController();
   final _parentPhoneNumberController = TextEditingController();
   final _addressController = TextEditingController();
   final List<String> _rts = List.generate(99, (index) {
@@ -114,8 +116,10 @@ class _EditToddlerBodyState extends State<EditToddlerBody> {
     _selectedKiaBayiKecil = Boolean.fromBool(toddlerDetail.kiaBayiKecil);
     _selectedHasKiaBook = Boolean.fromBool(toddlerDetail.kia);
     _selectedImd = Boolean.fromBool(toddlerDetail.imd);
-    _parentNikController.text = toddlerDetail.nikAyah ?? '';
-    _parentNameController.text = toddlerDetail.namaAyah ?? '';
+    _fatherNikController.text = toddlerDetail.nikAyah ?? '';
+    _fatherNameController.text = toddlerDetail.namaAyah ?? '';
+    _motherNikController.text = toddlerDetail.nikIbu ?? '';
+    _motherNameController.text = toddlerDetail.namaIbu ?? '';
     _parentPhoneNumberController.text = toddlerDetail.nomorTelepon ?? '';
     _addressController.text = toddlerDetail.alamat ?? '';
     _selectedRt.value = toddlerDetail.rt?.formatRt(_rts);
@@ -151,8 +155,10 @@ class _EditToddlerBodyState extends State<EditToddlerBody> {
     _toddlerHeightController.dispose();
     _toddlerHeadCircumferenceController.dispose();
     _gestationalAgeController.dispose();
-    _parentNikController.dispose();
-    _parentNameController.dispose();
+    _fatherNikController.dispose();
+    _fatherNameController.dispose();
+    _motherNikController.dispose();
+    _motherNameController.dispose();
     _parentPhoneNumberController.dispose();
     _addressController.dispose();
     _selectedRt.dispose();
@@ -250,8 +256,10 @@ class _EditToddlerBodyState extends State<EditToddlerBody> {
                           _selectedImd = value;
                         });
                       },
-                      parentNikController: _parentNikController,
-                      parentNameController: _parentNameController,
+                      fatherNikController: _fatherNikController,
+                      fatherNameController: _fatherNameController,
+                      motherNikController: _motherNikController,
+                      motherNameController: _motherNameController,
                       parentPhoneNumberController: _parentPhoneNumberController,
                       addressController: _addressController,
                       rts: _rts,
@@ -300,7 +308,7 @@ class _EditToddlerBodyState extends State<EditToddlerBody> {
                       toddlerNoKk: _toddlerNoKkController.text,
                       toddlerName: _toddlerFullNameController.text,
                       toddlerBornDate: _selectedBornDate,
-                      toddlerGender: _selectedGender?.label,
+                      toddlerGender: _selectedGender?.shortLabel,
                       toddlerNumber: _toddlerNumberController.text,
                       toddlerWeight: _toddlerWeightController.text,
                       toddlerHeight: _toddlerHeightController.text,
@@ -310,8 +318,10 @@ class _EditToddlerBodyState extends State<EditToddlerBody> {
                       kiaBayiKecil: _selectedKiaBayiKecil?.valueBool,
                       hasKiaBook: _selectedHasKiaBook?.valueNumber,
                       imd: _selectedImd?.valueNumber,
-                      parentNik: _parentNikController.text,
-                      parentName: _parentNameController.text,
+                      fatherNik: _fatherNikController.text,
+                      fatherName: _fatherNameController.text,
+                      motherNik: _motherNikController.text,
+                      motherName: _motherNameController.text,
                       parentPhoneNumber: _parentPhoneNumberController.text,
                       address: _addressController.text,
                       rt: _selectedRt.value,
