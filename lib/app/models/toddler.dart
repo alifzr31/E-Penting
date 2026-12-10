@@ -29,6 +29,8 @@ class Toddler extends Equatable {
   final String? noKk;
   final String? nikAyah;
   final String? namaAyah;
+  final String? nikIbu;
+  final String? namaIbu;
   final String? nomorTelepon;
   final String? provinsi;
   final String? kota;
@@ -62,6 +64,8 @@ class Toddler extends Equatable {
     this.noKk,
     this.nikAyah,
     this.namaAyah,
+    this.nikIbu,
+    this.namaIbu,
     this.nomorTelepon,
     this.provinsi,
     this.kota,
@@ -97,6 +101,8 @@ class Toddler extends Equatable {
     noKk,
     nikAyah,
     namaAyah,
+    nikIbu,
+    namaIbu,
     nomorTelepon,
     provinsi,
     kota,
@@ -133,6 +139,8 @@ class Toddler extends Equatable {
     noKk: json["nomor_kk"] ?? json["no_kk"],
     nikAyah: json["nik_ayah"],
     namaAyah: json["nama_ayah"],
+    nikIbu: json["nik_ibu"],
+    namaIbu: json["nama_ibu"],
     nomorTelepon: json["nomor_telepon"],
     provinsi: json["provinsi"],
     kota: json["kota"],
