@@ -41,8 +41,10 @@ class _CreateToddlerBodyState extends State<CreateToddlerBody> {
   Boolean? _selectedKiaBayiKecil;
   Boolean? _selectedHasKiaBook;
   Boolean? _selectedImd;
-  final _parentNikController = TextEditingController();
-  final _parentNameController = TextEditingController();
+  final _fatherNikController = TextEditingController();
+  final _fatherNameController = TextEditingController();
+  final _motherNikController = TextEditingController();
+  final _motherNameController = TextEditingController();
   final _parentPhoneNumberController = TextEditingController();
   final _addressController = TextEditingController();
   final List<String> _rts = List.generate(99, (index) {
@@ -100,8 +102,10 @@ class _CreateToddlerBodyState extends State<CreateToddlerBody> {
     _selectedKiaBayiKecil = null;
     _selectedHasKiaBook = null;
     _selectedImd = null;
-    _parentNikController.clear();
-    _parentNameController.clear();
+    _fatherNikController.clear();
+    _fatherNameController.clear();
+    _motherNikController.clear();
+    _motherNameController.clear();
     _parentPhoneNumberController.clear();
     _addressController.clear();
     _selectedRt.value = null;
@@ -135,8 +139,10 @@ class _CreateToddlerBodyState extends State<CreateToddlerBody> {
         ? null
         : Boolean.fromBool(toddler.kia);
     _selectedImd = toddler.imd == null ? null : Boolean.fromBool(toddler.imd);
-    _parentNikController.text = toddler.nikAyah ?? '';
-    _parentNameController.text = toddler.namaAyah ?? '';
+    _fatherNikController.text = toddler.nikAyah ?? '';
+    _fatherNameController.text = toddler.namaAyah ?? '';
+    _motherNikController.text = toddler.nikAyah ?? '';
+    _motherNameController.text = toddler.namaAyah ?? '';
     _parentPhoneNumberController.text = toddler.nomorTelepon ?? '';
     _addressController.text = toddler.alamat ?? '';
     _selectedRt.value = toddler.rt?.formatRt(_rts);
@@ -166,8 +172,10 @@ class _CreateToddlerBodyState extends State<CreateToddlerBody> {
     _toddlerHeightController.dispose();
     _toddlerHeadCircumferenceController.dispose();
     _gestationalAgeController.dispose();
-    _parentNikController.dispose();
-    _parentNameController.dispose();
+    _fatherNikController.dispose();
+    _fatherNameController.dispose();
+    _motherNikController.dispose();
+    _motherNameController.dispose();
     _parentPhoneNumberController.dispose();
     _addressController.dispose();
     _selectedRt.dispose();
@@ -202,7 +210,7 @@ class _CreateToddlerBodyState extends State<CreateToddlerBody> {
                   toddlerId: _selectedToddlerId,
                   toddlerName: _toddlerFullNameController.text,
                   toddlerBornDate: _selectedBornDate,
-                  toddlerGender: _selectedGender?.label,
+                  toddlerGender: _selectedGender?.shortLabel,
                   toddlerNumber: _toddlerNumberController.text,
                   toddlerWeight: _toddlerWeightController.text,
                   toddlerHeight: _toddlerHeightController.text,
@@ -212,17 +220,20 @@ class _CreateToddlerBodyState extends State<CreateToddlerBody> {
                   kiaBayiKecil: _selectedKiaBayiKecil?.valueBool,
                   hasKiaBook: _selectedHasKiaBook?.valueNumber,
                   imd: _selectedImd?.valueNumber,
-                  parentNik: _parentNikController.text,
-                  parentName: _parentNameController.text,
+                  fatherNik: _fatherNikController.text,
+                  fatherName: _fatherNameController.text,
+                  motherNik: _motherNikController.text,
+                  motherName: _motherNameController.text,
                   parentPhoneNumber: _parentPhoneNumberController.text,
                   address: _addressController.text,
                   rt: _selectedRt.value,
                   rw: _selectedRw.value,
-                  isBandungResident: _selectedBandungResident?.valueNumber,
+                  isBandungResident: _selectedBandungResident?.valueBool,
                   districtId: _selectedDistrictId,
                   subDistrictId: _selectedSubDistrictId,
                   healthFacilityId: _selectedHealthFacilityId,
                   healthPostId: _selectedHealthPostId,
+                  isDummy: !_selectedHasToddlerNik.valueBool,
                 );
               case .error:
                 context.loaderOverlay.hide();
@@ -339,8 +350,10 @@ class _CreateToddlerBodyState extends State<CreateToddlerBody> {
                           _selectedImd = value;
                         });
                       },
-                      parentNikController: _parentNikController,
-                      parentNameController: _parentNameController,
+                      fatherNikController: _fatherNikController,
+                      fatherNameController: _fatherNameController,
+                      motherNikController: _motherNikController,
+                      motherNameController: _motherNameController,
                       parentPhoneNumberController: _parentPhoneNumberController,
                       addressController: _addressController,
                       rts: _rts,
