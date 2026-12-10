@@ -216,17 +216,20 @@ class ToddlerService {
     bool? kiaBayiKecil,
     int? hasKiaBook,
     int? imd,
-    String? parentNik,
-    String? parentName,
+    String? fatherNik,
+    String? fatherName,
+    String? motherNik,
+    String? motherName,
     String? parentPhoneNumber,
     String? address,
     String? rt,
     String? rw,
-    int? isBandungResident,
+    bool? isBandungResident,
     int? districtId,
     int? subDistrictId,
     int? healthFacilityId,
     int? healthPostId,
+    bool? isDummy,
   }) async {
     final key = 'create_toddler';
     final cancelToken = DioHelper.createCancelToken(_cancelTokens, key: key);
@@ -250,8 +253,10 @@ class ToddlerService {
                 'kia_bayi_kecil': kiaBayiKecil,
                 'kia': hasKiaBook,
                 'imd': imd,
-                'nik_ortu': parentNik,
-                'nama_ortu': parentName,
+                'nik_ayah': fatherNik,
+                'nama_ayah': fatherName,
+                'nik_ibu': motherNik,
+                'nama_ibu': motherName,
                 'nomor_telepon': parentPhoneNumber,
                 'alamat': address,
                 'rt': rt,
@@ -261,14 +266,21 @@ class ToddlerService {
                 'kelurahan': subDistrictId,
                 'puskesmas': healthFacilityId,
                 'posyandu': healthPostId,
-                'provinsi': 'Jawa Barat',
-                'kota': 'Bandung',
+                'provinsi': 'JAWA BARAT',
+                'kota': 'KOTA BANDUNG',
+                'is_dummy': isDummy,
               },
             )
-          : await _dioClient.patch(
+          : await _dioClient.put(
               '/balita/pindah',
               cancelToken: cancelToken,
-              queryParams: {'id_identitas': toddlerId},
+              data: {
+                'id': toddlerId,
+                'kecamatan': districtId,
+                'kelurahan': subDistrictId,
+                'puskesmas': healthFacilityId,
+                'posyandu': healthPostId,
+              },
             );
 
       return response.data;
@@ -298,8 +310,10 @@ class ToddlerService {
     bool? kiaBayiKecil,
     int? hasKiaBook,
     int? imd,
-    String? parentNik,
-    String? parentName,
+    String? fatherNik,
+    String? fatherName,
+    String? motherNik,
+    String? motherName,
     String? parentPhoneNumber,
     String? address,
     String? rt,
@@ -314,11 +328,11 @@ class ToddlerService {
     final cancelToken = DioHelper.createCancelToken(_cancelTokens, key: key);
 
     try {
-      final response = await _dioClient.patch(
+      final response = await _dioClient.put(
         '/balita',
         cancelToken: cancelToken,
-        queryParams: {'id': toddlerId},
         data: {
+          'id': toddlerId,
           'nik_anak': toddlerNik,
           'nomor_kk': toddlerNoKk,
           'nama_anak': toddlerName,
@@ -332,8 +346,10 @@ class ToddlerService {
           'kia_bayi_kecil': kiaBayiKecil,
           'kia': hasKiaBook,
           'imd': imd,
-          'nik_ortu': parentNik,
-          'nama_ortu': parentName,
+          'nik_ayah': fatherNik,
+          'nama_ayah': fatherName,
+          'nik_ibu': motherNik,
+          'nama_ibu': motherName,
           'nomor_telepon': parentPhoneNumber,
           'alamat': address,
           'rt': rt,
@@ -343,8 +359,8 @@ class ToddlerService {
           'kelurahan': subDistrictId,
           'puskesmas': healthFacilityId,
           'posyandu': healthPostId,
-          'provinsi': 'Jawa Barat',
-          'kota': 'Bandung',
+          'provinsi': 'JAWA BARAT',
+          'kota': 'KOTA BANDUNG',
         },
       );
 
