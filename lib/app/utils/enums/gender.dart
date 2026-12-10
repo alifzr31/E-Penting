@@ -3,14 +3,21 @@ import 'package:material_ui/material_ui.dart';
 import 'package:remix_icons_flutter/remixicon_ids.dart';
 
 enum Gender {
-  male(label: 'Laki-laki', color: AppColors.maleColor, icon: RemixIcon.menLine),
+  male(
+    label: 'Laki-laki',
+    shortLabel: 'L',
+    color: AppColors.maleColor,
+    icon: RemixIcon.menLine,
+  ),
   female(
     label: 'Perempuan',
+    shortLabel: 'P',
     color: AppColors.femaleColor,
     icon: RemixIcon.womenLine,
   ),
   unknown(
     label: 'Tidak Diketahui',
+    shortLabel: '-',
     color: Colors.black87,
     icon: RemixIcon.questionLine,
   );
@@ -26,15 +33,21 @@ enum Gender {
     );
   }
 
-  String toApi() => label;
+  String toApi() => shortLabel;
 
   static List<Gender> get filteredValues => values.where((element) {
     return element.name != 'unknown';
   }).toList();
 
   final String label;
+  final String shortLabel;
   final Color color;
   final IconData icon;
 
-  const new({required this.label, required this.color, required this.icon});
+  const new({
+    required this.label,
+    required this.shortLabel,
+    required this.color,
+    required this.icon,
+  });
 }
