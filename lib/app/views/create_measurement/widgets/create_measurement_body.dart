@@ -223,7 +223,7 @@ class _CreateMeasurementBodyState extends State<CreateMeasurementBody> {
                       asiMonth6: Boolean.fromBool(
                         _selectedAsiMonths.contains(6),
                       ).valueString,
-                      givenVitA: _selectedGivenVitA?.valueString,
+                      givenVitA: _selectedGivenVitA?.valueBool,
                       givenVitANumber: _givenVitANumberController.text,
                       pittingEdema: _selectedPittingEdema?.valueBool,
                       degrees: _selectedDegrees,

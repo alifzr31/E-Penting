@@ -94,14 +94,13 @@ class _EditMeasurementBodyState extends State<EditMeasurementBody> {
       measurementDetail.penimbangan?.caraUkur,
     );
     _weightController.text =
-        measurementDetail.penimbangan?.berat?.toStringAsPrecision(2) ?? '';
+        measurementDetail.penimbangan?.berat?.toStringAsFixed(2) ?? '';
     _heightController.text =
-        measurementDetail.penimbangan?.tinggi?.toStringAsPrecision(2) ?? '';
+        measurementDetail.penimbangan?.tinggi?.toStringAsFixed(2) ?? '';
     _lilaController.text =
-        measurementDetail.penimbangan?.lila?.toStringAsPrecision(2) ?? '';
+        measurementDetail.penimbangan?.lila?.toStringAsFixed(2) ?? '';
     _headCircumferenceController.text =
-        measurementDetail.penimbangan?.lingkarKepala?.toStringAsPrecision(2) ??
-        '';
+        measurementDetail.penimbangan?.lingkarKepala?.toStringAsFixed(2) ?? '';
 
     _selectedAsiMonths.clear();
     final asiMonths = [
@@ -114,14 +113,14 @@ class _EditMeasurementBodyState extends State<EditMeasurementBody> {
       measurementDetail.penimbangan?.asiBulan6,
     ];
     for (var i = 0; i < asiMonths.length; i++) {
-      final isYes = Boolean.fromString(asiMonths[i]).valueBool;
+      final isYes = Boolean.fromNumberAsString(asiMonths[i]).valueBool;
 
       if (isYes) {
         _selectedAsiMonths.add(i);
       }
     }
 
-    _selectedGivenVitA = Boolean.fromString(
+    _selectedGivenVitA = Boolean.fromNumberAsString(
       measurementDetail.penimbangan?.vitaminA,
     );
     _givenVitANumberController.text =
@@ -322,7 +321,7 @@ class _EditMeasurementBodyState extends State<EditMeasurementBody> {
                       asiMonth6: Boolean.fromBool(
                         _selectedAsiMonths.contains(6),
                       ).valueString,
-                      givenVitA: _selectedGivenVitA?.valueString,
+                      givenVitA: _selectedGivenVitA?.valueBool,
                       givenVitANumber: _givenVitANumberController.text,
                       pittingEdema: _selectedPittingEdema?.valueBool,
                       degrees: _selectedDegrees,
