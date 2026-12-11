@@ -13,7 +13,7 @@ enum MeasurementType {
     }
 
     return MeasurementType.values.firstWhere((element) {
-      return element.label.toLowerCase() == value;
+      return element.label.toLowerCase() == value.toLowerCase();
     }, orElse: () => .stand);
   }
 
