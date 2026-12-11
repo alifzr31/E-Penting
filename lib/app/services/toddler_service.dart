@@ -271,7 +271,7 @@ class ToddlerService {
                 'is_dummy': isDummy,
               },
             )
-          : await _dioClient.put(
+          : await _dioClient.patch(
               '/balita/pindah',
               cancelToken: cancelToken,
               data: {
@@ -328,7 +328,7 @@ class ToddlerService {
     final cancelToken = DioHelper.createCancelToken(_cancelTokens, key: key);
 
     try {
-      final response = await _dioClient.put(
+      final response = await _dioClient.patch(
         '/balita',
         cancelToken: cancelToken,
         data: {
