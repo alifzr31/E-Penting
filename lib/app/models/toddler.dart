@@ -50,6 +50,7 @@ class Toddler extends Equatable {
   final double? lingkarKepalaLahir;
   final int? usiaKehamilan;
   final bool? kiaBayiKecil;
+  final bool? isDummy;
 
   const Toddler({
     this.id,
@@ -85,6 +86,7 @@ class Toddler extends Equatable {
     this.lingkarKepalaLahir,
     this.usiaKehamilan,
     this.kiaBayiKecil,
+    this.isDummy,
   });
 
   @override
@@ -122,6 +124,7 @@ class Toddler extends Equatable {
     lingkarKepalaLahir,
     usiaKehamilan,
     kiaBayiKecil,
+    isDummy,
   ];
 
   factory Toddler.fromJson(Map<String, dynamic> json) => Toddler(
@@ -174,6 +177,11 @@ class Toddler extends Equatable {
     kiaBayiKecil: json["kia_bayi_kecil"] == null
         ? null
         : json["kia_bayi_kecil"] == 1
+        ? true
+        : false,
+    isDummy: json["is_dummy"] == null
+        ? null
+        : json["is_dummy"] == 1
         ? true
         : false,
   );
