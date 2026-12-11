@@ -139,9 +139,13 @@ class MyApp extends StatelessWidget {
             applyElevationOverlayColor: false,
           ),
           builder: (context, child) {
-            // ignore: deprecated_member_use
-            return MaterialUiCompatibilityBridge(
-              child: child ?? const SizedBox.shrink(),
+            return MediaQuery.withClampedTextScaling(
+              minScaleFactor: 0.9,
+              maxScaleFactor: 1.35,
+              // ignore: deprecated_member_use
+              child: MaterialUiCompatibilityBridge(
+                child: child ?? const SizedBox.shrink(),
+              ),
             );
           },
           initialRoute: RouteName.splash,
