@@ -258,8 +258,8 @@ class ImmunizationService {
     try {
       final response = await _dioClient.patch(
         '/imunisasi',
-        queryParams: {'id_imunisasi': immunizationId},
         data: {
+          'id_imunisasi': immunizationId,
           'id_identitas': toddlerId,
           'tanggal_imunisasi': immunizationDate?.formDataFormat(),
           'hb': hb,
