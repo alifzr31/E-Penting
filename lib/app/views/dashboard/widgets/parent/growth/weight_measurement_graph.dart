@@ -26,8 +26,7 @@ class WeightMeasurementGraph extends StatelessWidget {
                 errorMessageSize: 14,
                 labelButtonSize: 14,
                 iconButtonSize: 18,
-                errorMessage:
-                    state.weightMeasurementGraphNikErrorMessage ?? 'dnjaskn',
+                errorMessage: state.weightMeasurementGraphNikErrorMessage ?? '',
                 onRefetch: () {
                   final selectedChild = context
                       .read<SelectedChildCubit>()
@@ -55,8 +54,7 @@ class WeightMeasurementGraph extends StatelessWidget {
                       errorMessageSize: 14,
                       labelButtonSize: 14,
                       iconButtonSize: 18,
-                      errorMessage:
-                          state.weightMeasurementGraphNikErrorMessage ?? '',
+                      errorMessage: 'Belum ada pengukuran yang dilakukan :(',
                       onRefetch: () {
                         final selectedChild = context
                             .read<SelectedChildCubit>()

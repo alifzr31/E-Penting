@@ -77,7 +77,13 @@ class ParentLastMeasurementSection extends StatelessWidget {
                                   iconColor: Colors.green.shade600,
                                   label: 'Berat\nBadan',
                                   value:
-                                      '${state.toddlerLatestNik?.pengukuran?.berat} kg',
+                                      state
+                                              .toddlerLatestNik
+                                              ?.pengukuran
+                                              ?.berat ==
+                                          null
+                                      ? '-'
+                                      : '${state.toddlerLatestNik?.pengukuran?.berat} kg',
                                 ),
                                 const SizedBox(width: 10),
                                 LastMeasurementCard(
@@ -86,7 +92,13 @@ class ParentLastMeasurementSection extends StatelessWidget {
                                   iconColor: Colors.blue.shade600,
                                   label: 'Tinggi\nBadan',
                                   value:
-                                      '${state.toddlerLatestNik?.pengukuran?.tinggi} cm',
+                                      state
+                                              .toddlerLatestNik
+                                              ?.pengukuran
+                                              ?.tinggi ==
+                                          null
+                                      ? '-'
+                                      : '${state.toddlerLatestNik?.pengukuran?.tinggi} cm',
                                 ),
                                 const SizedBox(width: 10),
                                 LastMeasurementCard(

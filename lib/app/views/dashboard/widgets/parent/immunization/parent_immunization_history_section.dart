@@ -69,7 +69,7 @@ class ParentImmunizationHistorySection extends StatelessWidget {
                                   labelButtonSize: 14,
                                   iconButtonSize: 18,
                                   errorMessage:
-                                      'Belum ada imunisasi yang dilakukan :{',
+                                      'Belum ada imunisasi yang dilakukan :(',
                                   onRefetch: () {
                                     final selectedChild = context
                                         .read<SelectedChildCubit>()

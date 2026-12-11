@@ -54,8 +54,7 @@ class HeightMeasurementGraph extends StatelessWidget {
                       errorMessageSize: 14,
                       labelButtonSize: 14,
                       iconButtonSize: 18,
-                      errorMessage:
-                          state.heightMeasurementGraphNikErrorMessage ?? '',
+                      errorMessage: 'Belum ada pengukuran yang dilakukan :(',
                       onRefetch: () {
                         final selectedChild = context
                             .read<SelectedChildCubit>()

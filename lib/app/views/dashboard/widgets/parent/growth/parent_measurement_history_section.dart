@@ -69,7 +69,7 @@ class ParentMeasurementHistorySection extends StatelessWidget {
                                   labelButtonSize: 14,
                                   iconButtonSize: 18,
                                   errorMessage:
-                                      'Belum ada pengukuran yang dilakukan :{',
+                                      'Belum ada pengukuran yang dilakukan :(',
                                   onRefetch: () {
                                     final selectedChild = context
                                         .read<SelectedChildCubit>()
