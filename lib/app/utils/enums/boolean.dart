@@ -14,34 +14,45 @@ enum Boolean {
 
   factory Boolean.fromBool(bool? value) {
     if (value == null) {
-      return Boolean.no;
+      return .no;
     }
 
     return Boolean.values.firstWhere(
       (element) => element.valueBool == value,
-      orElse: () => Boolean.no,
+      orElse: () => .no,
     );
   }
 
   factory Boolean.fromNumber(int? value) {
     if (value == null) {
-      return Boolean.no;
+      return .no;
     }
 
     return Boolean.values.firstWhere(
       (element) => element.valueNumber == value,
-      orElse: () => Boolean.no,
+      orElse: () => .no,
     );
   }
 
   factory Boolean.fromString(String? value) {
     if (value == null || value.isEmpty) {
-      return Boolean.no;
+      return .no;
     }
 
     return Boolean.values.firstWhere(
       (element) => element.valueString == value,
-      orElse: () => Boolean.no,
+      orElse: () => .no,
+    );
+  }
+
+  factory Boolean.fromNumberAsString(String? value) {
+    if (value == null || value.isEmpty) {
+      return .no;
+    }
+
+    return Boolean.values.firstWhere(
+      (element) => element.valueNumber.toString() == value,
+      orElse: () => .no,
     );
   }
 }
