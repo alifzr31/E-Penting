@@ -24,12 +24,12 @@ enum Gender {
 
   factory Gender.fromApi(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return Gender.unknown;
+      return .unknown;
     }
 
     return Gender.values.firstWhere(
       (element) => element.label.toLowerCase() == value.trim().toLowerCase(),
-      orElse: () => Gender.unknown,
+      orElse: () => .unknown,
     );
   }
 
