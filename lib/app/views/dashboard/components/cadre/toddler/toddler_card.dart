@@ -1,10 +1,13 @@
+import 'package:e_penting/app/utils/consts/app_colors.dart';
 import 'package:e_penting/app/utils/enums/gender.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:remix_icons_flutter/remixicon_ids.dart';
 
 class ToddlerCard extends StatelessWidget {
   const new({
     required this.toddlerGender,
     required this.toddlerName,
+    required this.toddlerDummyNik,
     required this.toddlerNumber,
     required this.toddlerMonthAge,
     required this.toddlerHeight,
@@ -17,6 +20,7 @@ class ToddlerCard extends StatelessWidget {
 
   final String? toddlerGender;
   final String toddlerName;
+  final bool toddlerDummyNik;
   final int toddlerNumber;
   final int toddlerMonthAge;
   final double toddlerHeight;
@@ -57,16 +61,52 @@ class ToddlerCard extends StatelessWidget {
               Expanded(
                 child: Column(
                   children: [
-                    Align(
-                      alignment: .centerLeft,
-                      child: Text(
-                        toddlerName,
-                        maxLines: 1,
-                        overflow: .ellipsis,
-                        style: const TextStyle(fontSize: 14, fontWeight: .w500),
-                      ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            toddlerName,
+                            maxLines: 1,
+                            overflow: .ellipsis,
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: .w500,
+                            ),
+                          ),
+                        ),
+                        if (toddlerDummyNik) ...[
+                          const SizedBox(width: 10),
+                          const Material(
+                            clipBehavior: .antiAlias,
+                            shape: StadiumBorder(),
+                            color: AppColors.softRedColor,
+                            child: Padding(
+                              padding: .symmetric(vertical: 4, horizontal: 8),
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    RemixIcon.informationLine,
+                                    size: 12,
+                                    color: AppColors.redColor,
+                                  ),
+                                  SizedBox(width: 2),
+                                  Text(
+                                    'NIK Dummy',
+                                    textAlign: .center,
+                                    style: TextStyle(
+                                      fontSize: 10,
+                                      fontWeight: .w500,
+                                      color: Color(0xFFAC331D),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 2),
                     Row(
                       children: [
                         Expanded(

@@ -99,6 +99,8 @@ class CadreToddlerListSection extends StatelessWidget {
                                       state.toddlers[index].jenisKelamin,
                                   toddlerName:
                                       state.toddlers[index].namaAnak ?? '',
+                                  toddlerDummyNik:
+                                      state.toddlers[index].isDummy ?? false,
                                   toddlerNumber:
                                       state.toddlers[index].anakKe ?? 0,
                                   toddlerMonthAge:
