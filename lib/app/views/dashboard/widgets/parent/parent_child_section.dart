@@ -1,13 +1,12 @@
 import 'package:e_penting/app/cubits/auth/auth_cubit.dart';
 import 'package:e_penting/app/cubits/selected_child/selected_child_cubit.dart';
 import 'package:e_penting/app/models/profile.dart';
-import 'package:e_penting/app/utils/consts/app_colors.dart';
+import 'package:e_penting/app/utils/enums/gender.dart';
 import 'package:e_penting/app/utils/extensions/date_time_extension.dart';
 import 'package:e_penting/app/views/dashboard/components/parent/child_card.dart';
 import 'package:expansion_tile_card/expansion_tile_card.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:remix_icons_flutter/remixicon_ids.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ParentChildSection extends StatefulWidget {
   const new({
@@ -62,20 +61,17 @@ class _ParentChildSectionState extends State<ParentChildSection> {
                     expandedColor: Colors.white,
                     contentPadding: const .symmetric(horizontal: 16),
                     borderRadius: .zero,
-                    leading: Ink(
-                      padding: const .all(8),
-                      decoration: BoxDecoration(
-                        shape: .circle,
-                        color: selectedChild?.jenisKelamin == 'Laki-laki'
-                            ? AppColors.maleColor
-                            : AppColors.femaleColor,
-                      ),
-                      child: Icon(
-                        selectedChild?.jenisKelamin == 'Laki-laki'
-                            ? RemixIcon.menLine
-                            : RemixIcon.womenLine,
-                        size: 24,
-                        color: Colors.white,
+                    leading: Material(
+                      clipBehavior: .antiAlias,
+                      shape: const CircleBorder(),
+                      color: Gender.fromApi(selectedChild?.jenisKelamin).color,
+                      child: Padding(
+                        padding: const .all(8),
+                        child: Icon(
+                          Gender.fromApi(selectedChild?.jenisKelamin).icon,
+                          size: 24,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                     title: Text(
