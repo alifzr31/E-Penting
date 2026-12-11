@@ -47,11 +47,11 @@ class ToddlerCard extends StatelessWidget {
                 padding: const .all(6),
                 decoration: BoxDecoration(
                   shape: .circle,
-                  color: Gender.fromApi(toddlerGender).color,
+                  color: Gender.fromLabel(toddlerGender).color,
                 ),
                 child: Center(
                   child: Icon(
-                    Gender.fromApi(toddlerGender).icon,
+                    Gender.fromLabel(toddlerGender).icon,
                     size: 24,
                     color: Colors.white,
                   ),

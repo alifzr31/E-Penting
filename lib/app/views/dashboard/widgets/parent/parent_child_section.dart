@@ -64,11 +64,12 @@ class _ParentChildSectionState extends State<ParentChildSection> {
                     leading: Material(
                       clipBehavior: .antiAlias,
                       shape: const CircleBorder(),
-                      color: Gender.fromApi(selectedChild?.jenisKelamin).color,
+                      color: Gender.fromLabel(selectedChild?.jenisKelamin)
+                          .color,
                       child: Padding(
                         padding: const .all(8),
                         child: Icon(
-                          Gender.fromApi(selectedChild?.jenisKelamin).icon,
+                          Gender.fromLabel(selectedChild?.jenisKelamin).icon,
                           size: 24,
                           color: Colors.white,
                         ),

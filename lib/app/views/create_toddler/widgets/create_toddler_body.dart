@@ -125,7 +125,7 @@ class _CreateToddlerBodyState extends State<CreateToddlerBody> {
     _toddlerFullNameController.text = toddler.namaAnak ?? '';
     _selectedBornDate = toddler.tanggalLahir;
     _bornDateController.text = toddler.tanggalLahir?.dayMonthYear() ?? '';
-    _selectedGender = Gender.fromApi(toddler.jenisKelamin);
+    _selectedGender = Gender.fromLabel(toddler.jenisKelamin);
     _toddlerNumberController.text = toddler.anakKe?.toString() ?? '';
     _toddlerWeightController.text = toddler.beratLahir?.toString() ?? '';
     _toddlerHeightController.text = toddler.tinggi?.toString() ?? '';
