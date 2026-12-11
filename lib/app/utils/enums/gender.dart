@@ -22,13 +22,25 @@ enum Gender {
     icon: RemixIcon.questionLine,
   );
 
-  factory Gender.fromApi(String? value) {
+  factory Gender.fromLabel(String? value) {
     if (value == null || value.trim().isEmpty) {
       return .unknown;
     }
 
     return Gender.values.firstWhere(
       (element) => element.label.toLowerCase() == value.trim().toLowerCase(),
+      orElse: () => .unknown,
+    );
+  }
+
+  factory Gender.fromShortLabel(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return .unknown;
+    }
+
+    return Gender.values.firstWhere(
+      (element) =>
+          element.shortLabel.toLowerCase() == value.trim().toLowerCase(),
       orElse: () => .unknown,
     );
   }
