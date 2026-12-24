@@ -1,8 +1,8 @@
 import 'dart:io' show exit;
 
-import 'package:e_penting/app/utils/consts/app_colors.dart';
-import 'package:e_penting/app/utils/consts/app_strings.dart';
-import 'package:e_penting/app/utils/extensions/context_extension.dart';
+import 'package:e_penting/app/cores/utils/consts/app_colors.dart';
+import 'package:e_penting/app/cores/utils/consts/app_strings.dart';
+import 'package:e_penting/app/cores/utils/extensions/context_extension.dart';
 import 'package:e_penting/app/views/login/widgets/login_form.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:material_ui/material_ui.dart';

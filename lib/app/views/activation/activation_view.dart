@@ -1,5 +1,5 @@
-import 'package:e_penting/app/utils/consts/app_strings.dart';
-import 'package:e_penting/app/utils/extensions/context_extension.dart';
+import 'package:e_penting/app/cores/utils/consts/app_strings.dart';
+import 'package:e_penting/app/cores/utils/extensions/context_extension.dart';
 import 'package:e_penting/app/views/activation/widgets/activation_form.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';

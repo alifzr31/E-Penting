@@ -1,5 +1,5 @@
 import 'package:bloc/bloc.dart';
-import 'package:e_penting/app/configs/dio/exceptions.dart';
+import 'package:e_penting/app/cores/configs/dio/exceptions.dart';
 import 'package:e_penting/app/models/profile.dart';
 import 'package:e_penting/app/repositories/auth_repository.dart';
 import 'package:e_penting/app/repositories/storage_repository.dart';

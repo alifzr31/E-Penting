@@ -1,5 +1,5 @@
 import 'package:e_penting/app/cubits/stat/stat_cubit.dart';
-import 'package:e_penting/app/utils/consts/app_colors.dart';
+import 'package:e_penting/app/cores/utils/consts/app_colors.dart';
 import 'package:e_penting/app/views/dashboard/components/cadre/home/toddler_gender_graph.dart';
 import 'package:e_penting/app/views/dashboard/components/cadre/home/toddler_gender_graph_loading.dart';
 import 'package:e_penting/app/widgets/base_handlestate.dart';

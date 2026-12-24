@@ -1,4 +1,4 @@
-import 'package:e_penting/app/configs/get_it/service_locator.dart';
+import 'package:e_penting/app/cores/configs/get_it/service_locator.dart';
 import 'package:e_penting/app/cubits/login/login_cubit.dart';
 import 'package:e_penting/app/views/login/login_view.dart';
 import 'package:material_ui/material_ui.dart';

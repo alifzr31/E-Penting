@@ -1,7 +1,7 @@
-import 'package:e_penting/app/configs/dio/exceptions.dart';
+import 'package:e_penting/app/cores/configs/dio/exceptions.dart';
 import 'package:e_penting/app/models/percentage.dart';
 import 'package:e_penting/app/services/stat_service.dart';
-import 'package:e_penting/app/utils/helpers/dio_helper.dart';
+import 'package:e_penting/app/cores/utils/helpers/dio_helper.dart';
 
 abstract class StatRepository {
   Future<List<Percentage>> fetchPercentage();

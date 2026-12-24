@@ -1,4 +1,4 @@
-import 'package:e_penting/app/configs/router/route_name.dart';
+import 'package:e_penting/app/cores/configs/router/route_name.dart';
 import 'package:e_penting/app/cubits/onboard/onboard_cubit.dart';
 import 'package:e_penting/app/widgets/base_iconbutton.dart';
 import 'package:material_ui/material_ui.dart';

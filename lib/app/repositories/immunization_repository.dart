@@ -1,9 +1,9 @@
-import 'package:e_penting/app/configs/dio/exceptions.dart';
+import 'package:e_penting/app/cores/configs/dio/exceptions.dart';
 import 'package:e_penting/app/models/immunization.dart';
 import 'package:e_penting/app/models/immunization_detail.dart';
 import 'package:e_penting/app/models/immunization_history_nik.dart';
 import 'package:e_penting/app/services/immunization_service.dart';
-import 'package:e_penting/app/utils/helpers/dio_helper.dart';
+import 'package:e_penting/app/cores/utils/helpers/dio_helper.dart';
 
 abstract class ImmunizationRepository {
   Future<List<ImmunizationHistoryNik>> fetchImmunizationHistoryNik({

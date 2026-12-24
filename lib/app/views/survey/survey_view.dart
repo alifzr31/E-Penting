@@ -1,6 +1,6 @@
 import 'package:e_penting/app/cubits/survey/survey_cubit.dart';
-import 'package:e_penting/app/utils/app_env.dart';
-import 'package:e_penting/app/utils/consts/app_strings.dart';
+import 'package:e_penting/app/cores/utils/app_env.dart';
+import 'package:e_penting/app/cores/utils/consts/app_strings.dart';
 import 'package:e_penting/app/widgets/base_button.dart';
 import 'package:e_penting/app/widgets/base_handlestate.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;

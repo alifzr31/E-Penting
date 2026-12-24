@@ -1,15 +1,15 @@
 import 'package:app_settings/app_settings.dart';
-import 'package:e_penting/app/configs/firebase/firebase_notification.dart';
-import 'package:e_penting/app/configs/get_it/service_locator.dart';
-import 'package:e_penting/app/configs/local_notification/local_notification.dart';
-import 'package:e_penting/app/configs/router/route_name.dart';
+import 'package:e_penting/app/cores/configs/firebase/firebase_notification.dart';
+import 'package:e_penting/app/cores/configs/get_it/service_locator.dart';
+import 'package:e_penting/app/cores/configs/local_notification/local_notification.dart';
+import 'package:e_penting/app/cores/configs/router/route_name.dart';
 import 'package:e_penting/app/cubits/auth/auth_cubit.dart' hide Status;
 import 'package:e_penting/app/cubits/biometric/biometric_cubit.dart';
 import 'package:e_penting/app/cubits/package_info/package_info_cubit.dart'
     as pic;
-import 'package:e_penting/app/utils/consts/app_colors.dart';
-import 'package:e_penting/app/utils/consts/app_strings.dart';
-import 'package:e_penting/app/utils/extensions/string_extension.dart';
+import 'package:e_penting/app/cores/utils/consts/app_colors.dart';
+import 'package:e_penting/app/cores/utils/consts/app_strings.dart';
+import 'package:e_penting/app/cores/utils/extensions/string_extension.dart';
 import 'package:e_penting/app/widgets/base_listtile.dart';
 import 'package:e_penting/app/widgets/base_skeletonizer.dart';
 import 'package:e_penting/app/widgets/show_customtoast.dart';

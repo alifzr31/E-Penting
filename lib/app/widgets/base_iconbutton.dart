@@ -1,5 +1,5 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:e_penting/app/utils/consts/app_colors.dart';
+import 'package:e_penting/app/cores/utils/consts/app_colors.dart';
 
 class BaseIconButton extends StatelessWidget {
   const new({

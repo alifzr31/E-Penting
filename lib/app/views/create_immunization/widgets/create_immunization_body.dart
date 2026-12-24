@@ -1,6 +1,6 @@
 import 'package:e_penting/app/cubits/immunization/immunization_cubit.dart';
-import 'package:e_penting/app/utils/enums/immunization_type.dart';
-import 'package:e_penting/app/utils/extensions/date_time_extension.dart';
+import 'package:e_penting/app/cores/utils/enums/immunization_type.dart';
+import 'package:e_penting/app/cores/utils/extensions/date_time_extension.dart';
 import 'package:e_penting/app/views/create_immunization/widgets/create_immunization_form.dart';
 import 'package:e_penting/app/widgets/base_button.dart';
 import 'package:e_penting/app/widgets/show_customtoast.dart';

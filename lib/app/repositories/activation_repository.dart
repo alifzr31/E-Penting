@@ -1,6 +1,6 @@
-import 'package:e_penting/app/configs/dio/exceptions.dart';
+import 'package:e_penting/app/cores/configs/dio/exceptions.dart';
 import 'package:e_penting/app/services/activation_service.dart';
-import 'package:e_penting/app/utils/helpers/dio_helper.dart';
+import 'package:e_penting/app/cores/utils/helpers/dio_helper.dart';
 
 abstract class ActivationRepository {
   Future<Map<String, dynamic>?> checkParentNik({String? parentNik});

@@ -1,10 +1,10 @@
 import 'package:dio/dio.dart';
-import 'package:e_penting/app/configs/dio/dio_client.dart';
-import 'package:e_penting/app/configs/dio/exceptions.dart';
+import 'package:e_penting/app/cores/configs/dio/dio_client.dart';
+import 'package:e_penting/app/cores/configs/dio/exceptions.dart';
 import 'package:e_penting/app/models/toddler.dart';
 import 'package:e_penting/app/models/toddler_latest_nik.dart';
-import 'package:e_penting/app/utils/extensions/date_time_extension.dart';
-import 'package:e_penting/app/utils/helpers/dio_helper.dart';
+import 'package:e_penting/app/cores/utils/extensions/date_time_extension.dart';
+import 'package:e_penting/app/cores/utils/helpers/dio_helper.dart';
 import 'package:flutter/foundation.dart';
 
 class ToddlerService {

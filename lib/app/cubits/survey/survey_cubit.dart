@@ -1,5 +1,5 @@
 import 'package:bloc/bloc.dart';
-import 'package:e_penting/app/utils/consts/app_strings.dart';
+import 'package:e_penting/app/cores/utils/consts/app_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SurveyCubit extends Cubit<bool> {

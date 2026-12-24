@@ -1,4 +1,4 @@
-import 'package:e_penting/app/configs/router/route_name.dart';
+import 'package:e_penting/app/cores/configs/router/route_name.dart';
 import 'package:e_penting/app/cubits/measurement/measurement_cubit.dart';
 import 'package:e_penting/app/views/dashboard/components/cadre/home/latest_measurement_card.dart';
 import 'package:e_penting/app/views/dashboard/components/cadre/home/latest_measurement_card_loading.dart';

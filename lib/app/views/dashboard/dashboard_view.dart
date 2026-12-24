@@ -1,5 +1,5 @@
 import 'package:e_penting/app/cubits/auth/auth_cubit.dart';
-import 'package:e_penting/app/utils/consts/app_strings.dart';
+import 'package:e_penting/app/cores/utils/consts/app_strings.dart';
 import 'package:e_penting/app/views/dashboard/cadre_page.dart';
 import 'package:e_penting/app/views/dashboard/parent_page.dart';
 import 'package:e_penting/app/widgets/base_handlestate.dart';

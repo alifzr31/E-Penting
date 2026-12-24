@@ -1,6 +1,6 @@
 import 'package:e_penting/app/cubits/toddler/toddler_cubit.dart';
 import 'package:e_penting/app/models/toddler.dart';
-import 'package:e_penting/app/utils/enums/immunization_type.dart';
+import 'package:e_penting/app/cores/utils/enums/immunization_type.dart';
 import 'package:e_penting/app/widgets/base_checkboxgroupfield.dart';
 import 'package:e_penting/app/widgets/base_datepickerfield.dart';
 import 'package:e_penting/app/widgets/base_formfield.dart';

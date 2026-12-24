@@ -1,4 +1,4 @@
-import 'package:e_penting/app/utils/consts/app_strings.dart';
+import 'package:e_penting/app/cores/utils/consts/app_strings.dart';
 import 'package:e_penting/app/widgets/base_button.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';

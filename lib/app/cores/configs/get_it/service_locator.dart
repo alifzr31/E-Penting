@@ -1,10 +1,10 @@
-import 'package:e_penting/app/configs/biom_storage/biom_storage.dart';
-import 'package:e_penting/app/configs/dio/dio_client.dart';
-import 'package:e_penting/app/configs/firebase/firebase_notification.dart';
-import 'package:e_penting/app/configs/firebase/firebase_remote.dart';
-import 'package:e_penting/app/configs/local_notification/local_notification.dart';
-import 'package:e_penting/app/configs/router/app_router.dart';
-import 'package:e_penting/app/configs/secure_storage/secure_storage.dart';
+import 'package:e_penting/app/cores/configs/biom_storage/biom_storage.dart';
+import 'package:e_penting/app/cores/configs/dio/dio_client.dart';
+import 'package:e_penting/app/cores/configs/firebase/firebase_notification.dart';
+import 'package:e_penting/app/cores/configs/firebase/firebase_remote.dart';
+import 'package:e_penting/app/cores/configs/local_notification/local_notification.dart';
+import 'package:e_penting/app/cores/configs/router/app_router.dart';
+import 'package:e_penting/app/cores/configs/secure_storage/secure_storage.dart';
 import 'package:e_penting/app/cubits/activation/activation_cubit.dart';
 import 'package:e_penting/app/cubits/auth/auth_cubit.dart';
 import 'package:e_penting/app/cubits/biometric/biometric_cubit.dart';

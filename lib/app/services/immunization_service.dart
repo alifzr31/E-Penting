@@ -1,11 +1,11 @@
 import 'package:dio/dio.dart';
-import 'package:e_penting/app/configs/dio/dio_client.dart';
-import 'package:e_penting/app/configs/dio/exceptions.dart';
+import 'package:e_penting/app/cores/configs/dio/dio_client.dart';
+import 'package:e_penting/app/cores/configs/dio/exceptions.dart';
 import 'package:e_penting/app/models/immunization.dart';
 import 'package:e_penting/app/models/immunization_detail.dart';
 import 'package:e_penting/app/models/immunization_history_nik.dart';
-import 'package:e_penting/app/utils/helpers/dio_helper.dart';
-import 'package:e_penting/app/utils/extensions/date_time_extension.dart';
+import 'package:e_penting/app/cores/utils/helpers/dio_helper.dart';
+import 'package:e_penting/app/cores/utils/extensions/date_time_extension.dart';
 import 'package:flutter/foundation.dart';
 
 class ImmunizationService {

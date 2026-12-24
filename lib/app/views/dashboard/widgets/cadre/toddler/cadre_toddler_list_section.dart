@@ -1,4 +1,4 @@
-import 'package:e_penting/app/configs/router/route_name.dart';
+import 'package:e_penting/app/cores/configs/router/route_name.dart';
 import 'package:e_penting/app/cubits/toddler/toddler_cubit.dart';
 import 'package:e_penting/app/views/dashboard/components/cadre/toddler/toddler_card.dart';
 import 'package:e_penting/app/views/dashboard/components/cadre/toddler/toddler_card_loading.dart';

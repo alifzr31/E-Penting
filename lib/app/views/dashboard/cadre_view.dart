@@ -1,6 +1,6 @@
 import 'dart:io' show exit;
 
-import 'package:e_penting/app/configs/router/route_name.dart';
+import 'package:e_penting/app/cores/configs/router/route_name.dart';
 import 'package:e_penting/app/cubits/survey/survey_cubit.dart';
 import 'package:e_penting/app/views/dashboard/widgets/cadre/cadre_bottom_nav.dart';
 import 'package:e_penting/app/views/dashboard/widgets/cadre/cadre_home.dart';

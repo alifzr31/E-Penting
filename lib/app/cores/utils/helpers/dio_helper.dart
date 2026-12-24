@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart' show CancelToken, DioException, DioExceptionType;
-import 'package:e_penting/app/utils/consts/app_strings.dart';
+import 'package:e_penting/app/cores/utils/consts/app_strings.dart';
 
 class DioHelper {
   static CancelToken createCancelToken(

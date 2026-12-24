@@ -1,5 +1,5 @@
-import 'package:e_penting/app/utils/consts/app_colors.dart';
-import 'package:e_penting/app/utils/consts/app_strings.dart';
+import 'package:e_penting/app/cores/utils/consts/app_colors.dart';
+import 'package:e_penting/app/cores/utils/consts/app_strings.dart';
 import 'package:e_penting/app/widgets/base_formfield.dart';
 import 'package:flutter_datetime_picker_plus/flutter_datetime_picker_plus.dart'
     as picker;

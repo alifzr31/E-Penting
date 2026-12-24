@@ -1,8 +1,8 @@
 import 'package:e_penting/app/cubits/auth/auth_cubit.dart';
 import 'package:e_penting/app/cubits/selected_child/selected_child_cubit.dart';
 import 'package:e_penting/app/models/profile.dart';
-import 'package:e_penting/app/utils/enums/gender.dart';
-import 'package:e_penting/app/utils/extensions/date_time_extension.dart';
+import 'package:e_penting/app/cores/utils/enums/gender.dart';
+import 'package:e_penting/app/cores/utils/extensions/date_time_extension.dart';
 import 'package:e_penting/app/views/dashboard/components/parent/child_card.dart';
 import 'package:expansion_tile_card/expansion_tile_card.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

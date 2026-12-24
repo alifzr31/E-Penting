@@ -1,6 +1,6 @@
 import 'package:e_penting/app/cubits/auth/auth_cubit.dart';
 import 'package:e_penting/app/cubits/dashboard/dashboard_cubit.dart';
-import 'package:e_penting/app/utils/extensions/string_extension.dart';
+import 'package:e_penting/app/cores/utils/extensions/string_extension.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

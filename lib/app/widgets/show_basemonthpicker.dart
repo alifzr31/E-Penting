@@ -1,5 +1,5 @@
-import 'package:e_penting/app/utils/consts/app_colors.dart';
-import 'package:e_penting/app/utils/consts/app_strings.dart';
+import 'package:e_penting/app/cores/utils/consts/app_colors.dart';
+import 'package:e_penting/app/cores/utils/consts/app_strings.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:month_picker_dialog/month_picker_dialog.dart';
 

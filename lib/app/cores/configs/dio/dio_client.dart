@@ -3,9 +3,9 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
-import 'package:e_penting/app/configs/dio/interceptors.dart';
-import 'package:e_penting/app/configs/firebase/firebase_remote.dart';
-import 'package:e_penting/app/utils/app_env.dart';
+import 'package:e_penting/app/cores/configs/dio/interceptors.dart';
+import 'package:e_penting/app/cores/configs/firebase/firebase_remote.dart';
+import 'package:e_penting/app/cores/utils/app_env.dart';
 import 'package:flutter/foundation.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 

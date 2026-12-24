@@ -1,5 +1,5 @@
-import 'package:e_penting/app/utils/consts/app_colors.dart';
-import 'package:e_penting/app/utils/extensions/context_extension.dart';
+import 'package:e_penting/app/cores/utils/consts/app_colors.dart';
+import 'package:e_penting/app/cores/utils/extensions/context_extension.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
 

@@ -1,9 +1,9 @@
-import 'package:e_penting/app/configs/firebase/firebase_remote.dart';
-import 'package:e_penting/app/configs/get_it/service_locator.dart';
+import 'package:e_penting/app/cores/configs/firebase/firebase_remote.dart';
+import 'package:e_penting/app/cores/configs/get_it/service_locator.dart';
 import 'package:e_penting/app/cubits/package_info/package_info_cubit.dart';
-import 'package:e_penting/app/utils/consts/app_colors.dart';
-import 'package:e_penting/app/utils/consts/app_strings.dart';
-import 'package:e_penting/app/utils/extensions/context_extension.dart';
+import 'package:e_penting/app/cores/utils/consts/app_colors.dart';
+import 'package:e_penting/app/cores/utils/consts/app_strings.dart';
+import 'package:e_penting/app/cores/utils/extensions/context_extension.dart';
 import 'package:e_penting/app/widgets/base_button.dart';
 import 'package:e_penting/app/widgets/base_textbutton.dart';
 import 'package:flutter/foundation.dart';

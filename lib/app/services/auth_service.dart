@@ -1,12 +1,12 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import 'package:e_penting/app/configs/dio/dio_client.dart';
-import 'package:e_penting/app/configs/dio/exceptions.dart';
+import 'package:e_penting/app/cores/configs/dio/dio_client.dart';
+import 'package:e_penting/app/cores/configs/dio/exceptions.dart';
 import 'package:e_penting/app/models/profile.dart';
 import 'package:e_penting/app/repositories/storage_repository.dart';
-import 'package:e_penting/app/utils/consts/app_strings.dart';
-import 'package:e_penting/app/utils/helpers/dio_helper.dart';
+import 'package:e_penting/app/cores/utils/consts/app_strings.dart';
+import 'package:e_penting/app/cores/utils/helpers/dio_helper.dart';
 import 'package:flutter/foundation.dart';
 
 class AuthService {

@@ -1,4 +1,4 @@
-import 'package:e_penting/app/configs/router/route_name.dart';
+import 'package:e_penting/app/cores/configs/router/route_name.dart';
 import 'package:e_penting/app/views/activation/activation_page.dart';
 import 'package:e_penting/app/views/create_immunization/create_immunization_page.dart';
 import 'package:e_penting/app/views/create_measurement/create_measurement_page.dart';

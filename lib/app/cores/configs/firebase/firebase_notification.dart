@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:e_penting/app/configs/local_notification/local_notification.dart';
+import 'package:e_penting/app/cores/configs/local_notification/local_notification.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 

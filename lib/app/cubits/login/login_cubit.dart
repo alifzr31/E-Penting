@@ -1,10 +1,10 @@
 import 'dart:convert' show jsonEncode;
 
 import 'package:bloc/bloc.dart';
-import 'package:e_penting/app/configs/dio/exceptions.dart';
+import 'package:e_penting/app/cores/configs/dio/exceptions.dart';
 import 'package:e_penting/app/repositories/login_repository.dart';
 import 'package:e_penting/app/repositories/storage_repository.dart';
-import 'package:e_penting/app/utils/consts/app_strings.dart';
+import 'package:e_penting/app/cores/utils/consts/app_strings.dart';
 import 'package:equatable/equatable.dart';
 
 part 'login_state.dart';

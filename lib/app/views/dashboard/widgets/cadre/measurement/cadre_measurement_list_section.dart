@@ -1,6 +1,6 @@
-import 'package:e_penting/app/configs/router/route_name.dart';
+import 'package:e_penting/app/cores/configs/router/route_name.dart';
 import 'package:e_penting/app/cubits/measurement/measurement_cubit.dart';
-import 'package:e_penting/app/utils/extensions/date_time_extension.dart';
+import 'package:e_penting/app/cores/utils/extensions/date_time_extension.dart';
 import 'package:e_penting/app/views/dashboard/components/cadre/measurement/measurement_card.dart';
 import 'package:e_penting/app/views/dashboard/components/cadre/measurement/measurement_card_loading.dart';
 import 'package:e_penting/app/widgets/base_handlestate.dart';

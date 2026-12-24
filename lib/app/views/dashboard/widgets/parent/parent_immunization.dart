@@ -1,7 +1,7 @@
 import 'package:e_penting/app/cubits/immunization/immunization_cubit.dart';
 import 'package:e_penting/app/cubits/selected_child/selected_child_cubit.dart';
 import 'package:e_penting/app/models/vaccine.dart';
-import 'package:e_penting/app/utils/extensions/context_extension.dart';
+import 'package:e_penting/app/cores/utils/extensions/context_extension.dart';
 import 'package:e_penting/app/views/dashboard/widgets/parent/immunization/parent_administered_immunization_section.dart';
 import 'package:e_penting/app/views/dashboard/widgets/parent/immunization/parent_immunization_history_section.dart';
 import 'package:e_penting/app/views/dashboard/widgets/parent/parent_child_section.dart';

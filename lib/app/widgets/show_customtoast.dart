@@ -1,7 +1,9 @@
-import 'package:e_penting/app/utils/consts/app_colors.dart';
+import 'package:e_penting/app/cores/utils/consts/app_colors.dart';
 // toastification ^3.2.2 masih menggunakan ProgressIndicatorThemeData dari legacy flutter/material.
 // ignore: deprecated_member_use
-import 'package:flutter/material.dart' as legacy show ProgressIndicatorThemeData;
+import 'package:flutter/material.dart'
+    as legacy
+    show ProgressIndicatorThemeData;
 import 'package:material_ui/material_ui.dart';
 import 'package:toastification/toastification.dart';
 

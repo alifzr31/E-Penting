@@ -1,7 +1,7 @@
-import 'package:e_penting/app/configs/router/route_name.dart';
+import 'package:e_penting/app/cores/configs/router/route_name.dart';
 import 'package:e_penting/app/cubits/auth/auth_cubit.dart' hide Status;
 import 'package:e_penting/app/cubits/login/login_cubit.dart';
-import 'package:e_penting/app/utils/consts/app_colors.dart';
+import 'package:e_penting/app/cores/utils/consts/app_colors.dart';
 import 'package:e_penting/app/widgets/base_button.dart';
 import 'package:e_penting/app/widgets/base_formfield.dart';
 import 'package:e_penting/app/widgets/base_iconbutton.dart';

@@ -1,10 +1,10 @@
-import 'package:e_penting/app/configs/dio/exceptions.dart';
+import 'package:e_penting/app/cores/configs/dio/exceptions.dart';
 import 'package:e_penting/app/models/measurement_detail.dart';
 import 'package:e_penting/app/models/measurement.dart';
 import 'package:e_penting/app/models/measurement_graph_nik.dart';
 import 'package:e_penting/app/models/measurement_history_nik.dart';
 import 'package:e_penting/app/services/measurement_service.dart';
-import 'package:e_penting/app/utils/helpers/dio_helper.dart';
+import 'package:e_penting/app/cores/utils/helpers/dio_helper.dart';
 
 abstract class MeasurementRepository {
   Future<List<MeasurementHistoryNik>> fetchMeasurementHistoryNik({String? nik});

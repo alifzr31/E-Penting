@@ -1,5 +1,5 @@
-import 'package:e_penting/app/configs/dio/exceptions.dart';
-import 'package:e_penting/app/utils/consts/app_strings.dart';
+import 'package:e_penting/app/cores/configs/dio/exceptions.dart';
+import 'package:e_penting/app/cores/utils/consts/app_strings.dart';
 import 'package:flutter/services.dart' show PlatformException;
 import 'package:local_auth/local_auth.dart';
 

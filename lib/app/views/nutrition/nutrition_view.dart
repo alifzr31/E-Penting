@@ -1,10 +1,10 @@
 import 'package:e_penting/app/cubits/nutrition/nutrition_cubit.dart';
-import 'package:e_penting/app/utils/consts/app_colors.dart';
-import 'package:e_penting/app/utils/consts/app_strings.dart';
-import 'package:e_penting/app/utils/extensions/context_extension.dart';
-import 'package:e_penting/app/utils/enums/gender.dart';
-import 'package:e_penting/app/utils/enums/measurement_type.dart';
-import 'package:e_penting/app/utils/text_input_formatters/decimal_input_formatter.dart';
+import 'package:e_penting/app/cores/utils/consts/app_colors.dart';
+import 'package:e_penting/app/cores/utils/consts/app_strings.dart';
+import 'package:e_penting/app/cores/utils/extensions/context_extension.dart';
+import 'package:e_penting/app/cores/utils/enums/gender.dart';
+import 'package:e_penting/app/cores/utils/enums/measurement_type.dart';
+import 'package:e_penting/app/cores/utils/text_input_formatters/decimal_input_formatter.dart';
 import 'package:e_penting/app/views/nutrition/widgets/nutrition_step_card.dart';
 import 'package:e_penting/app/views/nutrition/widgets/nutrition_stepper.dart';
 import 'package:e_penting/app/widgets/base_formfield.dart';

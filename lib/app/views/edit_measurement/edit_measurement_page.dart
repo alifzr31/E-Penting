@@ -1,4 +1,4 @@
-import 'package:e_penting/app/configs/get_it/service_locator.dart';
+import 'package:e_penting/app/cores/configs/get_it/service_locator.dart';
 import 'package:e_penting/app/cubits/measurement/measurement_cubit.dart';
 import 'package:e_penting/app/cubits/survey/survey_cubit.dart';
 import 'package:e_penting/app/views/edit_measurement/edit_measurement_view.dart';

@@ -1,8 +1,8 @@
 import 'package:biometric_storage/biometric_storage.dart';
-import 'package:e_penting/app/configs/biom_storage/biom_storage.dart';
-import 'package:e_penting/app/configs/secure_storage/secure_storage.dart';
-import 'package:e_penting/app/utils/consts/app_strings.dart';
-import 'package:e_penting/app/utils/helpers/crypto_helper.dart';
+import 'package:e_penting/app/cores/configs/biom_storage/biom_storage.dart';
+import 'package:e_penting/app/cores/configs/secure_storage/secure_storage.dart';
+import 'package:e_penting/app/cores/utils/consts/app_strings.dart';
+import 'package:e_penting/app/cores/utils/helpers/crypto_helper.dart';
 import 'package:flutter/foundation.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';

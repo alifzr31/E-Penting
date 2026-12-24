@@ -1,7 +1,7 @@
 import 'dart:io' show exit;
 
-import 'package:e_penting/app/utils/consts/app_strings.dart';
-import 'package:e_penting/app/utils/extensions/context_extension.dart';
+import 'package:e_penting/app/cores/utils/consts/app_strings.dart';
+import 'package:e_penting/app/cores/utils/extensions/context_extension.dart';
 import 'package:e_penting/app/views/onboard/widgets/onboard_footer.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';

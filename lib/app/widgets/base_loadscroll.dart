@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:lottie/lottie.dart';
-import 'package:e_penting/app/utils/consts/app_strings.dart';
+import 'package:e_penting/app/cores/utils/consts/app_strings.dart';
 
 class BaseLoadScroll extends StatelessWidget {
   const new({super.key});

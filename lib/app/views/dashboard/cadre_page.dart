@@ -1,4 +1,4 @@
-import 'package:e_penting/app/configs/get_it/service_locator.dart';
+import 'package:e_penting/app/cores/configs/get_it/service_locator.dart';
 import 'package:e_penting/app/cubits/dashboard/dashboard_cubit.dart';
 import 'package:e_penting/app/cubits/immunization/immunization_cubit.dart';
 import 'package:e_penting/app/cubits/measurement/measurement_cubit.dart';

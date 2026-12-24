@@ -1,4 +1,4 @@
-import 'package:e_penting/app/utils/app_env.dart';
+import 'package:e_penting/app/cores/utils/app_env.dart';
 import 'package:e_penting/app/widgets/base_handlestate.dart';
 import 'package:e_penting/app/widgets/base_skeletonizer.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;

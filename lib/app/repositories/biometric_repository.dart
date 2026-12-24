@@ -1,4 +1,4 @@
-import 'package:e_penting/app/configs/dio/exceptions.dart';
+import 'package:e_penting/app/cores/configs/dio/exceptions.dart';
 import 'package:e_penting/app/services/biometric_service.dart';
 import 'package:flutter/services.dart' show PlatformException;
 import 'package:local_auth/local_auth.dart';

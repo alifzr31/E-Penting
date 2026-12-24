@@ -1,4 +1,4 @@
-import 'package:e_penting/app/utils/consts/app_colors.dart';
+import 'package:e_penting/app/cores/utils/consts/app_colors.dart';
 import 'package:e_penting/app/views/dashboard/widgets/parent/growth/height_measurement_graph.dart';
 import 'package:e_penting/app/views/dashboard/widgets/parent/growth/weight_measurement_graph.dart';
 import 'package:material_ui/material_ui.dart';

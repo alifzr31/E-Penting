@@ -1,11 +1,11 @@
 import 'dart:io';
 
-import 'package:e_penting/app/configs/router/route_name.dart';
+import 'package:e_penting/app/cores/configs/router/route_name.dart';
 import 'package:e_penting/app/cubits/package_info/package_info_cubit.dart'
     hide Status;
 import 'package:e_penting/app/cubits/splash/splash_cubit.dart';
-import 'package:e_penting/app/utils/consts/app_colors.dart';
-import 'package:e_penting/app/utils/consts/app_strings.dart';
+import 'package:e_penting/app/cores/utils/consts/app_colors.dart';
+import 'package:e_penting/app/cores/utils/consts/app_strings.dart';
 import 'package:e_penting/app/widgets/base_button.dart';
 import 'package:e_penting/app/widgets/show_customtoast.dart';
 import 'package:material_ui/material_ui.dart';

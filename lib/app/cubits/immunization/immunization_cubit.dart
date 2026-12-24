@@ -1,5 +1,5 @@
 import 'package:bloc/bloc.dart';
-import 'package:e_penting/app/configs/dio/exceptions.dart';
+import 'package:e_penting/app/cores/configs/dio/exceptions.dart';
 import 'package:e_penting/app/models/immunization.dart';
 import 'package:e_penting/app/models/immunization_detail.dart';
 import 'package:e_penting/app/models/immunization_history_nik.dart';

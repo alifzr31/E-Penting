@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
-import 'package:e_penting/app/configs/dio/dio_client.dart';
-import 'package:e_penting/app/configs/dio/exceptions.dart';
-import 'package:e_penting/app/utils/helpers/dio_helper.dart';
+import 'package:e_penting/app/cores/configs/dio/dio_client.dart';
+import 'package:e_penting/app/cores/configs/dio/exceptions.dart';
+import 'package:e_penting/app/cores/utils/helpers/dio_helper.dart';
 
 class LoginService {
   final DioClient _dioClient;

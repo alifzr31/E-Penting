@@ -1,5 +1,5 @@
 import 'package:e_penting/app/cubits/nutrition/nutrition_cubit.dart';
-import 'package:e_penting/app/utils/consts/app_colors.dart';
+import 'package:e_penting/app/cores/utils/consts/app_colors.dart';
 import 'package:e_penting/app/views/nutrition/widgets/nutrition_result_dialog.dart';
 import 'package:e_penting/app/widgets/base_button.dart';
 import 'package:e_penting/app/widgets/show_customtoast.dart';

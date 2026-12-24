@@ -1,4 +1,4 @@
-import 'package:e_penting/app/configs/get_it/service_locator.dart';
+import 'package:e_penting/app/cores/configs/get_it/service_locator.dart';
 import 'package:e_penting/app/cubits/activation/activation_cubit.dart';
 import 'package:e_penting/app/views/activation/activation_view.dart';
 import 'package:flutter/widgets.dart';

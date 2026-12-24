@@ -1,5 +1,5 @@
-import 'package:e_penting/app/utils/consts/app_strings.dart';
-import 'package:e_penting/app/utils/extensions/string_extension.dart';
+import 'package:e_penting/app/cores/utils/consts/app_strings.dart';
+import 'package:e_penting/app/cores/utils/extensions/string_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
 class GuideCard extends StatelessWidget {

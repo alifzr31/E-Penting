@@ -1,8 +1,8 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:e_penting/app/utils/consts/app_strings.dart';
+import 'package:e_penting/app/cores/utils/consts/app_strings.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:e_penting/app/utils/consts/app_colors.dart';
+import 'package:e_penting/app/cores/utils/consts/app_colors.dart';
 
 class BaseDropdownField<T> extends StatelessWidget {
   const BaseDropdownField({

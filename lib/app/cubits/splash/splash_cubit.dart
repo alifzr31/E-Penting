@@ -2,11 +2,11 @@ import 'dart:convert';
 
 import 'package:biometric_storage/biometric_storage.dart';
 import 'package:bloc/bloc.dart';
-import 'package:e_penting/app/configs/firebase/firebase_remote.dart';
+import 'package:e_penting/app/cores/configs/firebase/firebase_remote.dart';
 import 'package:e_penting/app/cubits/auth/auth_cubit.dart';
 import 'package:e_penting/app/cubits/package_info/package_info_cubit.dart';
 import 'package:e_penting/app/repositories/storage_repository.dart';
-import 'package:e_penting/app/utils/consts/app_strings.dart';
+import 'package:e_penting/app/cores/utils/consts/app_strings.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';

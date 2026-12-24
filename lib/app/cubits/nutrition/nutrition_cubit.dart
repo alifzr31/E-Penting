@@ -1,5 +1,5 @@
 import 'package:bloc/bloc.dart';
-import 'package:e_penting/app/configs/dio/exceptions.dart';
+import 'package:e_penting/app/cores/configs/dio/exceptions.dart';
 import 'package:e_penting/app/repositories/nutrition_repository.dart';
 import 'package:equatable/equatable.dart';
 
