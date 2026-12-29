@@ -9,6 +9,7 @@ import 'package:e_penting/app/cubits/package_info/package_info_cubit.dart'
     as pic;
 import 'package:e_penting/app/cores/utils/consts/app_colors.dart';
 import 'package:e_penting/app/cores/utils/consts/app_strings.dart';
+import 'package:e_penting/app/cores/utils/enums/user_role.dart';
 import 'package:e_penting/app/cores/utils/extensions/string_extension.dart';
 import 'package:e_penting/app/widgets/base_listtile.dart';
 import 'package:e_penting/app/widgets/base_skeletonizer.dart';
@@ -37,7 +38,8 @@ class DashboardEndDrawer extends StatelessWidget {
             case .success:
               context.loaderOverlay.hide();
 
-              final name = state.profile?.level == 'kader_posyandu'
+              final role = UserRole.fromValue(state.profile?.level);
+              final name = role == .cadre
                   ? 'Posyandu ${state.profile?.name?.capitalize()}'
                   : state.profile?.name;
 
@@ -86,14 +88,16 @@ class DashboardEndDrawer extends StatelessWidget {
                       builder: (context, state) {
                         switch (state.profileStatus) {
                           case .success:
-                            final level = state.profile?.level;
-                            final name = level == 'kader_posyandu'
+                            final role = UserRole.fromValue(
+                              state.profile?.level,
+                            );
+                            final name = role == .cadre
                                 ? 'Posyandu ${state.profile?.name?.capitalize()}'
                                 : state.profile?.name;
 
                             return Row(
                               children: [
-                                level == 'orangtua'
+                                role == .parent
                                     ? Container(
                                         height: 70,
                                         width: 70,

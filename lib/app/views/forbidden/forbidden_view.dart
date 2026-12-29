@@ -1,6 +1,7 @@
 import 'package:e_penting/app/cores/configs/router/route_name.dart';
 import 'package:e_penting/app/cubits/auth/auth_cubit.dart';
 import 'package:e_penting/app/cores/utils/consts/app_strings.dart';
+import 'package:e_penting/app/cores/utils/enums/user_role.dart';
 import 'package:e_penting/app/cores/utils/extensions/string_extension.dart';
 import 'package:e_penting/app/widgets/base_button.dart';
 import 'package:e_penting/app/widgets/show_customtoast.dart';
@@ -27,7 +28,8 @@ class ForbiddenView extends StatelessWidget {
           case .success:
             context.loaderOverlay.hide();
 
-            final name = state.profile?.level == 'kader_posyandu'
+            final role = UserRole.fromValue(state.profile?.level);
+            final name = role == .cadre
                 ? 'Posyandu ${state.profile?.name?.capitalize()}'
                 : state.profile?.name;
 

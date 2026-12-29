@@ -1,5 +1,6 @@
 import 'package:e_penting/app/cubits/auth/auth_cubit.dart';
 import 'package:e_penting/app/cores/utils/consts/app_strings.dart';
+import 'package:e_penting/app/cores/utils/enums/user_role.dart';
 import 'package:e_penting/app/views/dashboard/cadre_page.dart';
 import 'package:e_penting/app/views/dashboard/parent_page.dart';
 import 'package:e_penting/app/widgets/base_handlestate.dart';
@@ -59,10 +60,10 @@ class _DashboardViewState extends State<DashboardView> {
               ),
             );
           case .success:
-            switch (state.profile?.level) {
-              case 'orangtua':
+            switch (UserRole.fromValue(state.profile?.level)) {
+              case .parent:
                 return const ParentPage();
-              case 'kader_posyandu':
+              case .cadre:
                 return const CadrePage();
               default:
                 return const SizedBox.shrink();

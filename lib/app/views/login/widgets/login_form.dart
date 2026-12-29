@@ -2,6 +2,7 @@ import 'package:e_penting/app/cores/configs/router/route_name.dart';
 import 'package:e_penting/app/cubits/auth/auth_cubit.dart' hide Status;
 import 'package:e_penting/app/cubits/login/login_cubit.dart';
 import 'package:e_penting/app/cores/utils/consts/app_colors.dart';
+import 'package:e_penting/app/cores/utils/enums/user_role.dart';
 import 'package:e_penting/app/widgets/base_button.dart';
 import 'package:e_penting/app/widgets/base_formfield.dart';
 import 'package:e_penting/app/widgets/base_iconbutton.dart';
@@ -40,11 +41,12 @@ class LoginForm extends StatelessWidget {
           case .loading:
             context.loaderOverlay.show();
           case .success:
-            final name = state.responseData?['data']['name'];
-            final level = state.responseData?['data']['level'];
-            final forbiddenLevel =
-                level != 'kader_posyandu' && level != 'orangtua';
             final accessToken = state.responseData?['token'];
+            final userData = state.responseData?['data'] as Map?;
+            final name = userData?['name'];
+            final rawLevel = userData?['level'];
+            final role = UserRole.fromValue(rawLevel as String?);
+            final forbiddenLevel = role == .unknown;
 
             context.loaderOverlay.hide();
             context.read<AuthCubit>().setToken(accessToken);
