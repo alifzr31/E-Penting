@@ -7,10 +7,10 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Version-3.0.0%2B39-orange" alt="Version">
-  <img src="https://img.shields.io/badge/Flutter-3.24%2B-02569B?logo=flutter&logoColor=white" alt="Flutter">
-  <img src="https://img.shields.io/badge/Dart-3.13%2B-0175C2?logo=dart&logoColor=white" alt="Dart">
+  <img src="https://img.shields.io/badge/Flutter-3.50.1-02569B?logo=flutter&logoColor=white" alt="Flutter">
+  <img src="https://img.shields.io/badge/Dart-3.14.0-0175C2?logo=dart&logoColor=white" alt="Dart">
   <img src="https://img.shields.io/badge/State%20Management-BLoC%20%2F%20Cubit-blue" alt="BLoC">
-  <img src="https://img.shields.io/badge/Platform-Android%20%7C%20iOS-brightgreen" alt="Platform">
+  <img src="https://img.shields.io/badge/Platform-Android%20(aktif)%20%7C%20iOS-brightgreen" alt="Platform">
   <img src="https://img.shields.io/badge/License-Proprietary-red" alt="License">
 </p>
 
@@ -29,7 +29,7 @@ Aplikasi ini mendigitalisasi proses pencatatan data antropometri di tingkat Posy
 Aplikasi menyediakan dua jenis akses berdasarkan peran pengguna:
 
 1. **Kader Posyandu** (Login via *Username & Password*)
-   - Pendaftaran dan pembaruan data balita di wilayah kerja posyandu.
+   - Pendaftaran dan pembaruan data balita di wilayah kerja posyandu (data ayah & ibu terpisah, mutasi/pindah posyandu, serta dukungan **NIK dummy** bagi balita yang belum memiliki NIK).
    - Pencatatan pengukuran rutin (Berat Badan, Tinggi/Panjang Badan, Cara Ukur, Lingkar Kepala/Lengan, Vit A, Pitting Edema, Kelas Ibu Balita, dan MBG).
    - Pencatatan jadwal dan riwayat pemberian imunisasi/vitamin (Buku KIA Digital).
    - Melihat ringkasan statistik dan rekapitulasi gizi balita posyandu.
@@ -51,12 +51,12 @@ Aplikasi menyediakan dua jenis akses berdasarkan peran pengguna:
 - 💉 **Buku KIA Digital & Imunisasi**: Jadwal pemberian vaksin wajib balita terstruktur berdasarkan kelompok usia bulan.
 - 📖 **Buku KIA Interaktif & Panduan Pertumbuhan**: Panduan digital pencegahan stunting interaktif dengan gesture *pinch-to-zoom*, *pan*, dan animasi matriks.
 - 🔑 **Aktivasi Akun Mandiri Orang Tua**: Verifikasi NIK orang tua dan aktivasi akun instan langsung dari aplikasi tanpa registrasi manual.
-- 📝 **Survei Kepuasan Layanan SPBE**: Integrasi kuesioner evaluasi posyandu terintegrasi sistem SPBE Kota Bandung via WebView dengan deteksi otomatis status pengisian.
-- 🔐 **Dual Storage & Keamanan Biometrik**: Autentikasi biometrik terlindungi oleh hardware-backed Keystore (*Android Keystore & iOS Keychain*) dengan penanganan *graceful fallback*.
-- 🛡️ **SSL Pinning**: Komunikasi data ke REST API diamankan dengan certificate pinning SHA-256 fingerprint.
+- 📝 **Survei Kepuasan Layanan SPBE**: Integrasi kuesioner evaluasi posyandu terintegrasi sistem SPBE Kota Bandung via WebView dengan deteksi otomatis status pengisian, *error handling* (`BaseHandleState`), dan opsi tutup sementara saat gagal memuat.
+- 🔐 **Dual Storage & Keamanan Biometrik**: Autentikasi biometrik terlindungi oleh hardware-backed Keystore (*Android Keystore & iOS Keychain*) dengan enkripsi AES payload sesi dan penanganan *graceful fallback*.
+- 🛡️ **SSL Pinning**: Komunikasi data ke REST API diamankan dengan certificate pinning SHA-256 fingerprint (mode release).
 - 🚫 **Role Guard & Halaman Forbidden**: Proteksi halaman antarmuka terhadap sesi atau hak akses yang tidak sah.
-- 🔔 **Notifikasi Terintegrasi**: Push notification (FCM) untuk pengingat jadwal posyandu serta notifikasi lokal.
-- 🔄 **In-App Force Update**: Pengecekan versi minimum aplikasi via Firebase Remote Config untuk memastikan pengguna selalu memakai versi terbaru yang aman.
+- 🔔 **Notifikasi Terintegrasi**: Push notification menggunakan **Firebase Installation ID (FID)** pada `firebase_messaging` (`register()`, `onRegistered`, `onUnregistered`) dengan konfigurasi aktif saat ini difokuskan pada Android, serta notifikasi lokal.
+- 🔄 **In-App Force Update**: Pengecekan `latest_build_number` aplikasi via Firebase Remote Config untuk memastikan pengguna selalu memakai versi terbaru yang aman.
 
 ---
 
@@ -69,18 +69,19 @@ UI Layer (Page/View) ──> Business Logic (Cubit) ──> Repository Layer ─
 ```
 
 ### Dependencies Utama
-- **State Management**: [`flutter_bloc`](https://pub.dev/packages/flutter_bloc) / [`bloc`](https://pub.dev/packages/bloc) (Pattern Cubit)
+- **UI Framework**: [`material_ui`](https://pub.dev/packages/material_ui), [`cupertino_ui`](https://pub.dev/packages/cupertino_ui)
+- **State Management**: [`flutter_bloc`](https://pub.dev/packages/flutter_bloc) / [`bloc`](https://pub.dev/packages/bloc) (Pattern Cubit), [`equatable`](https://pub.dev/packages/equatable)
 - **Networking**: [`dio`](https://pub.dev/packages/dio), [`pretty_dio_logger`](https://pub.dev/packages/pretty_dio_logger)
 - **Dependency Injection**: [`get_it`](https://pub.dev/packages/get_it)
 - **Storage & Security**:
-  - [`flutter_secure_storage`](https://pub.dev/packages/flutter_secure_storage) (Token JWT & data profil terenkripsi)
-  - [`biometric_storage`](https://pub.dev/packages/biometric_storage) & [`local_auth`](https://pub.dev/packages/local_auth) (Hardware-backed biometric)
-  - [`shared_preferences`](https://pub.dev/packages/shared_preferences) (Status onboarding & timestamp survei)
+  - [`flutter_secure_storage`](https://pub.dev/packages/flutter_secure_storage) (Token & data profil sesi, terenkripsi AES saat biometrik aktif)
+  - [`biometric_storage`](https://pub.dev/packages/biometric_storage) & [`local_auth`](https://pub.dev/packages/local_auth) (Master key berbasis biometrik perangkat)
+  - [`shared_preferences`](https://pub.dev/packages/shared_preferences) (Status onboarding, `biometric_enabled`, & timestamp survei)
   - [`encrypt`](https://pub.dev/packages/encrypt) & [`crypto`](https://pub.dev/packages/crypto)
-- **Firebase Suite**: [`firebase_core`](https://pub.dev/packages/firebase_core), [`firebase_messaging`](https://pub.dev/packages/firebase_messaging), [`firebase_remote_config`](https://pub.dev/packages/firebase_remote_config)
+- **Firebase Suite**: [`firebase_core`](https://pub.dev/packages/firebase_core), [`firebase_messaging`](https://pub.dev/packages/firebase_messaging) (FID Registration API), [`firebase_remote_config`](https://pub.dev/packages/firebase_remote_config)
 - **Notifikasi Lokal**: [`flutter_local_notifications`](https://pub.dev/packages/flutter_local_notifications)
 - **Webview**: [`flutter_inappwebview`](https://pub.dev/packages/flutter_inappwebview)
-- **UI Components**: [`fl_chart`](https://pub.dev/packages/fl_chart), [`skeletonizer`](https://pub.dev/packages/skeletonizer), [`toastification`](https://pub.dev/packages/toastification), [`loader_overlay`](https://pub.dev/packages/loader_overlay), [`remix_icons_flutter`](https://pub.dev/packages/remix_icons_flutter), [`easy_stepper`](https://pub.dev/packages/easy_stepper), [`dropdown_button2`](https://pub.dev/packages/dropdown_button2)
+- **UI Components & Form**: [`fl_chart`](https://pub.dev/packages/fl_chart), [`skeletonizer`](https://pub.dev/packages/skeletonizer), [`toastification`](https://pub.dev/packages/toastification), [`loader_overlay`](https://pub.dev/packages/loader_overlay), [`remix_icons_flutter`](https://pub.dev/packages/remix_icons_flutter), [`easy_stepper`](https://pub.dev/packages/easy_stepper), [`dropdown_button2`](https://pub.dev/packages/dropdown_button2), [`flutter_datetime_picker_plus`](https://pub.dev/packages/flutter_datetime_picker_plus), [`month_picker_dialog`](https://pub.dev/packages/month_picker_dialog), [`flutter_typeahead`](https://pub.dev/packages/flutter_typeahead), [`flutter_svg`](https://pub.dev/packages/flutter_svg), [`lottie`](https://pub.dev/packages/lottie)
 - **Environment**: [`envied`](https://pub.dev/packages/envied)
 
 ---
@@ -145,9 +146,9 @@ Authorization: Bearer <access_token>
 | `GET` | `/balita/detail` | **Query**: `id` | Detail lengkap profil satu balita |
 | `GET` | `/balita/pindah/search` | **Query**: `name` | Pencarian balita untuk proses mutasi/pindah posyandu |
 | `POST` | `/balita/cek-nik` | **Body**: `nik` | Validasi ketersediaan atau duplikasi NIK balita di sistem |
-| `POST` | `/balita/create` | **Body**: *Payload data anak, orang tua, & domisili* | Mendaftarkan data balita baru |
-| `PATCH` | `/balita/pindah` | **Query**: `id_identitas` | Konfirmasi mutasi/pindah posyandu balita |
-| `PATCH` | `/balita` | **Query**: `id`<br>**Body**: *Payload pembaruan data balita* | Memperbarui informasi data profil balita |
+| `POST` | `/balita/create` | **Body**: *Payload data anak (termasuk `is_dummy`), data ayah & ibu terpisah (`nik_ayah`, `nama_ayah`, `nik_ibu`, `nama_ibu`), & domisili (`JAWA BARAT` / `KOTA BANDUNG`)* | Mendaftarkan data balita baru |
+| `PATCH` | `/balita/pindah` | **Body**: `id`, `kecamatan`, `kelurahan`, `puskesmas`, `posyandu` | Konfirmasi mutasi/pindah posyandu balita |
+| `PATCH` | `/balita` | **Body**: `id` + *Payload pembaruan data balita (ayah & ibu terpisah)* | Memperbarui informasi data profil balita |
 
 </details>
 
@@ -164,8 +165,8 @@ Authorization: Bearer <access_token>
 | `GET` | `/penimbangan/list` | **Query**: `page`, `month`, `year` | Daftar penimbangan dengan pagination & filter bulan/tahun |
 | `GET` | `/penimbangan/search` | **Query**: `name` | Pencarian riwayat penimbangan berdasarkan nama balita |
 | `GET` | `/penimbangan/detail` | **Query**: `id_penimbangan` | Detail lengkap satu catatan penimbangan antropometri |
-| `POST` | `/penimbangan` | **Body**: *Payload data antropometri, gizi, vitamin A, pitting edema, kelas ibu balita, & MBG* | Input catatan penimbangan balita baru |
-| `PATCH` | `/penimbangan` | **Query**: `id_pengukuran`<br>**Body**: *Payload update data penimbangan* | Memperbarui catatan penimbangan balita |
+| `POST` | `/penimbangan` | **Body**: *Payload data antropometri, gizi, `vitamin_a` (`bool`), `pemberian_ke`, `pitting_edema`, `kelas_ibu_balita`, & `mbg`* | Input catatan penimbangan balita baru |
+| `PATCH` | `/penimbangan` | **Body**: `id_pengukuran` + *Payload update data penimbangan* | Memperbarui catatan penimbangan balita |
 
 </details>
 
@@ -181,7 +182,7 @@ Authorization: Bearer <access_token>
 | `GET` | `/imunisasi/search` | **Query**: `name` | Pencarian catatan imunisasi berdasarkan nama balita |
 | `GET` | `/imunisasi/detail` | **Query**: `id_imunisasi` | Detail satu catatan pemberian imunisasi |
 | `POST` | `/imunisasi` | **Body**: *Payload status boolean vaksin* | Mencatat riwayat imunisasi baru |
-| `PATCH` | `/imunisasi` | **Query**: `id_imunisasi`<br>**Body**: *Payload update* | Mengedit riwayat catatan imunisasi balita |
+| `PATCH` | `/imunisasi` | **Body**: `id_imunisasi` + *Payload update status boolean vaksin* | Mengedit riwayat catatan imunisasi balita |
 
 </details>
 
@@ -223,10 +224,10 @@ Authorization: Bearer <access_token>
 ## 🚀 Memulai (Getting Started)
 
 ### Prasyarat
-- Flutter SDK `^3.24.0` atau lebih baru
-- Dart SDK `^3.13.2`
+- Flutter SDK `3.50.1` (atau versi stabil kompatibel dengan Dart `^3.14.0`)
+- Dart SDK `^3.14.0`
 - Android Studio / VS Code dengan ekstensi Flutter & Dart
-- JDK 17 (untuk Android build)
+- JDK 17 (untuk Android build; `compileSdk = 37`, `targetSdk = 37`)
 
 ### 1. Clone Repositori
 ```bash
@@ -237,8 +238,10 @@ cd e_penting
 ### 2. Konfigurasi Environment (`.env`)
 Buat berkas `.env` di direktori *root* proyek:
 ```env
-BASE_URL=https://<domain-backend>
-BASE_API_URL=https://<domain-backend>/api
+PROD_BASE_URL=https://<domain-production>
+PROD_BASE_API_URL=https://<domain-production>/api/v1
+STAGGING_BASE_URL=https://<domain-staging>
+STAGGING_BASE_API_URL=https://<domain-staging>/api/v1
 EPENTING_SIGNATURE=XX:XX:XX:... # SHA-256 Fingerprint SSL Certificate
 ```
 
@@ -250,9 +253,9 @@ dart run build_runner build --delete-conflicting-outputs
 ### 3. Konfigurasi Firebase
 Pastikan file konfigurasi Firebase lokal sudah tersedia:
 - Android: `android/app/google-services.json`
-- Flutter Options: `lib/app/configs/firebase/firebase_options.dart`
+- Flutter Options: `lib/app/cores/configs/firebase/firebase_options.dart`
 
-*(Catatan: File konfigurasi kredensial ini dijaga di luar version control publik untuk keamanan).*
+*(Catatan: File konfigurasi kredensial ini dijaga di luar version control publik untuk keamanan. Pada Android, flag `firebase_messaging_installation_id_enabled="true"` sudah diaktifkan di `android/app/src/main/AndroidManifest.xml` untuk mode registrasi FID; dukungan iOS akan ditambahkan kemudian).*
 
 ### 4. Unduh Dependensi & Jalankan
 ```bash
@@ -264,7 +267,7 @@ flutter run
 
 ## 📦 Panduan Build Rilis (Android)
 
-Build rilis Android telah dikonfigurasi dengan **R8 Code Shrinking, Resource Shrinking, dan Obfuscation** (`isMinifyEnabled = true`, `isShrinkResources = true`). Seluruh aturan proteksi plugin native telah terdefinisi di [`android/app/proguard-rules.pro`](file:///Users/alifzr/Documents/Developer%20Project/Flutter/e_penting/android/app/proguard-rules.pro).
+Build rilis Android telah dikonfigurasi dengan **R8 Code Shrinking, Resource Shrinking, dan Obfuscation** (`isMinifyEnabled = true`, `isShrinkResources = true`). Seluruh aturan proteksi plugin native telah terdefinisi di [`android/app/proguard-rules.pro`](android/app/proguard-rules.pro).
 
 ### 1. Konfigurasi Keystore
 Pastikan file `android/keystore.properties` telah dikonfigurasi:
@@ -292,12 +295,13 @@ flutter build appbundle --release
 lib/
 ├── main.dart                          # Entry point aplikasi
 └── app/
-    ├── configs/                       # Konfigurasi Dio, Storage, Router, Firebase, DI
+    ├── cores/
+    │   ├── configs/                   # Konfigurasi Dio, Storage, Router, Firebase, DI
+    │   └── utils/                     # Envied, Enums, Consts, Helpers, Extensions, Formatters
     ├── cubits/                        # State management BLoC/Cubit per modul fitur
     ├── models/                        # Data models (JSON Serializable & Equatable)
     ├── repositories/                  # Abstraksi data layer & AppException mapper
     ├── services/                      # HTTP Service dengan CancelToken & StorageService
-    ├── utils/                         # Enums, Consts, Helpers, Extensions, Formatters
     ├── views/                         # UI Screens (Page & View terpisah)
     └── widgets/                       # Reusable Shared Base Widgets
 ```
